@@ -135,6 +135,8 @@
         .news-panel article p { margin-top:12px; font-size:14px; line-height:1.75; color:#8b949e; }
         .news-panel article { padding:20px 0; }
         @media(max-width:767px) { .home-layout { padding:24px 16px; } .home-layout main { gap:20px; } .home-layout main > .resource-grid { grid-template-columns:minmax(0,1fr); } }
+        .case-preview { display:grid; grid-template-columns:200px minmax(0,1fr); gap:20px; align-items:center; }
+        @media(max-width:600px) { .case-preview { grid-template-columns:minmax(0,1fr); gap:14px; } }
     </style>
     <div class="home-layout">
     <aside class="news-panel" aria-labelledby="latest-news-heading">
@@ -175,11 +177,10 @@
             </div>
         </div>
 
-        <section aria-labelledby="texas-case-heading" style="text-align:left;background:#101720;border:1px solid #30363d;border-radius:12px;overflow:hidden">
-            <a href="/research/texas-data-center-site-due-diligence/" style="display:block;color:inherit;text-decoration:none">
-                <div style="padding:20px"><p style="color:#12E8AD;font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 8px">Featured case study · Texas</p><h2 id="texas-case-heading" style="font-size:22px;font-weight:700;color:#fff;margin:0">Three sites. Different evidence. One power question.</h2></div>
-                <img src="/research/texas-data-center-site-due-diligence/comparison.png" width="1536" height="1024" alt="Compare CP Bueller, Graham and Rockdale: open the full Texas site due diligence case study" loading="lazy" style="display:block;width:100%;height:auto">
-                <p style="padding:16px 20px;color:#58a6ff;font-size:16px;margin:0">Read the full analysis and evidence →</p>
+        <section aria-labelledby="texas-case-heading" style="text-align:left;background:#101720;border:1px solid #30363d;border-radius:12px;padding:18px;overflow:hidden">
+            <a class="case-preview" href="/research/texas-data-center-site-due-diligence/" style="color:inherit;text-decoration:none">
+                <img src="/research/texas-data-center-site-due-diligence/comparison.png" width="1536" height="1024" alt="Texas site comparison infographic" loading="lazy" style="display:block;width:100%;max-width:200px;height:auto;border-radius:6px">
+                <div style="min-width:0"><p style="color:#12E8AD;font-size:12px;letter-spacing:.08em;margin:0 0 8px">TEXAS · CASE STUDY</p><h2 id="texas-case-heading" style="font-size:20px;line-height:1.4;font-weight:700;color:#fff;margin:0 0 10px">CP Bueller, Graham &amp; Rockdale</h2><p style="color:#8b949e;font-size:14px;line-height:1.6;margin:0 0 10px">Power evidence, parcel constraints, and flood screening across three Texas sites.</p><span style="color:#58a6ff;font-size:14px">Read the full analysis →</span></div>
             </a>
         </section>
         <!-- Founder Box -->
