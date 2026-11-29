@@ -180,6 +180,12 @@
                 <div style="min-width:0"><p style="color:#12E8AD;font-size:12px;letter-spacing:.08em;margin:0 0 8px">TEXAS · CASE STUDY</p><h2 id="texas-case-heading" style="font-size:20px;line-height:1.4;font-weight:700;color:#fff;margin:0 0 10px">CP Bueller, Graham &amp; Rockdale</h2><p style="color:#8b949e;font-size:14px;line-height:1.6;margin:0 0 10px">Power evidence, parcel constraints, and flood screening across three Texas sites.</p><span style="color:#58a6ff;font-size:14px">Read the full analysis →</span></div>
             </a>
         </section>
+        <section id="delay-calculator" aria-labelledby="delay-calculator-heading" style="border:1px solid #30363d;border-radius:12px;overflow:hidden;background:#071E29;text-align:left">
+            <h2 id="delay-calculator-heading" style="padding:20px 20px 0;margin:0;color:white;font-size:22px;font-weight:700">Data Center Delay Cost Calculator</h2>
+            <iframe id="delay-calculator-frame" src="/tools/delay-calculator/" title="Data Center Delay Cost Calculator" loading="lazy" style="display:block;width:100%;height:1100px;border:0" ></iframe>
+            <p style="padding:0 20px 20px;margin:0;font-size:14px"><a href="/tools/delay-calculator/" style="color:#00CCE7">Open calculator separately →</a></p>
+        </section>
+        <script>window.addEventListener('message',function(e){const f=document.getElementById('delay-calculator-frame');if(e.origin!==location.origin||e.source!==f.contentWindow||e.data?.type!=='calculator-height')return;const h=Number(e.data.height);if(Number.isFinite(h)&&h>200&&h<5000)f.style.height=Math.ceil(h)+'px';});</script>
         <!-- Founder Box -->
         <div class="p-6 bg-[#161b22] border border-[#30363d] rounded-xl max-w-xl mx-auto text-left flex items-center space-x-5">
             <div class="w-16 h-16 rounded-full bg-[#30363d] flex-shrink-0 flex items-center justify-center text-2xl font-bold text-[#58a6ff]">
