@@ -836,7 +836,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
       for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
       k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;
       if(a&&a.parentNode){a.parentNode.insertBefore(k,a);}
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114999452','ym');
     window.ym(YM_COUNTER_ID,'init',{
       clickmap:true,
       trackLinks:true,
@@ -1181,9 +1181,9 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
         sendGoal('bot_trap', {place: place});
       } else {
         try{
-          if(!sessionStorage.getItem('tlx_qual_sent')){
-            sessionStorage.setItem('tlx_qual_sent', '1');
+          if(getConsent() === 'accepted' && !sessionStorage.getItem('tlx_input_goal_v2')){
             sendGoal('parcel_input_valid', {place: place});
+            sessionStorage.setItem('tlx_input_goal_v2', '1');
           }
         }catch(err){
           sendGoal('parcel_input_valid', {place: place});
