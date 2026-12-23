@@ -316,6 +316,8 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 #situacii aside{margin:18px 0;padding:14px;border-left:3px solid var(--green);background:var(--paper)}#situacii aside strong{display:block;margin-bottom:8px}#situacii aside a{display:block;margin:8px 0;overflow-wrap:anywhere}#situacii article{padding:0 4px 18px}#service-facts dl{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:12px 24px}#service-facts dt,#service-facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.analytics-settings{display:block;margin:10px auto 24px;padding:10px 16px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}.cookie-banner{position:static;margin:0;border-radius:0;max-width:none;width:100%;padding:12px 20px;font-size:13px;box-shadow:none}.cookie-banner.is-visible{display:flex}.cookie-banner .btn{padding:8px 12px}.mobile-price{display:none}@media(max-width:560px){#service-facts dl{grid-template-columns:1fr;gap:0}#service-facts dt{border:0;padding-bottom:0}#service-facts dd{padding-top:4px}.cookie-banner.is-visible{flex-direction:column;align-items:stretch;gap:8px}.mobile-price{display:block;font-weight:700;color:var(--green);margin:8px 0}}
+
+#service-facts,.section:has(> .wrap > h2){scroll-margin-top:20px}.section:has(> .wrap > h2) .wrap{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--paper)}@media(max-width:560px){.nav a{min-height:44px;display:inline-flex;align-items:center}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/ru/land-report/assets/favicon.svg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://terralogicx.com/ru/land-report/#provider", "name": "TerraLogicX", "legalName": "ООО «ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ»", "taxID": "5260484313", "email": "terralogicx@yandex.com", "url": "https://terralogicx.com/ru/land-report/"}, {"@type": "Service", "@id": "https://terralogicx.com/ru/land-report/#service", "name": "Экспресс-проверка градостроительных ограничений земельного участка", "serviceType": "Автоматизированная проверка ПЗЗ и охранных зон", "description": "Предварительный анализ доступных градостроительных данных. Не заменяет проверку продавца и индивидуальное юридическое заключение.", "url": "https://terralogicx.com/ru/land-report/", "provider": {"@id": "https://terralogicx.com/ru/land-report/#provider"}, "areaServed": {"@type": "AdministrativeArea", "name": "Московская область"}, "offers": [{"@type": "Offer", "name": "Первый отчёт — один раз на аккаунт Telegram", "price": "500", "priceCurrency": "RUB", "url": "https://terralogicx.com/ru/land-report/"}, {"@type": "Offer", "name": "Последующий отчёт по участку", "price": "3000", "priceCurrency": "RUB", "url": "https://terralogicx.com/ru/land-report/"}]}]}</script>
@@ -651,55 +653,55 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
       </div>
       <div>
         <details open>
-          <summary>Если вы не скажете со 100% точностью, можно ли строить, за что я плачу?</summary>
+          <summary id="service-question-1">Если вы не скажете со 100% точностью, можно ли строить, за что я плачу?</summary>
           <p><strong>Чтобы не купить участок, который не подходит для строительства дома.</strong> Отчёт помогает заранее выявить, что назначение участка не допускает жилой дом, на участке действуют существенные ограничения или строительство может потребовать длительных согласований. Если участок всё ещё интересен, отчёт подскажет, какие документы запросить у продавца. Возможность строительства конкретного дома проверяется отдельно по ГПЗУ и проекту.</p>
         </details>
         <details>
-          <summary>У соседей уже стоят дома, а в объявлении указано ИЖС — зачем проверять?</summary>
+          <summary id="service-question-2">У соседей уже стоят дома, а в объявлении указано ИЖС — зачем проверять?</summary>
           <p>Соседние дома могли быть построены и зарегистрированы раньше или в иных границах охранных зон, а категория ИЖС сама по себе не отменяет ограничения газопроводов, приаэродромных подзон, санитарных поясов водоснабжения и местных ПЗЗ (отступов и процента застройки). Проверка до задатка снижает риск получить отказ при уведомлении о строительстве или регистрации дома.</p>
         </details>
         <details>
-          <summary>Чем вы отличаетесь от бесплатного Геопортала Подмосковья и отчётов площадок объявлений?</summary>
+          <summary id="service-question-3">Чем вы отличаетесь от бесплатного Геопортала Подмосковья и отчётов площадок объявлений?</summary>
           <p><strong>Скоростью, приёмом ссылок и разбором с юристом.</strong> Площадки объявлений обычно проверяют базовый регистрационный статус объекта, но не анализируют местные ПЗЗ, отступы и пространственные ограничения. Государственные геопорталы требуют готовый кадастровый номер и выдают сухой список слоёв без оценки критичности. TerraLogicX находит участок даже по ссылке на объявление, сводит ПЗЗ и зоны в понятный документ и включает 15-минутный разговор с юристом.</p>
         </details>
         <details>
-          <summary>Почему вы не проверяете собственника, долги и историю сделок?</summary>
+          <summary id="service-question-4">Почему вы не проверяете собственника, долги и историю сделок?</summary>
           <p>Сведения о фамилии и личных данных собственника в публичных реестрах закрыты для третьих лиц, поэтому полноценную проверку продавца (паспорт, доверенности, долги, банкротство, судебные споры) корректно проводить перед самой сделкой с юристом по документам владельца. TerraLogicX закрывает первый этап: быстро и недорого отсеивает участки с проблемами по земле ещё до переговоров и расходов на полное сопровождение.</p>
         </details>
         <details>
-          <summary>Можно ли бесплатно заказать ГПЗУ самостоятельно, и нет ли подписок после 500 ₽?</summary>
+          <summary id="service-question-5">Можно ли бесплатно заказать ГПЗУ самостоятельно, и нет ли подписок после 500 ₽?</summary>
           <p>Градостроительный план (ГПЗУ) действительно бесплатный, но по закону его заказывает только правообладатель (собственник), а подготовка в Московской области занимает до 14 рабочих дней — до внесения задатка продавцы редко ждут три недели. Оплата в TerraLogicX строго разовая: <strong>500 ₽ за первый отчёт</strong> (1 раз на аккаунт Телеграм), последующие — <strong>3 000 ₽</strong>, без скрытых подписок и автосписаний.</p>
         </details>
         <details>
-          <summary>Я могу сам спросить обычную нейросеть. В чём разница?</summary>
+          <summary id="service-question-6">Я могу сам спросить обычную нейросеть. В чём разница?</summary>
           <p><strong>Общий список документов — не список для вашего участка.</strong> Без данных из кадастровых и градостроительных баз универсальный чат не увидит, какие зоны пересекают конкретный участок, и может выдумать параметры застройки. TerraLogicX берёт сбор доступных сведений и сопоставление границ на себя, а спорные выводы можно обсудить на разборе с юристом.</p>
         </details>
         <details>
-          <summary>Зачем экспресс-проверка, если есть риелтор?</summary>
+          <summary id="service-question-7">Зачем экспресс-проверка, если есть риелтор?</summary>
           <p>Проверку с юристом или риелтором обычно оплачивают, когда участок уже выбран к сделке. Пока вы сравниваете варианты, удобнее быстро прогнать интересные объявления: отправьте ссылку, кадастровый номер или координаты в бот и за 10 минут решите, стоит ли ехать на просмотр и что спросить у продавца.</p>
         </details>
         <details>
-          <summary>Я заплачу и получу «данных недостаточно»?</summary>
+          <summary id="service-question-8">Я заплачу и получу «данных недостаточно»?</summary>
           <p><strong>Без балла — не значит без результата.</strong> Если ключевой вопрос остаётся открытым (например, сведения о границах расходятся и нельзя надёжно определить пересечение с зоной), методика не выставляет балл наугад. В отчёте будет прямо показано, что удалось установить и каких документов не хватает — именно их нужно запросить у продавца.</p>
         </details>
         <details>
-          <summary>Когда придёт отчёт и как проходит включённый разбор?</summary>
+          <summary id="service-question-9">Когда придёт отчёт и как проходит включённый разбор?</summary>
           <p>Отчёт поступит в чат бота до 10 минут после подтверждения оплаты. В цену включён один звонок с юристом до 15 минут. Запросите его командой <code>/support</code> после получения отчёта — время звонка согласуем отдельно.</p>
         </details>
         <details>
-          <summary>Кто готовит отчёт?</summary>
+          <summary id="service-question-10">Кто готовит отчёт?</summary>
           <p>TerraLogicX автоматически собирает и сопоставляет доступные данные, а оценку рассчитывает по методике TerraLogicX 6.3, разработанной юристом Алексеем Тихомировым. Это автоматизированная экспресс-проверка, а не индивидуальное заключение юриста.</p>
         </details>
         <details>
-          <summary>Можно начать проверку без кадастрового номера?</summary>
+          <summary id="service-question-11">Можно начать проверку без кадастрового номера?</summary>
           <p>Да. Вставьте ссылку на объявление о продаже или координаты участка. В обоих случаях бот сначала бесплатно найдёт и покажет кадастровый номер. Вы подтвердите нужный участок, и только после этого бот предложит оплату. Если участок не удалось определить по ссылке или координатам, уточните кадастровый номер у продавца.</p>
         </details>
         <details>
-          <summary>Что делать при ошибке оплаты или если нужен возврат?</summary>
+          <summary id="service-question-12">Что делать при ошибке оплаты или если нужен возврат?</summary>
           <p>Если отчёт не пришёл, возникла ошибка оплаты или нужен возврат, обратитесь в поддержку через команду <code>/support</code> в боте (укажите номер заказа, если он есть) или напишите на <a href="mailto:terralogicx@yandex.com">terralogicx@yandex.com</a>. Если оплата подтверждена, но отчёт не доставлен, поддержка повторно отправит его или оформит возврат по условиям <a href="offer.html#refund">публичной оферты</a>.</p>
         </details>
         <details>
-          <summary>Я ещё выбираю. Нужно проверять каждое объявление?</summary>
+          <summary id="service-question-13">Я ещё выбираю. Нужно проверять каждое объявление?</summary>
           <p>Нет. Проверяйте только те варианты, которые всерьёз рассматриваете к поездке или внесению задатка.</p>
         </details>
       </div>
@@ -904,7 +906,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
   }
 
   var consentSettings = document.createElement('button');
-  consentSettings.type = 'button'; consentSettings.textContent = 'Настройки аналитики';
+  consentSettings.type = 'button'; consentSettings.textContent = 'Настройки cookie';
   consentSettings.className = 'analytics-settings';
   consentSettings.addEventListener('click', function(){ if(cookieBanner){ cookieBanner.classList.add('is-visible'); } });
   document.querySelector('footer').appendChild(consentSettings);
