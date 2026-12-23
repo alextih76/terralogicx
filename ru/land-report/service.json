@@ -1,0 +1,69 @@
+{
+  "name": "TerraLogicX — экспресс-проверка участка",
+  "url": "https://terralogicx.com/ru/land-report/",
+  "language": "ru",
+  "areaServed": "Московская область",
+  "checks": [
+    "Доступные ПЗЗ и параметры застройки",
+    "Выявленные охранные и другие зоны",
+    "Пересечения по доступным пространственным данным"
+  ],
+  "deliverables": [
+    "PDF-отчёт с доступными картами, выводами и рекомендациями",
+    "Предварительный балл только при достаточности данных",
+    "Разбор готового отчёта с юристом до 15 минут по отдельной записи"
+  ],
+  "prices": {
+    "currency": "RUB",
+    "firstReport": 500,
+    "firstReportCondition": "Один раз на аккаунт Telegram",
+    "subsequentReport": 3000,
+    "subscription": false
+  },
+  "delivery": "До 10 минут после подтверждения оплаты согласно условиям услуги",
+  "limitations": [
+    "Не проверяет продавца, долги и историю прав",
+    "Не заменяет инженерные изыскания и индивидуальное юридическое заключение",
+    "Не гарантирует согласование строительства",
+    "При недостатке данных балл не присваивается"
+  ],
+  "orderUrl": "https://t.me/terra_logic_x_bot",
+  "questionsUrl": "https://t.me/terra_logic_x",
+  "termsUrl": "https://terralogicx.com/ru/land-report/offer.html",
+  "privacyUrl": "https://terralogicx.com/ru/land-report/privacy.html",
+  "sampleReportUrl": "https://terralogicx.com/ru/land-report/assets/primer-otcheta.pdf",
+  "faq": [
+    {
+      "question": "Как узнать, входит ли участок в ЗОУИТ?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-1"
+    },
+    {
+      "question": "Можно ли строить в охранной зоне газопровода?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-2"
+    },
+    {
+      "question": "На каком расстоянии от газопровода можно строить?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-3"
+    },
+    {
+      "question": "Можно ли строить дом на участке с водоохранной зоной?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-4"
+    },
+    {
+      "question": "Можно ли строить жилой дом на приаэродромной территории?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-5"
+    },
+    {
+      "question": "Можно ли на участке ИЖС построить два дома?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-6"
+    },
+    {
+      "question": "Что нужно проверить перед покупкой земельного участка?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-7"
+    },
+    {
+      "question": "Сколько стоит проверить участок перед покупкой?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-8"
+    }
+  ]
+}
