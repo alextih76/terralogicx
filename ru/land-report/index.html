@@ -314,6 +314,8 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
   .score{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#situacii aside{margin:18px 0;padding:14px;border-left:3px solid var(--green);background:var(--paper)}#situacii aside strong{display:block;margin-bottom:8px}#situacii aside a{display:block;margin:8px 0;overflow-wrap:anywhere}#situacii article{padding:0 4px 18px}#service-facts dl{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:12px 24px}#service-facts dt,#service-facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.analytics-settings{display:block;margin:10px auto 24px;padding:10px 16px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}.cookie-banner{position:static;margin:0;border-radius:0;max-width:none;width:100%;padding:12px 20px;font-size:13px;box-shadow:none}.cookie-banner.is-visible{display:flex}.cookie-banner .btn{padding:8px 12px}.mobile-price{display:none}@media(max-width:560px){#service-facts dl{grid-template-columns:1fr;gap:0}#service-facts dt{border:0;padding-bottom:0}#service-facts dd{padding-top:4px}.cookie-banner.is-visible{flex-direction:column;align-items:stretch;gap:8px}.mobile-price{display:block;font-weight:700;color:var(--green);margin:8px 0}}
 </style>
 <link rel="icon" type="image/svg+xml" href="/ru/land-report/assets/favicon.svg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://terralogicx.com/ru/land-report/#provider", "name": "TerraLogicX", "legalName": "ООО «ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ»", "taxID": "5260484313", "email": "terralogicx@yandex.com", "url": "https://terralogicx.com/ru/land-report/"}, {"@type": "Service", "@id": "https://terralogicx.com/ru/land-report/#service", "name": "Экспресс-проверка градостроительных ограничений земельного участка", "serviceType": "Автоматизированная проверка ПЗЗ и охранных зон", "description": "Предварительный анализ доступных градостроительных данных. Не заменяет проверку продавца и индивидуальное юридическое заключение.", "url": "https://terralogicx.com/ru/land-report/", "provider": {"@id": "https://terralogicx.com/ru/land-report/#provider"}, "areaServed": {"@type": "AdministrativeArea", "name": "Московская область"}, "offers": [{"@type": "Offer", "name": "Первый отчёт — один раз на аккаунт Telegram", "price": "500", "priceCurrency": "RUB", "url": "https://terralogicx.com/ru/land-report/"}, {"@type": "Offer", "name": "Последующий отчёт по участку", "price": "3000", "priceCurrency": "RUB", "url": "https://terralogicx.com/ru/land-report/"}]}]}</script>
@@ -338,7 +340,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
       <div class="hero-copy">
         <p class="eyebrow">Экспресс-проверка участка · Московская область</p>
         <h1 id="hero-title">Проверьте участок в Подмосковье на запреты стройки до задатка — за 10 минут</h1>
-        <p id="hero-subtitle">Покажем, какие местные правила застройки (ПЗЗ) и охранные зоны (газ, вода, аэропорты, ЛЭП) действуют на участке и какие документы запросить у продавца. Отправьте ссылку на объявление о продаже, кадастровый номер или координаты — бот сам найдёт участок до оплаты.</p>
+        <p class="mobile-price">Первый отчёт — 500 ₽ · последующие — 3 000 ₽</p><p id="hero-subtitle">Покажем, какие местные правила застройки (ПЗЗ) и охранные зоны (газ, вода, аэропорты, ЛЭП) действуют на участке и какие документы запросить у продавца. Отправьте ссылку на объявление о продаже, кадастровый номер или координаты — бот сам найдёт участок до оплаты.</p>
 
         <form class="widget" data-tlx-widget="hero" novalidate>
           <label class="widget-label" for="hero-query">Введите кадастровый номер участка (МО), координаты или ссылку на объявление</label>
@@ -360,7 +362,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
           <div class="widget-alt">
             <button type="button" class="link-plain" data-open-bot="hero_no_num">Нет номера под рукой? Открыть бота и сохранить на потом</button>
           </div>
-        </form>
+        </form><noscript><p><a href="https://t.me/terra_logic_x_bot">Открыть бота для заказа отчёта</a>. Скопируйте данные участка и отправьте их боту вручную.</p></noscript>
 
         <p class="facts">
           <strong>Первый отчёт — 500 ₽. Последующие — 3 000 ₽ за участок. Разбор с юристом до 15 минут включён.</strong><br>
@@ -429,7 +431,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
         <article class="card">
           <span class="num">04 / РАЗБОР С ЮРИСТОМ</span>
           <h3>Звонок до 15 минут в цене</h3>
-          <p>Если в отчёте остались вопросы, отправьте команду <code>/support</code> после получения отчёта после получения документа и согласуйте время звонка.</p>
+          <p>Если в отчёте остались вопросы, отправьте команду <code>/support</code> после получения отчёта и согласуйте время звонка.</p>
         </article>
       </div>
     </div>
@@ -630,7 +632,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
   </section>
 
 <section class="section white"><div class="wrap"><h2>Есть вопрос по услуге?</h2><p><a href="https://t.me/terra_logic_x" target="_blank" rel="noopener noreferrer">Задать вопрос в Telegram →</a></p><p>Проверка конкретного участка и подготовка отчёта — отдельная платная услуга.</p></div></section>
-<section class="section white" id="service-facts"><div class="wrap"><h2>Коротко об услуге TerraLogicX</h2><dl><dt><strong>Территория</strong></dt><dd>Московская область.</dd><dt><strong>Проверка</strong></dt><dd>Доступные ПЗЗ, параметры застройки и выявленные зоны ограничений.</dd><dt><strong>Результат</strong></dt><dd>PDF с выводами и рекомендациями. Балл — только при достаточности данных.</dd><dt><strong>Цена и срок</strong></dt><dd>Первый отчёт — 500 ₽ один раз на аккаунт Telegram, последующие — 3 000 ₽. До 10 минут после подтверждения оплаты. Без подписок.</dd><dt><strong>Консультация</strong></dt><dd>Разбор готового отчёта до 15 минут включён; время согласуется отдельно.</dd><dt><strong>Ограничения</strong></dt><dd>Не проверяем продавца и историю прав. Не заменяем изыскания и не гарантируем согласование строительства.</dd></dl><p><a href="service.json">Сведения об услуге в JSON</a> · <a href="offer.html">Условия услуги</a> · <a href="https://t.me/terra_logic_x">Задать вопрос в Telegram</a></p><h3>Ответы по ситуациям</h3><ul><li><a href="#land-situation-1">Как узнать, входит ли участок в ЗОУИТ?</a></li><li><a href="#land-situation-2">Можно ли строить в охранной зоне газопровода?</a></li><li><a href="#land-situation-3">На каком расстоянии от газопровода можно строить?</a></li><li><a href="#land-situation-4">Можно ли строить дом на участке с водоохранной зоной?</a></li><li><a href="#land-situation-5">Можно ли строить жилой дом на приаэродромной территории?</a></li><li><a href="#land-situation-6">Можно ли на участке ИЖС построить два дома?</a></li><li><a href="#land-situation-7">Что нужно проверить перед покупкой земельного участка?</a></li><li><a href="#land-situation-8">Сколько стоит проверить участок перед покупкой?</a></li></ul></div></section>
+<section class="section white" id="service-facts"><div class="wrap"><h2>Коротко об услуге TerraLogicX</h2><p><a class="btn btn-primary" href="https://t.me/terra_logic_x_bot" target="_blank" rel="noopener noreferrer">Заказать отчёт в Telegram ↗</a></p><dl><dt><strong>Территория</strong></dt><dd>Московская область.</dd><dt><strong>Проверка</strong></dt><dd>Доступные ПЗЗ, параметры застройки и выявленные зоны ограничений.</dd><dt><strong>Результат</strong></dt><dd>PDF с выводами и рекомендациями. Балл — только при достаточности данных.</dd><dt><strong>Цена и срок</strong></dt><dd>Первый отчёт — 500 ₽ один раз на аккаунт Telegram, последующие — 3 000 ₽. До 10 минут после подтверждения оплаты. Без подписок.</dd><dt><strong>Консультация</strong></dt><dd>Разбор готового отчёта до 15 минут включён; время согласуется отдельно.</dd><dt><strong>Ограничения</strong></dt><dd>Не проверяем продавца и историю прав. Не заменяем изыскания и не гарантируем согласование строительства.</dd></dl><p><a href="service.json">Сведения об услуге в JSON</a> · <a href="offer.html">Условия услуги</a> · <a href="https://t.me/terra_logic_x">Задать вопрос в Telegram</a></p><h3>Ответы по ситуациям</h3><ul><li><a href="#land-situation-1">Как узнать, входит ли участок в ЗОУИТ?</a></li><li><a href="#land-situation-2">Можно ли строить в охранной зоне газопровода?</a></li><li><a href="#land-situation-3">На каком расстоянии от газопровода можно строить?</a></li><li><a href="#land-situation-4">Можно ли строить дом на участке с водоохранной зоной?</a></li><li><a href="#land-situation-5">Можно ли строить жилой дом на приаэродромной территории?</a></li><li><a href="#land-situation-6">Можно ли на участке ИЖС построить два дома?</a></li><li><a href="#land-situation-7">Что нужно проверить перед покупкой земельного участка?</a></li><li><a href="#land-situation-8">Сколько стоит проверить участок перед покупкой?</a></li></ul></div></section>
 <section class="section white"><div class="wrap"><h2>Инструкции и случаи</h2><p><a href="/ru/guides/gas-pipeline-protection-zone/">Газопровод на участке: что проверить до задатка →</a></p><p><a href="/ru/guides/">Все инструкции</a></p></div></section><section class="section white" id="situacii"><div class="wrap faq-grid"><div><p class="eyebrow">Перед покупкой участка</p><h2>Ограничения: конкретные ситуации</h2><p class="lead">ПЗЗ, ЗОУИТ, газопроводы, вода и аэропорты: что проверить до задатка.</p></div><div><details><summary id="land-situation-1">Как узнать, входит ли участок в ЗОУИТ?</summary><article><p>Найдите участок по кадастровому номеру на публичной карте НСПД и включите слой «Зоны с особыми условиями использования территорий» (ЗОУИТ). Сравните границы зоны с местом, где собираетесь строить дом. Даже узкая полоса может пересечь всю площадку под фундамент.</p><p>Некоторые зоны по закону действуют ещё до внесения сведений в Единый государственный реестр недвижимости (ЕГРН). Поэтому одной выписки для проверки может быть недостаточно.</p><strong>Что проверить</strong><ul><li>Сверьте границы участка на карте с выпиской из ЕГРН об объекте недвижимости.</li><li>Попросите продавца показать градостроительный план земельного участка (ГПЗУ).</li><li>Найдите документ, который устанавливает ограничения, и проверьте, относятся ли они к жилым домам.</li><li>Если сведения расходятся, запросите уточнение в органе, установившем зону.</li></ul><aside><strong>Источники</strong><a href="https://nspd.gov.ru/" target="_blank" rel="noopener">Карта НСПД</a><a href="https://www.consultant.ru/document/cons_doc_LAW_304066/2f2f19d786e4d18472d3508871a9af6e482ad9ca/" target="_blank" rel="noopener">Закон № 342-ФЗ, ст. 26, ч. 8</a><a href="https://www.adm-nmar.ru/news/detail/18886/" target="_blank" rel="noopener">Разъяснения Роскадастра от 24.11.2026</a></aside><p class="help">В отчёте TerraLogicX вы увидите выявленные пересечения на карте и узнаете, какие ограничения стоит уточнить до покупки.</p></article></details>
 <details><summary id="land-situation-2">Можно ли строить в охранной зоне газопровода?</summary><article><p>Возводить новый жилой дом в охранной зоне распределительного или магистрального газопровода запрещено. Если зона занимает только часть участка, проверьте, поместится ли дом за её пределами с учётом расстояния до трубы и отступов от границ участка.</p><p>В 2026 году Верховный суд отказал покупателю в требовании перенести газопровод. Сведений об охранной зоне в ЕГРН и ГПЗУ не было, но часть трубы была видна при осмотре. Газопровод построили законно ещё до возникновения прав покупателя на землю.</p><strong>Что проверить</strong><ul><li>Уточните у оператора тип газопровода и расположение трассы.</li><li>Осмотрите участок и соседние территории. Обратите внимание на трубы, опоры и указатели.</li><li>Нанесите на план границы охранной зоны и контур будущего дома.</li></ul><aside><strong>Источники</strong><a href="https://www.tog.ru/wp-content/uploads/2020/05/20200507_post_878.pdf" target="_blank" rel="noopener">Постановление № 878, пп. 7 и 14</a><a href="https://base.garant.ru/71764524/" target="_blank" rel="noopener">Постановление № 1083, пп. 3 и 4</a><a href="https://vsrf.ru/lk/practice/stor_pdf/2575840" target="_blank" rel="noopener">Определение ВС РФ от 13.10.2026 № 25-КГ26-7-К4</a></aside><p class="help">Отчёт TerraLogicX покажет доступные сведения об охранных зонах и поможет понять, что нужно запросить у оператора газопровода.</p></article></details>
 <details><summary id="land-situation-3">На каком расстоянии от газопровода можно строить?</summary><article><p>Для подземного распределительного газопровода природного газа при давлении до 0,005 МПа включительно таблица В.1 СП 62.13330.2011 указывает минимум 2 м до фундамента. При давлении свыше 0,005 до 0,3 МПа включительно расстояние увеличивается до 4 м, а свыше 0,3 до 0,6 МПа включительно — до 7 м.</p><p>Расстояние измеряют по горизонтали между ближайшими поверхностями трубы и фундамента. Например, если охранная зона заканчивается в двух метрах от оси трубы, а до фундамента требуется четыре метра от поверхности трубы, дом сразу за границей зоны размещать нельзя.</p><strong>Что проверить</strong><ul><li>Уточните у оператора назначение, давление и диаметр газопровода.</li><li>Установите трассу трубы по актуальной инженерной съёмке.</li><li>Для магистрального газопровода запросите отдельный расчёт. Приведённые значения к нему не применяются.</li></ul><aside><strong>Источники</strong><a href="https://kmdrus.ru/uploads/sp/%D0%A1%D0%9F_62.13330.2011.pdf#page=39" target="_blank" rel="noopener">СП 62.13330.2011, таблица В.1, строка 9</a><a href="https://www.tog.ru/wp-content/uploads/2020/05/20200507_post_878.pdf" target="_blank" rel="noopener">Постановление № 878, п. 7</a><a href="https://www.vsrf.ru/documents/all/30130/" target="_blank" rel="noopener">Обзор Президиума ВС РФ от 23.06.2021, пп. 2–3</a></aside><p class="help">Отчёт TerraLogicX поможет выявить риск, а точное положение фундамента определит проектировщик по техническим данным.</p></article></details>
@@ -730,12 +732,22 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
           <button type="button" class="link-plain" data-open-bot="closing_no_num">Открыть бота без ввода номера</button>
           <a class="btn btn-ghost" href="assets/primer-otcheta.pdf" target="_blank" rel="noopener" data-pdf-preview>Посмотреть пример PDF ↗</a>
         </div>
-      </form>
+      </form><noscript><p><a href="https://t.me/terra_logic_x_bot">Открыть бота для заказа отчёта</a>. Скопируйте данные участка и отправьте их боту вручную.</p></noscript>
 
       <p class="closing-note">Автоматизированная экспресс-проверка, не индивидуальное заключение юриста. <a href="offer.html">Публичная оферта</a> · <a href="privacy.html">Политика обработки ПДн</a> · <a href="consent.html">Согласие на обработку ПДн</a>.</p>
     </div>
   </section>
 </main>
+
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании файлов cookie">
+  <div>
+    Этот сайт использует файлы cookie и сервис веб-аналитики <strong>Яндекс.Метрика</strong> (ООО «Яндекс») для анализа посещаемости и улучшения работы сервиса. Подробнее — в <a href="privacy.html">Политике обработки персональных данных</a> и <a href="consent.html">Согласии на обработку ПДн</a>.
+  </div>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-dark-ghost btn-sm" id="cookie-accept">Принять</button>
+    <button type="button" class="btn btn-dark-ghost btn-sm" id="cookie-decline">Отклонить</button>
+  </div>
+</div>
 
 <footer>
   <div class="wrap footer-grid">
@@ -749,8 +761,8 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
     </div>
 
     <div class="footer-col">
-      <h4>Поддержка</h4>
-      <p>Бот в Телеграм: <button type="button" class="link-plain link-plain-dark" data-open-bot="footer_support">@terra_logic_x_bot</button> · <code>/support</code></p>
+      <h4>Поддержка</h4><p><a href="https://t.me/terra_logic_x" target="_blank" rel="noopener noreferrer">Задать вопрос: @terra_logic_x</a></p>
+      <p>Бот в Телеграм: <a href="https://t.me/terra_logic_x_bot" target="_blank" rel="noopener noreferrer">@terra_logic_x_bot</a> · <code>/support</code></p>
       <p><a href="mailto:terralogicx@yandex.com">terralogicx@yandex.com</a></p>
     </div>
 
@@ -785,8 +797,8 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
         <p style="font-size:15px;color:var(--muted);line-height:1.5">
           В боте вы бесплатно увидите найденный кадастровый номер участка и только потом выберете оплату (первый отчёт — 500 ₽).
         </p>
-        <a class="btn btn-primary" id="modal-tg-app" href="#open-tg">Открыть в приложении Телеграм ↗</a>
-        <a class="btn btn-dark-ghost" id="modal-tg-web" href="#open-tg-web" target="_blank" rel="noopener">Открыть через браузер ↗</a>
+        <a class="btn btn-primary" id="modal-tg-app" href="tg://resolve?domain=terra_logic_x_bot">Открыть в приложении Телеграм ↗</a>
+        <a class="btn btn-dark-ghost" id="modal-tg-web" href="https://t.me/terra_logic_x_bot" target="_blank" rel="noopener">Открыть через браузер ↗</a>
         <button type="button" class="btn btn-dark-ghost" id="modal-copy-handle">Скопировать @terra_logic_x_bot</button>
       </div>
       <div class="modal-qr">
@@ -802,15 +814,6 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
 </div>
 
 <!-- Cookie-баннер (152-ФЗ) -->
-<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании файлов cookie">
-  <div>
-    Этот сайт использует файлы cookie и сервис веб-аналитики <strong>Яндекс.Метрика</strong> (ООО «Яндекс») для анализа посещаемости и улучшения работы сервиса. Подробнее — в <a href="privacy.html">Политике обработки персональных данных</a> и <a href="consent.html">Согласии на обработку ПДн</a>.
-  </div>
-  <div class="cookie-btns">
-    <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Принять</button>
-    <button type="button" class="btn btn-dark-ghost btn-sm" id="cookie-decline">Отклонить</button>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -902,7 +905,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
 
   var consentSettings = document.createElement('button');
   consentSettings.type = 'button'; consentSettings.textContent = 'Настройки аналитики';
-  consentSettings.style.cssText = 'display:block;margin:16px auto;padding:10px 16px;cursor:pointer';
+  consentSettings.className = 'analytics-settings';
   consentSettings.addEventListener('click', function(){ if(cookieBanner){ cookieBanner.classList.add('is-visible'); } });
   document.querySelector('footer').appendChild(consentSettings);
 
@@ -1005,6 +1008,13 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
     var coords = val.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)$/);
     if(coords){ return Math.abs(Number(coords[1])) <= 90 && Math.abs(Number(coords[2])) <= 180; }
     try{ var url = new URL(/^https?:\/\//i.test(val) ? val : 'https://' + val); return ['http:', 'https:'].indexOf(url.protocol) >= 0 && url.hostname.indexOf('.') > 0 && !url.username && !url.password && !/\s/.test(val); }catch(e){ return false; }
+  }
+
+  async function copyToClipboard(text){
+    if(navigator.clipboard && window.isSecureContext){
+      try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+    }
+    return copySyncWithFallback(text);
   }
 
   function copySyncWithFallback(text){
@@ -1124,17 +1134,17 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
     }
   });
   if(modalRecopyBtn){
-    modalRecopyBtn.addEventListener('click', function(){
-      var ok = copySyncWithFallback(lastSubmittedValue);
+    modalRecopyBtn.addEventListener('click', async function(){
+      var ok = await copyToClipboard(lastSubmittedValue);
       if(modalCopiedStatus){
         modalCopiedStatus.textContent = ok ? 'Скопировано! Вставьте значение в чат бота' : 'Выделите и скопируйте строку вручную';
       }
     });
   }
   if(modalCopyHandle){
-    modalCopyHandle.addEventListener('click', function(){
+    modalCopyHandle.addEventListener('click', async function(){
       var handle = '@' + BOT_USERNAME;
-      var ok = copySyncWithFallback(handle);
+      var ok = await copyToClipboard(handle);
       modalCopyHandle.textContent = ok ? 'Скопировано: ' + handle : handle;
       setTimeout(function(){
         modalCopyHandle.textContent = 'Скопировать @' + BOT_USERNAME;
@@ -1164,7 +1174,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
       });
     }
 
-    form.addEventListener('submit', function(e){
+    form.addEventListener('submit', async function(e){
       e.preventDefault();
       clearError();
 
@@ -1185,7 +1195,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
       var elapsed = Date.now() - PAGE_START_TS;
       var isAutomated = hpFilled || navigator.webdriver === true || !e.isTrusted || (!humanInteracted && elapsed < 3000);
 
-      var copiedOk = copySyncWithFallback(val);
+      var copiedOk = await copyToClipboard(val);
 
       if(isAutomated){
         setVisitParams({bot_detected: 1});
