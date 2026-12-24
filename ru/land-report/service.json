@@ -217,7 +217,7 @@
   "methodology": {
     "name": "TerraLogicX",
     "version": "6.3",
-    "url": "https://terralogicx.com/ru/land-report/#metodika",
+    "url": "https://terralogicx.com/ru/methodology/",
     "scoreMin": 0,
     "scoreMax": 100,
     "scoreRequired": false
@@ -230,7 +230,12 @@
     "questionsAndConsultationUrl": "https://t.me/terra_logic_x"
   },
   "guides": [
-    "https://terralogicx.com/ru/guides/gas-pipeline-protection-zone/"
+    "https://terralogicx.com/ru/guides/gas-pipeline-protection-zone/",
+    "https://terralogicx.com/ru/guides/check-land-by-cadastral-number/",
+    "https://terralogicx.com/ru/guides/check-zouit/",
+    "https://terralogicx.com/ru/guides/water-protection-zone/",
+    "https://terralogicx.com/ru/guides/flooding-zones/"
   ],
-  "casesUrl": "https://terralogicx.com/ru/cases/"
+  "casesUrl": "https://terralogicx.com/ru/cases/",
+  "dataSourcesUrl": "https://terralogicx.com/ru/data-sources/"
 }
