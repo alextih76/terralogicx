@@ -182,7 +182,6 @@
     }
   ],
   "consultation": {
-    "included": false,
     "durationMinutesMax": 15,
     "bookingUrl": "https://t.me/terra_logic_x",
     "booking": "Для записи напишите @terra_logic_x в Telegram. Время и способ связи согласуются в переписке.",
@@ -212,7 +211,7 @@
   "deliveryMinutesMax": 10,
   "author": {
     "name": "Алексей Тихомиров",
-    "url": "https://terralogicx.com/ru/land-report/#author"
+    "url": "https://terralogicx.com/ru/experts/alexey-tikhomirov/"
   },
   "methodology": {
     "name": "TerraLogicX",
@@ -237,5 +236,11 @@
     "https://terralogicx.com/ru/guides/flooding-zones/"
   ],
   "casesUrl": "https://terralogicx.com/ru/cases/",
-  "dataSourcesUrl": "https://terralogicx.com/ru/data-sources/"
+  "dataSourcesUrl": "https://terralogicx.com/ru/data-sources/",
+  "provider": {
+    "name": "ООО «ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ»",
+    "inn": "5260484313",
+    "ogrn": "1225200022563"
+  },
+  "businessUrl": "https://terralogicx.com/ru/developers/"
 }
