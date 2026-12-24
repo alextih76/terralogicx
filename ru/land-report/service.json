@@ -45,7 +45,8 @@
           "title": "Закон № 342-ФЗ, ст. 26, ч. 8",
           "url": "https://www.consultant.ru/document/cons_doc_LAW_304066/2f2f19d786e4d18472d3508871a9af6e482ad9ca/"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "Можно ли строить в охранной зоне газопровода?",
@@ -64,7 +65,8 @@
           "title": "Определение ВС РФ от 13.10.2026 № 25-КГ26-7-К4",
           "url": "https://vsrf.ru/lk/practice/stor_pdf/2575840"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "На каком расстоянии от газопровода можно строить?",
@@ -83,7 +85,8 @@
           "title": "Обзор Президиума ВС РФ от 23.06.2021, пп. 2–3",
           "url": "https://www.vsrf.ru/documents/all/30130/"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "Можно ли строить дом на участке с водоохранной зоной?",
@@ -102,7 +105,8 @@
           "title": "ВС РФ о береговой полосе, 22.05.2026",
           "url": "https://vsrf.ru/press_center/news/35897/"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "Можно ли строить жилой дом на приаэродромной территории?",
@@ -121,7 +125,8 @@
           "title": "Пример решения Росавиации для Шереметьево",
           "url": "https://www.consultant.ru/document/cons_doc_LAW_354889/3539e269674e61d1683f5f1fc75da7a91f9019e7/"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "Можно ли на участке ИЖС построить два дома?",
@@ -140,7 +145,8 @@
           "title": "Пример регламента Ж-2 в Химках, PDF",
           "url": "https://easuz.mosreg.ru/Arip/api/Core/FileStorage/GetDownload?fileHash=4377199BCF279889DF0837D9BEF5513B&amp;fileName=%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82+%D0%96-2+%D0%9F%D0%97%D0%97+%D0%A5%D0%B8%D0%BC%D0%BA%D0%B8.pdf"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "Что нужно проверить перед покупкой земельного участка?",
@@ -159,7 +165,8 @@
           "title": "Пленум ВС РФ № 44 от 12.12.2023, пп. 21–22",
           "url": "https://www.consultant.ru/document/cons_doc_LAW_464555/"
         }
-      ]
+      ],
+      "relatedLinks": []
     },
     {
       "question": "Сколько стоит проверить участок перед покупкой?",
@@ -167,16 +174,18 @@
       "answer": "Первый экспресс-отчёт TerraLogicX стоит 500 ₽ — скидка действует один раз на аккаунт Telegram. Последующие отчёты стоят 3 000 ₽ за участок, без подписок и автосписаний. В отчёт входят карта выявленных ограничений и рекомендации по дальнейшей проверке. Предварительный балл по 100-балльной шкале выставляется только при достаточности данных; иначе отчёт объясняет, каких сведений не хватает, без присвоения балла. В стоимость отчёта за 3 000 ₽ включён один разбор готового отчёта с юристом до 15 минут (в первый отчёт за 500 ₽ разбор не входит); для записи напишите  @terra_logic_x  в Telegram. Время и способ связи согласуются в переписке. Публичной картой НСПД можно пользоваться бесплатно. Правообладатель также может бесплатно получить ГПЗУ. В Подмосковье срок предоставления этой услуги составляет 14 рабочих дней. Если вы ещё выбираете землю, попросите продавца предоставить готовый документ.",
       "sources": [
         {
-          "title": "@terra_logic_x",
-          "url": "https://t.me/terra_logic_x"
-        },
-        {
           "title": "Градостроительный кодекс РФ, ст. 57.3, ч. 3 и 6",
           "url": "https://www.consultant.ru/document/cons_doc_LAW_51040/fb76ce1fdb5356574b298a9dcdafcfc8fc6c937b/"
         },
         {
           "title": "Правительство Московской области о выдаче ГПЗУ, 18.03.2026",
           "url": "https://mosreg.ru/sobytiya/novosti/news-submoscow/zhiteli-podmoskovya-oformili-gpzu-pochti-16-tys-raz-s-nachala-goda/amp"
+        }
+      ],
+      "relatedLinks": [
+        {
+          "title": "@terra_logic_x",
+          "url": "https://t.me/terra_logic_x"
         }
       ]
     }
@@ -242,5 +251,12 @@
     "inn": "5260484313",
     "ogrn": "1225200022563"
   },
-  "businessUrl": "https://terralogicx.com/ru/developers/"
+  "businessUrl": "https://terralogicx.com/ru/developers/",
+  "cases": [
+    "https://terralogicx.com/ru/cases/forest-recreation/",
+    "https://terralogicx.com/ru/cases/territory-restrictions/",
+    "https://terralogicx.com/ru/cases/zoning-lease-dispute/",
+    "https://terralogicx.com/ru/cases/forest-fire-refusal/",
+    "https://terralogicx.com/ru/cases/resort-project-structure/"
+  ]
 }
