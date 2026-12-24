@@ -11,7 +11,7 @@
   "deliverables": [
     "PDF-отчёт с доступными картами, выводами и рекомендациями",
     "Предварительный балл только при достаточности данных",
-    "Разбор готового отчёта с юристом до 15 минут по отдельной записи"
+    "Разбор готового отчёта с юристом до 15 минут по записи через @terra_logic_x в Telegram"
   ],
   "prices": {
     "currency": "RUB",
@@ -65,5 +65,11 @@
       "question": "Сколько стоит проверить участок перед покупкой?",
       "url": "https://terralogicx.com/ru/land-report/#land-situation-8"
     }
-  ]
+  ],
+  "consultation": {
+    "included": true,
+    "durationMinutesMax": 15,
+    "bookingUrl": "https://t.me/terra_logic_x",
+    "booking": "Для записи напишите @terra_logic_x в Telegram. Время и способ связи согласуются в переписке."
+  }
 }
