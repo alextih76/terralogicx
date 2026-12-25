@@ -279,7 +279,21 @@
     if(link){ link.addEventListener('click', function(){ sendGoal('telegram_click', {has_parcel: !!lastSubmittedValue}); }); }
   });
 
+  function landingStartPayload(value){
+    if(/^50:\d{2}:\d{6,7}:\d{1,6}$/.test(value)) return 'kn_' + value.replace(/:/g,'-');
+    var m=value.match(/^(\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(\d{1,3}(?:\.\d+)?)$/);
+    if(m && Number(m[1])<=90 && Number(m[2])<=180){
+      var a=m[1].includes('.')?m[1]:m[1]+'.0', b=m[2].includes('.')?m[2]:m[2]+'.0';
+      var payload='geo_'+a.replace('.','p')+'_'+b.replace('.','p');
+      if(payload.length<=64) return payload;
+    }
+    return '';
+  }
+
   function openBotModal(queryValue, copiedOk, triggerEl){
+    var payload=landingStartPayload(queryValue||'');
+    if(modalTgWeb) modalTgWeb.href='https://t.me/'+BOT_USERNAME+(payload?'?start='+payload:'');
+    if(modalTgApp) modalTgApp.href='tg://resolve?domain='+BOT_USERNAME+(payload?'&start='+payload:'');
     if(modalCopyHandle)modalCopyHandle.hidden=!!queryValue;
     lastTriggerEl = triggerEl || document.activeElement;
     lastSubmittedValue = queryValue || '';
@@ -287,7 +301,7 @@
       modalCopiedBox.hidden = false;
       modalQueryVal.textContent = queryValue;
       if(modalCopiedStatus){
-        modalCopiedStatus.textContent = copiedOk
+        modalCopiedStatus.textContent = payload ? 'Данные включены в ссылку. Откройте бота и подтвердите участок. Копирование — запасной вариант.' : copiedOk
           ? 'Скопировано в буфер обмена — просто вставьте в чат бота'
           : 'Нажмите кнопку ниже, чтобы скопировать данные для бота';
       }
