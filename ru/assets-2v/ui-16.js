@@ -40,3 +40,20 @@ const bar=document.querySelector('.bar'),field=get('hero-query');
 function pin(){bar.classList.toggle('past',field.closest('form').getBoundingClientRect().bottom<bar.offsetHeight)}
 addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin();
 })();
+
+;(()=>{
+const by=id=>document.getElementById(id),d=by('seller'),q=by('questions');
+if(!d||!d.showModal)return;
+let field;
+document.querySelectorAll('.sellopen').forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();field=a.closest('section').querySelector('[name=query]');d.showModal();d.scrollTop=0;by('copymsg').textContent='';
+}));
+by('sellclose').onclick=()=>d.close();
+by('sellorder').onclick=by('returnorder').onclick=()=>{d.close();field.focus();field.scrollIntoView({block:'center'})};
+q.onchange=()=>by('answered').textContent='Обсудили '+q.querySelectorAll(':checked').length+' из 25';
+by('copylist').onclick=async()=>{
+ const txt=Array.from(q.querySelectorAll('label'),(x,i)=>(i+1)+'. '+x.textContent).join('\n');
+ try{await navigator.clipboard.writeText(txt);by('copymsg').textContent='Все 25 вопросов скопированы.'}
+ catch{const area=document.createElement('textarea');area.value=txt;area.style.width='100%';area.setAttribute('aria-label','Список вопросов для копирования');by('copymsg').replaceChildren('Скопируйте выделенный текст.',area);area.select()}
+};
+})();
