@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>TerraLogicX · Interactive Deck (RU / EN)</title>
+  <style>
+    :root {
+      --navy-deep: #071521;
+      --navy: #0c2030;
+      --light: #f7f9f8;
+      --text: #1e293b;
+      --emerald: #0b7c6e;
+      --mint: #4ce0c3;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --orange: #c25525;
+      --amber: #f59e0b;
+      --crimson: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #162636 0%, #0b1117 70%);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px 80px;
+      overflow-x: hidden;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 200;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #0b7c6e, #4ce0c3);
+      transition: width 0.35s cubic-bezier(.22, 1, .36, 1);
+      box-shadow: 0 0 10px rgba(76, 224, 195, 0.6);
+    }
+
+    .deck { width: 100%; max-width: 1280px; position: relative; }
+
+    .slide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: none;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.55);
+      background: var(--light);
+      color: var(--navy);
+      container-type: inline-size;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideIn 0.38s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide.dark {
+      background: linear-gradient(135deg, #071521 0%, #0c2030 60%, #0a1b29 100%);
+      color: #f8fafc;
+    }
+
+    .pad {
+      width: 100%;
+      height: 100%;
+      padding: 5.2% 6% 4.2%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow { font-size: 1.45cqw; font-weight: 600; color: var(--mint); letter-spacing: 0.02em; }
+    .h1 { font-size: 5.1cqw; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; color: #fff; }
+    .h2 { font-size: 3.15cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: var(--navy); }
+    .dark .h2 { color: #f8fafc; }
+    .lead { font-size: 1.52cqw; line-height: 1.42; color: #334155; margin-top: 1.1cqw; }
+    .dark .lead { color: #cbd5e1; }
+    .source { font-size: 0.9cqw; line-height: 1.35; color: #64748b; }
+    .dark .source { color: #94a3b8; }
+
+    .split-50 { display: grid; grid-template-columns: 48% 52%; width: 100%; height: 100%; }
+    .split-56 { display: grid; grid-template-columns: 56% 44%; width: 100%; height: 100%; }
+
+    /* Interactive layered plates hover + subtle pulse */
+    .layer-plate { transition: transform 0.5s cubic-bezier(.22, 1, .36, 1); }
+    .interactive-layers:hover .lp-top { transform: translateY(-14px); }
+    .interactive-layers:hover .lp-mid { transform: translateY(250px); }
+    .interactive-layers:hover .lp-bot { transform: translateY(514px); }
+    .interactive-layers-cover:hover .cl-top { transform: translateY(-12px); }
+    .interactive-layers-cover:hover .cl-bot { transform: translateY(322px); }
+
+    @keyframes gapPulse {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.5; }
+    }
+    .pulse-gap { animation: gapPulse 2.8s ease-in-out infinite; }
+
+    /* Slide 1 */
+    .s1-left { padding: 8% 7% 7% 11%; display: flex; flex-direction: column; justify-content: space-between; }
+    .s1-sub { font-size: 2.35cqw; line-height: 1.32; color: #e2e8f0; margin-top: 1.8cqw; font-weight: 400; }
+    .s1-author { font-size: 1.4cqw; font-weight: 600; color: var(--mint); }
+    .s1-right { background: #06131e; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .s1-right svg { width: 100%; height: 100%; display: block; }
+
+    /* Stats */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; margin-top: 0.8cqw; }
+    .stat-label { font-size: 1.65cqw; font-weight: 700; color: var(--navy); margin-bottom: 1cqw; }
+    .big-num { font-size: 4.5cqw; font-weight: 800; letter-spacing: -0.025em; color: var(--emerald); line-height: 1.05; margin-bottom: 1cqw; font-variant-numeric: tabular-nums; }
+    .big-num.mint { color: var(--mint); font-size: 5.2cqw; }
+    .body-p { font-size: 1.4cqw; line-height: 1.46; color: #334155; }
+    .dark .body-p { color: #e2e8f0; }
+
+    .callout-quote { border-top: 1px solid #d5dfdd; padding-top: 1.7cqw; }
+    .quote-text { font-size: 1.92cqw; font-weight: 800; color: var(--navy); margin-bottom: 0.65cqw; line-height: 1.25; }
+    .emerald-line { font-size: 1.42cqw; font-weight: 700; color: var(--emerald); line-height: 1.38; }
+
+    /* Slide 3 & 9 radars */
+    .radar-layout { display: grid; grid-template-columns: 62% 38%; gap: 2.5cqw; align-items: center; flex: 1; min-height: 0; }
+    .radar-layout-9 { display: grid; grid-template-columns: 65% 35%; gap: 2cqw; align-items: center; flex: 1; min-height: 0; }
+    .radar-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .radar-wrap svg { width: 100%; height: auto; max-height: 39cqw; display: block; }
+    .axis-hit { cursor: pointer; transition: transform 0.2s, fill-opacity 0.2s; }
+    .axis-hit:hover circle.ring { stroke-opacity: 0.9; r: 16; }
+    .axis-card {
+      background: #fff;
+      border: 1px solid #dbe4e2;
+      border-top: 0.35cqw solid var(--emerald);
+      border-radius: 0.8cqw;
+      padding: 1.8cqw 2cqw;
+      box-shadow: 0 10px 28px rgba(12, 32, 48, 0.06);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .side-title { font-size: 2.05cqw; font-weight: 800; line-height: 1.2; color: var(--navy); margin-bottom: 1cqw; }
+    .side-accent { font-size: 1.42cqw; font-weight: 700; line-height: 1.45; color: var(--emerald); margin-bottom: 1.1cqw; }
+    .side-note { font-size: 1.28cqw; line-height: 1.46; color: #475569; }
+    .hint-chip {
+      display: inline-block;
+      margin-top: 1.1cqw;
+      font-size: 0.95cqw;
+      font-weight: 600;
+      color: #64748b;
+      background: #edf2f1;
+      padding: 0.32cqw 0.75cqw;
+      border-radius: 999px;
+    }
+    .legend-row { display: flex; gap: 2.4cqw; margin-top: 0.7cqw; font-size: 1.12cqw; font-weight: 600; align-items: center; }
+    .leg-item { display: inline-flex; align-items: center; gap: 0.6cqw; }
+    .leg-line { width: 2.2cqw; height: 0; border-top: 0.25cqw solid var(--emerald); display: inline-block; }
+    .leg-line.dash { border-top-color: var(--blue); border-top-style: dashed; }
+    .leg-line.dot { border-top-color: var(--orange); border-top-style: dotted; }
+
+    /* Rows */
+    .rows { display: flex; flex-direction: column; gap: 1.75cqw; margin: 1cqw 0; }
+    .rows.compact { gap: 1.35cqw; }
+    .row {
+      display: grid;
+      grid-template-columns: 28% 72%;
+      gap: 2.2cqw;
+      align-items: start;
+      padding-bottom: 1.15cqw;
+      border-bottom: 1px solid rgba(15, 37, 51, 0.08);
+    }
+    .dark .row { border-bottom-color: rgba(148, 163, 184, 0.14); }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row-key { display: flex; gap: 1.1cqw; align-items: baseline; font-size: 1.65cqw; font-weight: 700; color: var(--emerald); line-height: 1.25; }
+    .dark .row-key { color: var(--mint); }
+    .row-num { font-variant-numeric: tabular-nums; opacity: 0.85; font-size: 1.55cqw; }
+    .row-val { font-size: 1.48cqw; line-height: 1.42; color: #1e293b; }
+    .dark .row-val { color: #e2e8f0; }
+
+    /* Slide 6 interactive toggle */
+    .s6-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 2cqw; }
+    .lens-toggle {
+      display: inline-flex;
+      background: #e5ecea;
+      border-radius: 999px;
+      padding: 0.28cqw;
+      flex-shrink: 0;
+      border: 1px solid #d1ddda;
+    }
+    .lens-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 1.05cqw;
+      font-weight: 700;
+      padding: 0.5cqw 1.15cqw;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lens-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(12, 32, 48, 0.2);
+    }
+    .lens-btn.tlx.active { background: #9a3412; }
+
+    .contrast-box {
+      background: #e6efed;
+      border-left: 0.4cqw solid var(--emerald);
+      padding: 1.35cqw 1.8cqw;
+      border-radius: 0 0.6cqw 0.6cqw 0;
+      transition: all 0.35s cubic-bezier(.22, 1, .36, 1);
+    }
+    .contrast-main { font-size: 1.44cqw; font-weight: 700; line-height: 1.38; color: var(--navy); }
+    .contrast-sub {
+      font-size: 1.28cqw;
+      line-height: 1.4;
+      color: #0b7c6e;
+      font-weight: 700;
+      margin-top: 0.48cqw;
+      transition: all 0.3s ease;
+    }
+    .blindspot-banner {
+      display: flex;
+      align-items: center;
+      gap: 1.6cqw;
+      margin-top: 0.9cqw;
+      padding-top: 0.9cqw;
+      border-top: 1px solid rgba(154, 52, 18, 0.2);
+    }
+    .bs-score {
+      font-size: 2.8cqw;
+      font-weight: 800;
+      color: var(--crimson);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bs-text { font-size: 1.25cqw; line-height: 1.38; color: #7f1d1d; font-weight: 600; }
+
+    /* Mode states on Slide 6 */
+    .slide6.mode-std .contrast-box {
+      background: #eef3f2;
+      border-left-color: #94a3b8;
+    }
+    .slide6.mode-std .blindspot-banner {
+      opacity: 0.2;
+      filter: blur(2px);
+      transform: translateY(4px);
+    }
+    .slide6.mode-tlx .contrast-box {
+      background: #fef2f2;
+      border-left-color: var(--crimson);
+      box-shadow: 0 12px 32px rgba(185, 28, 28, 0.12);
+    }
+    .slide6.mode-tlx .blindspot-banner {
+      opacity: 1;
+      filter: none;
+      transform: translateY(0);
+    }
+
+    /* Slide 7 */
+    .s7-grid { display: grid; grid-template-columns: 36% 64%; gap: 4cqw; align-items: center; flex: 1; }
+    .s7-label { font-size: 1.75cqw; font-weight: 700; color: #f1f5f9; line-height: 1.3; }
+    .s7-kicker { font-size: 1.55cqw; font-weight: 700; color: var(--mint); margin-bottom: 1cqw; }
+    .s7-note {
+      margin-top: 1.8cqw;
+      padding: 1.2cqw 1.5cqw;
+      border-radius: 0.6cqw;
+      background: rgba(76, 224, 195, 0.08);
+      border: 1px solid rgba(76, 224, 195, 0.28);
+      font-size: 1.25cqw;
+      line-height: 1.42;
+      color: #d1fae5;
+    }
+
+    /* Slide 8 */
+    .s8-left { padding: 6.5% 5.5% 4.5% 7%; display: flex; flex-direction: column; justify-content: space-between; }
+    .s8-h1 { font-size: 2.9cqw; font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 1.2cqw; }
+    .s8-sub { font-size: 1.58cqw; font-weight: 700; color: var(--emerald); line-height: 1.3; margin-bottom: 1.5cqw; }
+    .s8-levels { list-style: none; display: flex; flex-direction: column; gap: 0.85cqw; margin-top: 0.9cqw; }
+    .s8-levels li { display: flex; gap: 0.9cqw; align-items: flex-start; font-size: 1.26cqw; line-height: 1.4; color: #1e293b; }
+    .badge {
+      flex-shrink: 0;
+      width: 1.9cqw; height: 1.9cqw;
+      border-radius: 0.45cqw;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05cqw; font-weight: 800; margin-top: 0.1cqw;
+    }
+    .b1 { background: #d1fae5; color: #065f46; }
+    .b2 { background: #fef3c7; color: #92400e; }
+    .b3 { background: #e0f2fe; color: #075985; }
+    .s8-takeaway {
+      font-size: 1.25cqw; font-weight: 600; line-height: 1.42; color: var(--emerald);
+      border-left: 0.28cqw solid var(--emerald); padding-left: 1.1cqw; margin-bottom: 1.1cqw;
+    }
+    .s8-right { background: var(--navy-deep); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .s8-right svg { width: 100%; height: 100%; display: block; }
+
+    /* Slide 9 scale */
+    .scale-list { display: flex; flex-direction: column; gap: 0.7cqw; margin-bottom: 2cqw; font-size: 1.55cqw; font-weight: 700; color: #1d4ed8; }
+    .scale-list span { display: inline-block; width: 1.8cqw; font-variant-numeric: tabular-nums; }
+
+    /* Slide 10 */
+    .s10-footer { font-size: 1.42cqw; font-weight: 700; color: var(--emerald); padding-top: 1.2cqw; border-top: 1px solid #d5dfdd; }
+
+    /* Embedded reference link pills */
+    .src-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.4cqw;
+      flex-wrap: nowrap;
+    }
+    .ext-links {
+      display: inline-flex;
+      gap: 0.65cqw;
+      flex-shrink: 0;
+      align-items: center;
+    }
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35cqw;
+      font-size: 0.88cqw;
+      font-weight: 700;
+      color: var(--emerald);
+      text-decoration: none;
+      background: rgba(11, 124, 110, 0.08);
+      border: 1px solid rgba(11, 124, 110, 0.25);
+      padding: 0.28cqw 0.72cqw;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ext-link:hover {
+      background: rgba(11, 124, 110, 0.16);
+      border-color: var(--emerald);
+    }
+    .dark .ext-link {
+      color: var(--mint);
+      background: rgba(76, 224, 195, 0.1);
+      border-color: rgba(76, 224, 195, 0.32);
+    }
+    .dark .ext-link:hover {
+      background: rgba(76, 224, 195, 0.2);
+      border-color: var(--mint);
+    }
+
+    /* Controls bar */
+    .controls {
+      position: fixed;
+      bottom: 14px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 26, 40, 0.94);
+      border: 1px solid rgba(76, 224, 195, 0.28);
+      backdrop-filter: blur(10px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+      font-size: 13px;
+      z-index: 150;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .btn {
+      background: transparent;
+      border: 1px solid rgba(226, 232, 240, 0.22);
+      color: #f8fafc;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: rgba(76, 224, 195, 0.18); border-color: var(--mint); }
+    .btn.primary { background: var(--emerald); border-color: var(--emerald); }
+    .btn.primary:hover { background: #0e9483; }
+    .lang-pill {
+      display: inline-flex;
+      border: 1px solid rgba(76, 224, 195, 0.35);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--mint); color: #071521; }
+    .counter { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--mint); }
+    .sep { width: 1px; height: 18px; background: rgba(148, 163, 184, 0.28); margin: 0 2px; }
+
+    @page { size: 1280px 720px; margin: 0; }
+    /* Mobile responsive auto-layout */
+    @media (max-width: 820px) {
+      body {
+        padding: 12px 10px calc(76px + env(safe-area-inset-bottom));
+        justify-content: flex-start;
+        align-items: stretch;
+      }
+      .deck { max-width: 100%; }
+      .slide {
+        aspect-ratio: auto;
+        min-height: calc(100svh - 94px - env(safe-area-inset-bottom));
+        border-radius: 12px;
+        container-type: normal;
+      }
+      .pad {
+        padding: 22px 18px 20px;
+        gap: 16px;
+        justify-content: flex-start;
+      }
+      .split-50, .split-56, .two-col, .radar-layout, .radar-layout-9, .s7-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .s1-left { padding: 26px 20px 18px; gap: 20px; }
+      .s1-right { min-height: 260px; max-height: 320px; }
+      .s8-left { padding: 22px 18px 18px; gap: 14px; }
+      .s8-right { min-height: 300px; max-height: 380px; }
+      .eyebrow { font-size: 13px; }
+      .h1 { font-size: 40px; }
+      .s1-sub { font-size: 19px; margin-top: 10px; }
+      .s1-author { font-size: 14px; }
+      .h2, .s8-h1 { font-size: 24px; line-height: 1.18; }
+      .lead, .s8-sub { font-size: 14.5px; margin-top: 6px; }
+      .stat-label, .s7-kicker { font-size: 15px; margin-bottom: 6px; }
+      .big-num, .big-num.mint { font-size: 36px; margin-bottom: 6px; }
+      .body-p, .row-val, .side-note, .s8-takeaway, .s7-note { font-size: 14px !important; line-height: 1.48; }
+      .quote-text { font-size: 17px; }
+      .emerald-line { font-size: 14px; }
+      .s6-header { flex-direction: column; gap: 10px; }
+      .lens-toggle { align-self: flex-start; padding: 3px; }
+      .lens-btn { font-size: 12px; padding: 6px 12px; }
+      .contrast-box { padding: 12px 14px; border-left-width: 4px; border-radius: 0 8px 8px 0; }
+      .contrast-main { font-size: 14px; }
+      .blindspot-banner { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; padding-top: 10px; }
+      .bs-score { font-size: 26px; }
+      .bs-text { font-size: 13px; }
+      .legend-row { flex-wrap: wrap; gap: 10px 14px; font-size: 12px; }
+      .leg-line { width: 18px; border-top-width: 2.5px; }
+      .radar-wrap svg { max-height: 300px; }
+      .axis-card { padding: 14px 15px; border-radius: 10px; border-top-width: 4px; }
+      .side-title { font-size: 18px; margin-bottom: 6px; }
+      .side-accent { font-size: 13.5px; margin-bottom: 8px; }
+      .hint-chip { font-size: 11px; padding: 4px 10px; margin-top: 10px; }
+      .scale-list { font-size: 12px !important; margin-top: 10px !important; }
+      .scale-list span { width: auto; margin-right: 2px; }
+      .rows, .rows.compact { gap: 12px; }
+      .row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 10px; }
+      .row-key { font-size: 15px; gap: 8px; }
+      .row-num { font-size: 14px; }
+      .s7-label { font-size: 15px; }
+      .s8-levels li { font-size: 13.5px; gap: 9px; }
+      .badge { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
+      .s8-takeaway { border-left-width: 3px; padding-left: 11px; margin-bottom: 10px; }
+      .s10-footer { font-size: 13.5px; padding-top: 12px; }
+      .src-row { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; }
+      .ext-links { flex-wrap: wrap; gap: 6px; }
+      .ext-link { font-size: 11.5px; padding: 5px 10px; }
+      .source { font-size: 11px; margin-top: 6px; }
+      .controls {
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        padding: 6px 10px;
+        gap: 6px;
+        max-width: calc(100vw - 16px);
+      }
+      .btn { padding: 6px 10px; font-size: 12px; }
+      #fullBtn { display: none; }
+      .counter { min-width: 44px; font-size: 12px; }
+      .lang-btn { padding: 6px 8px; font-size: 11.5px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; display: block; }
+      .controls, .progress-track, .lens-toggle, .hint-chip { display: none !important; }
+      .deck { max-width: none; width: 1280px; }
+      .slide {
+        display: flex !important;
+        width: 1280px !important;
+        height: 720px !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide6 .contrast-box { background: #fef2f2 !important; border-left-color: #b91c1c !important; }
+      .slide6 .blindspot-banner { opacity: 1 !important; filter: none !important; transform: none !important; }
+      .pulse-gap { animation: none !important; opacity: 1 !important; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide dark active" aria-label="Slide 1">
+      <div class="split-50">
+        <div class="s1-left">
+          <div class="eyebrow" data-i18n="s1_eyebrow"></div>
+          <div>
+            <h1 class="h1">TerraLogicX</h1>
+            <p class="s1-sub" data-i18n="s1_sub"></p>
+          </div>
+          <div class="s1-author" data-i18n="s1_author"></div>
+        </div>
+        <div class="s1-right">
+          <svg class="interactive-layers-cover" viewBox="0 0 700 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#05111b"/><stop offset="100%" stop-color="#0b1f2f"/></linearGradient>
+              <radialGradient id="cglow1" cx="52%" cy="28%" r="40%"><stop offset="0%" stop-color="#4ce0c3" stop-opacity="0.22"/><stop offset="100%" stop-color="#4ce0c3" stop-opacity="0"/></radialGradient>
+              <radialGradient id="cglow2" cx="48%" cy="54%" r="36%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+              <linearGradient id="cplate" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#123f49" stop-opacity="0.72"/><stop offset="100%" stop-color="#081c28" stop-opacity="0.58"/></linearGradient>
+            </defs>
+            <rect width="700" height="720" fill="url(#cbg)"/>
+            <rect width="700" height="720" fill="url(#cglow1)"/>
+            <rect width="700" height="720" fill="url(#cglow2)"/>
+            <g stroke="#4ce0c3" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 5">
+              <line x1="110" y1="205" x2="110" y2="515"/><line x1="590" y1="205" x2="590" y2="515"/>
+              <line x1="350" y1="315" x2="350" y2="625"/><line x1="350" y1="95" x2="350" y2="405"/>
+            </g>
+            <g class="layer-plate cl-bot" transform="translate(0,310)">
+              <polygon points="350,95 590,205 350,315 110,205" fill="url(#cplate)" stroke="#4ce0c3" stroke-opacity="0.55" stroke-width="1.6"/>
+              <path d="M180 205 Q270 165 350 205 T520 205" fill="none" stroke="#4ce0c3" stroke-opacity="0.45" stroke-width="1.3"/>
+              <path d="M210 185 Q300 225 350 185 T490 225" fill="none" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.2"/>
+              <circle cx="445" cy="188" r="5" fill="#fbbf24"/><circle class="pulse-gap" cx="445" cy="188" r="14" fill="#fbbf24" opacity="0.25"/>
+            </g>
+            <g transform="translate(0,155)">
+              <polygon points="350,95 590,205 350,315 110,205" fill="url(#cplate)" stroke="#4ce0c3" stroke-opacity="0.72" stroke-width="1.8"/>
+              <g stroke="#4ce0c3" stroke-opacity="0.4" stroke-width="1">
+                <path d="M190 205 Q280 140 350 200 T510 205" fill="none"/>
+                <path d="M205 220 Q290 155 360 212 T500 190" fill="none"/>
+                <path d="M230 180 Q320 245 385 170 T475 220" fill="none"/>
+              </g>
+              <circle cx="242" cy="196" r="5" fill="#fbbf24"/><circle class="pulse-gap" cx="242" cy="196" r="14" fill="#fbbf24" opacity="0.25"/>
+            </g>
+            <g class="layer-plate cl-top" transform="translate(0,0)">
+              <polygon points="350,95 590,205 350,315 110,205" fill="url(#cplate)" stroke="#4ce0c3" stroke-opacity="0.95" stroke-width="2"/>
+              <g stroke="#4ce0c3" stroke-opacity="0.55" stroke-width="1.1">
+                <line x1="210" y1="205" x2="290" y2="165"/><line x1="290" y1="165" x2="350" y2="132"/>
+                <line x1="350" y1="132" x2="430" y2="168"/><line x1="430" y1="168" x2="495" y2="205"/>
+                <line x1="210" y1="205" x2="295" y2="245"/><line x1="295" y1="245" x2="425" y2="248"/>
+                <line x1="425" y1="248" x2="495" y2="205"/><line x1="290" y1="165" x2="350" y2="205"/>
+                <line x1="350" y1="205" x2="430" y2="168"/><line x1="350" y1="205" x2="350" y2="270"/>
+              </g>
+              <g fill="#4ce0c3">
+                <circle cx="210" cy="205" r="3.5"/><circle cx="290" cy="165" r="3.5"/><circle cx="350" cy="132" r="3.5"/>
+                <circle cx="430" cy="168" r="3.5"/><circle cx="495" cy="205" r="3.5"/><circle cx="295" cy="245" r="3.5"/>
+                <circle cx="425" cy="248" r="3.5"/><circle cx="350" cy="205" r="4.5"/>
+              </g>
+              <circle cx="425" cy="166" r="5" fill="#fbbf24"/><circle class="pulse-gap" cx="425" cy="166" r="15" fill="#fbbf24" opacity="0.28"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" aria-label="Slide 2">
+      <div class="pad">
+        <h2 class="h2" data-i18n="s2_h2"></h2>
+        <div class="two-col">
+          <div>
+            <div class="stat-label" data-i18n="s2_l1"></div>
+            <div class="big-num" data-count-key="s2_n1"></div>
+            <p class="body-p" data-i18n="s2_p1"></p>
+          </div>
+          <div>
+            <div class="stat-label" data-i18n="s2_l2"></div>
+            <div class="big-num" data-count-key="s2_n2"></div>
+            <p class="body-p" data-i18n="s2_p2"></p>
+          </div>
+        </div>
+        <div class="callout-quote">
+          <div class="quote-text" data-i18n="s2_quote"></div>
+          <div class="emerald-line" data-i18n="s2_take"></div>
+        </div>
+        <div class="source" data-i18n="s2_src"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 (INTERACTIVE RADAR) ==================== -->
+    <section class="slide" aria-label="Slide 3">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="s3_h2"></h2>
+          <p class="lead" data-i18n="s3_lead"></p>
+          <div class="legend-row">
+            <span class="leg-item" style="color: var(--emerald)"><span class="leg-line"></span><span data-i18n="s3_leg1"></span></span>
+            <span class="leg-item" style="color: var(--blue)"><span class="leg-line dash"></span><span data-i18n="s3_leg2"></span></span>
+            <span class="leg-item" style="color: var(--orange)"><span class="leg-line dot"></span><span data-i18n="s3_leg3"></span></span>
+          </div>
+        </div>
+        <div class="radar-layout">
+          <div class="radar-wrap">
+            <svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SOFAI radar">
+              <g fill="none" stroke="#cbd5e1" stroke-width="1">
+                <polygon points="340,70 465.6,142.5 465.6,287.5 340,360 214.4,287.5 214.4,142.5" fill="#e9eff3"/>
+                <polygon points="340,99 440.5,157 440.5,273 340,331 239.5,273 239.5,157"/>
+                <polygon points="340,128 415.3,171.5 415.3,258.5 340,302 264.7,258.5 264.7,171.5"/>
+                <polygon points="340,157 390.2,186 390.2,244 340,273 289.8,244 289.8,186"/>
+                <polygon points="340,186 365.1,200.5 365.1,229.5 340,244 314.9,229.5 314.9,200.5"/>
+                <line x1="340" y1="215" x2="340" y2="70"/>
+                <line x1="340" y1="215" x2="465.6" y2="142.5"/>
+                <line x1="340" y1="215" x2="465.6" y2="287.5"/>
+                <line x1="340" y1="215" x2="340" y2="360"/>
+                <line x1="340" y1="215" x2="214.4" y2="287.5"/>
+                <line x1="340" y1="215" x2="214.4" y2="142.5"/>
+              </g>
+              <polygon points="340,70 465.6,142.5 440.5,273 340,360 239.5,273 214.4,142.5" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 5"/>
+              <polygon points="340,99 415.3,171.5 465.6,287.5 340,331 239.5,273 289.8,186" fill="none" stroke="#c25525" stroke-width="2.6" stroke-dasharray="3 5"/>
+              <polygon points="340,99 415.3,171.5 440.5,273 340,331 289.8,244 264.7,171.5" fill="#0b7c6e" fill-opacity="0.14" stroke="#0b7c6e" stroke-width="2.8"/>
+
+              <!-- Clickable axis dots -->
+              <g id="sofaiDots">
+                <g class="axis-hit" data-axis="0"><circle class="ring" cx="340" cy="70" r="11" fill="#0b7c6e" fill-opacity="0.12" stroke="#0b7c6e" stroke-width="2" stroke-opacity="0"/><circle cx="340" cy="70" r="5" fill="#0b7c6e"/></g>
+                <g class="axis-hit" data-axis="1"><circle class="ring" cx="465.6" cy="142.5" r="11" fill="#0b7c6e" fill-opacity="0.12" stroke="#0b7c6e" stroke-width="2" stroke-opacity="0"/><circle cx="465.6" cy="142.5" r="5" fill="#0b7c6e"/></g>
+                <g class="axis-hit" data-axis="2"><circle class="ring" cx="465.6" cy="287.5" r="11" fill="#0b7c6e" fill-opacity="0.12" stroke="#0b7c6e" stroke-width="2" stroke-opacity="0"/><circle cx="465.6" cy="287.5" r="5" fill="#0b7c6e"/></g>
+                <g class="axis-hit" data-axis="3"><circle class="ring" cx="340" cy="360" r="11" fill="#0b7c6e" fill-opacity="0.12" stroke="#0b7c6e" stroke-width="2" stroke-opacity="0"/><circle cx="340" cy="360" r="5" fill="#0b7c6e"/></g>
+                <g class="axis-hit" data-axis="4"><circle class="ring" cx="214.4" cy="287.5" r="11" fill="#0b7c6e" fill-opacity="0.12" stroke="#0b7c6e" stroke-width="2" stroke-opacity="0"/><circle cx="214.4" cy="287.5" r="5" fill="#0b7c6e"/></g>
+                <g class="axis-hit" data-axis="5"><circle class="ring" cx="214.4" cy="142.5" r="13" fill="#0b7c6e" fill-opacity="0.22" stroke="#0b7c6e" stroke-width="2.2" stroke-opacity="1"/><circle cx="214.4" cy="142.5" r="6" fill="#0b7c6e"/></g>
+              </g>
+
+              <g font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f2533" text-anchor="middle">
+                <text class="axis-hit" data-axis="0" x="340" y="34" id="r3_a0"></text>
+                <text x="340" y="54" font-size="13.5"><tspan fill="#0b7c6e">4</tspan>   <tspan fill="#2563eb">5</tspan>   <tspan fill="#c25525">4</tspan></text>
+
+                <text class="axis-hit" data-axis="1" x="560" y="138" id="r3_a1"></text>
+                <text x="560" y="158" font-size="13.5"><tspan fill="#0b7c6e">3</tspan>   <tspan fill="#2563eb">5</tspan>   <tspan fill="#c25525">3</tspan></text>
+
+                <text class="axis-hit" data-axis="2" x="562" y="282" id="r3_a2a"></text>
+                <text class="axis-hit" data-axis="2" x="562" y="299" id="r3_a2b"></text>
+                <text x="562" y="319" font-size="13.5"><tspan fill="#0b7c6e">4</tspan>   <tspan fill="#2563eb">4</tspan>   <tspan fill="#c25525">5</tspan></text>
+
+                <text class="axis-hit" data-axis="3" x="340" y="388" id="r3_a3"></text>
+                <text x="340" y="408" font-size="13.5"><tspan fill="#0b7c6e">4</tspan>   <tspan fill="#2563eb">5</tspan>   <tspan fill="#c25525">4</tspan></text>
+
+                <text class="axis-hit" data-axis="4" x="112" y="282" id="r3_a4a"></text>
+                <text class="axis-hit" data-axis="4" x="112" y="299" id="r3_a4b"></text>
+                <text x="112" y="319" font-size="13.5"><tspan fill="#0b7c6e">2</tspan>   <tspan fill="#2563eb">4</tspan>   <tspan fill="#c25525">4</tspan></text>
+
+                <text class="axis-hit" data-axis="5" x="112" y="134" id="r3_a5a"></text>
+                <text class="axis-hit" data-axis="5" x="112" y="151" id="r3_a5b"></text>
+                <text x="112" y="171" font-size="13.5"><tspan fill="#0b7c6e">3</tspan>   <tspan fill="#2563eb">5</tspan>   <tspan fill="#c25525">2</tspan></text>
+              </g>
+            </svg>
+          </div>
+          <div class="axis-card" id="axisCard">
+            <div class="side-title" id="axisTitle"></div>
+            <div class="side-accent" id="axisScores"></div>
+            <p class="side-note" id="axisDesc"></p>
+            <span class="hint-chip" data-i18n="s3_hint"></span>
+          </div>
+        </div>
+        <div class="src-row">
+          <div class="source" data-i18n="s3_src"></div>
+          <div class="ext-links">
+            <a class="ext-link" href="https://robertopieraccini.substack.com/p/the-shelf-life-of-what-we-know-about/comment/412573091?utm_source=activity_item#comment-417173884" target="_blank" rel="noopener" data-i18n="lnk_pieraccini"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide dark" aria-label="Slide 4">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="s4_h2"></h2>
+          <p class="lead" data-i18n="s4_lead"></p>
+        </div>
+        <div class="rows">
+          <div class="row"><div class="row-key"><span class="row-num">01</span><span data-i18n="s4_k1"></span></div><div class="row-val" data-i18n="s4_v1"></div></div>
+          <div class="row"><div class="row-key"><span class="row-num">02</span><span data-i18n="s4_k2"></span></div><div class="row-val" data-i18n="s4_v2"></div></div>
+          <div class="row"><div class="row-key"><span class="row-num">03</span><span data-i18n="s4_k3"></span></div><div class="row-val" data-i18n="s4_v3"></div></div>
+          <div class="row"><div class="row-key"><span class="row-num">04</span><span data-i18n="s4_k4"></span></div><div class="row-val" data-i18n="s4_v4"></div></div>
+        </div>
+        <div class="src-row">
+          <div class="source" data-i18n="s4_src"></div>
+          <div class="ext-links">
+            <a class="ext-link" href="https://alti529175.substack.com/p/beyond-prediction-part-2-the-paradox" target="_blank" rel="noopener" data-i18n="lnk_beyond"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" aria-label="Slide 5">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="s5_h2"></h2>
+          <p class="lead" data-i18n="s5_lead"></p>
+        </div>
+        <div class="rows">
+          <div class="row"><div class="row-key"><span class="row-num">01</span><span data-i18n="s5_k1"></span></div><div class="row-val" data-i18n="s5_v1"></div></div>
+          <div class="row"><div class="row-key"><span class="row-num">02</span><span data-i18n="s5_k2"></span></div><div class="row-val" data-i18n="s5_v2"></div></div>
+          <div class="row"><div class="row-key"><span class="row-num">03</span><span data-i18n="s5_k3"></span></div><div class="row-val" data-i18n="s5_v3"></div></div>
+          <div class="row"><div class="row-key"><span class="row-num">04</span><span data-i18n="s5_k4"></span></div><div class="row-val" data-i18n="s5_v4"></div></div>
+        </div>
+        <div class="source" data-i18n="s5_src"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 (INTERACTIVE TOGGLE) ==================== -->
+    <section class="slide slide6 mode-std" id="slide6" aria-label="Slide 6">
+      <div class="pad">
+        <div class="s6-header">
+          <div>
+            <h2 class="h2" data-i18n="s6_h2"></h2>
+            <p class="lead" data-i18n="s6_lead"></p>
+          </div>
+          <div class="lens-toggle" role="tablist">
+            <button class="lens-btn active" id="lensStd" data-i18n="s6_btn_std"></button>
+            <button class="lens-btn tlx" id="lensTlx" data-i18n="s6_btn_tlx"></button>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="big-num" data-count-key="s6_n1"></div>
+            <p class="body-p" data-i18n="s6_p1"></p>
+          </div>
+          <div>
+            <div class="big-num" data-count-key="s6_n2"></div>
+            <p class="body-p" data-i18n="s6_p2"></p>
+          </div>
+        </div>
+        <div class="contrast-box">
+          <div class="contrast-main" data-i18n="s6_cmain"></div>
+          <div class="blindspot-banner">
+            <div class="bs-score" data-i18n="s6_bs_num"></div>
+            <div class="bs-text" data-i18n="s6_bs_txt"></div>
+          </div>
+        </div>
+        <div class="src-row">
+          <div class="source" data-i18n="s6_src"></div>
+          <div class="ext-links">
+            <a class="ext-link" href="https://substack.com/@acidusducimus724771/note/c-408510054" target="_blank" rel="noopener" data-i18n="lnk_note"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide dark" aria-label="Slide 7">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="s7_h2"></h2>
+          <p class="lead" data-i18n="s7_lead"></p>
+        </div>
+        <div class="s7-grid">
+          <div>
+            <div class="big-num mint" data-count-key="s7_num"></div>
+            <div class="s7-label" data-i18n="s7_label"></div>
+          </div>
+          <div>
+            <div class="s7-kicker" data-i18n="s7_kicker"></div>
+            <p class="body-p" data-i18n="s7_p1"></p>
+            <p class="body-p" style="margin-top: 1.4cqw; font-weight: 700; color: #f8fafc;" data-i18n="s7_p2"></p>
+            <div class="s7-note" data-i18n="s7_note"></div>
+          </div>
+        </div>
+        <div class="source" data-i18n="s7_src"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 (INTERACTIVE 3-LAYER DIAGRAM) ==================== -->
+    <section class="slide" aria-label="Slide 8">
+      <div class="split-56">
+        <div class="s8-left">
+          <div>
+            <h2 class="s8-h1" data-i18n="s8_h1"></h2>
+            <div class="s8-sub" data-i18n="s8_sub"></div>
+            <p class="body-p" style="font-size: 1.3cqw; margin-bottom: 1.2cqw;" data-i18n="s8_p1"></p>
+            <div style="font-size: 1.28cqw; font-weight: 700; color: var(--navy);" data-i18n="s8_lt"></div>
+            <ul class="s8-levels">
+              <li><span class="badge b1">1</span><span data-i18n="s8_lv1"></span></li>
+              <li><span class="badge b2">2</span><span data-i18n="s8_lv2"></span></li>
+              <li><span class="badge b3">3</span><span data-i18n="s8_lv3"></span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="s8-takeaway" data-i18n="s8_take"></div>
+            <div class="source" data-i18n="s8_src"></div>
+          </div>
+        </div>
+        <div class="s8-right">
+          <svg class="interactive-layers" viewBox="0 0 900 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-layer verification diagram">
+            <defs>
+              <linearGradient id="s8bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071521"/><stop offset="55%" stop-color="#0c2030"/><stop offset="100%" stop-color="#081826"/></linearGradient>
+              <radialGradient id="s8g1" cx="50%" cy="22%" r="48%"><stop offset="0%" stop-color="#4ce0c3" stop-opacity="0.22"/><stop offset="100%" stop-color="#4ce0c3" stop-opacity="0"/></radialGradient>
+              <radialGradient id="s8g2" cx="50%" cy="50%" r="46%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+              <radialGradient id="s8g3" cx="50%" cy="78%" r="48%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="900" height="1080" fill="url(#s8bg)"/>
+            <rect width="900" height="1080" fill="url(#s8g1)"/>
+            <rect class="pulse-gap" width="900" height="1080" fill="url(#s8g2)"/>
+            <rect width="900" height="1080" fill="url(#s8g3)"/>
+            <text x="450" y="64" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2.2" id="s8_svg_top"></text>
+            <text x="450" y="96" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="18" id="s8_svg_sub"></text>
+            <g stroke="#4ce0c3" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="4 6">
+              <line x1="170" y1="295" x2="170" y2="795"/><line x1="730" y1="295" x2="730" y2="795"/><line x1="450" y1="425" x2="450" y2="925"/>
+            </g>
+            <g class="layer-plate lp-bot" transform="translate(0,500)">
+              <polygon points="450,155 730,275 450,395 170,275" fill="#102c44" fill-opacity="0.86" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="2"/>
+              <polygon points="170,275 450,395 450,414 170,294" fill="#0d2336"/><polygon points="450,395 730,275 730,294 450,414" fill="#071522"/>
+              <rect x="252" y="250" width="396" height="62" rx="12" fill="#081724" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3"/>
+              <text x="450" y="276" text-anchor="middle" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" id="s8_svg_l3t"></text>
+              <text x="450" y="299" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l3s"></text>
+            </g>
+            <g class="layer-plate lp-mid" transform="translate(0,250)">
+              <polygon points="450,155 730,275 450,395 170,275" fill="#3b2d17" fill-opacity="0.88" stroke="#f59e0b" stroke-width="2.5"/>
+              <polygon points="170,275 450,395 450,414 170,294" fill="#2c2112"/><polygon points="450,395 730,275 730,294 450,414" fill="#1a140d"/>
+              <path d="M245 268 L315 248 L360 282 L420 245 L485 288 L545 252 L605 280 L655 262" fill="none" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="228" y="242" width="444" height="74" rx="12" fill="#1c150c" stroke="#f59e0b" stroke-width="1.6"/>
+              <text x="450" y="272" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" id="s8_svg_l2t"></text>
+              <text x="450" y="298" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l2s"></text>
+            </g>
+            <g class="layer-plate lp-top" transform="translate(0,0)">
+              <polygon points="450,155 730,275 450,395 170,275" fill="#13424c" fill-opacity="0.88" stroke="#4ce0c3" stroke-width="2.2"/>
+              <polygon points="170,275 450,395 450,414 170,294" fill="#0d3138"/><polygon points="450,395 730,275 730,294 450,414" fill="#081e24"/>
+              <rect x="236" y="242" width="428" height="72" rx="12" fill="#071b24" stroke="#4ce0c3" stroke-width="1.5"/>
+              <text x="450" y="272" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" id="s8_svg_l1t"></text>
+              <text x="450" y="297" text-anchor="middle" fill="#d1fae5" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l1s"></text>
+            </g>
+            <g transform="translate(80,956)">
+              <rect width="740" height="74" rx="14" fill="#0a1d2c" stroke="#4ce0c3" stroke-opacity="0.28" stroke-width="1"/>
+              <g transform="translate(123,0)"><text y="34" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">11 / 11</text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m1"></text></g>
+              <line x1="247" y1="16" x2="247" y2="58" stroke="#334155"/>
+              <g transform="translate(370,0)"><text y="34" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">70 / 88</text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m2"></text></g>
+              <line x1="493" y1="16" x2="493" y2="58" stroke="#334155"/>
+              <g transform="translate(617,0)"><text y="34" text-anchor="middle" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" id="s8_svg_m3n"></text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m3"></text></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9 ==================== -->
+    <section class="slide" aria-label="Slide 9">
+      <div class="pad">
+        <h2 class="h2" data-i18n="s9_h2"></h2>
+        <div class="radar-layout-9">
+          <div class="radar-wrap">
+            <svg viewBox="0 0 740 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commercial potential radar">
+              <g fill="none" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.2">
+                <polygon points="370,65 476.1,108.9 520,215 476.1,321.1 370,365 263.9,321.1 220,215 263.9,108.9"/>
+                <polygon points="370,115 440.7,144.3 470,215 440.7,285.7 370,315 299.3,285.7 270,215 299.3,144.3"/>
+                <polygon points="370,165 405.4,179.6 420,215 405.4,250.4 370,265 334.6,250.4 320,215 334.6,179.6"/>
+                <line x1="370" y1="215" x2="370" y2="65"/><line x1="370" y1="215" x2="476.1" y2="108.9"/>
+                <line x1="370" y1="215" x2="520" y2="215"/><line x1="370" y1="215" x2="476.1" y2="321.1"/>
+                <line x1="370" y1="215" x2="370" y2="365"/><line x1="370" y1="215" x2="263.9" y2="321.1"/>
+                <line x1="370" y1="215" x2="220" y2="215"/><line x1="370" y1="215" x2="263.9" y2="108.9"/>
+              </g>
+              <polygon points="370,115 476.1,108.9 520,215 476.1,321.1 370,365 299.3,285.7 220,215 263.9,108.9"
+                fill="#1d4ed8" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="3"/>
+              <g id="commDots" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <g class="axis-hit c-axis-hit" data-caxis="0"><circle class="ring" cx="370" cy="115" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="370" cy="115" r="12" fill="#1d4ed8"/><text x="370" y="115" fill="#fff">2</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="1"><circle class="ring" cx="476.1" cy="108.9" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="476.1" cy="108.9" r="12" fill="#1d4ed8"/><text x="476.1" y="108.9" fill="#fff">3</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="2"><circle class="ring" cx="520" cy="215" r="18" fill="#1d4ed8" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2.2" stroke-opacity="1"/><circle cx="520" cy="215" r="12" fill="#1d4ed8"/><text x="520" y="215" fill="#fff">3</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="3"><circle class="ring" cx="476.1" cy="321.1" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="476.1" cy="321.1" r="12" fill="#1d4ed8"/><text x="476.1" y="321.1" fill="#fff">3</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="4"><circle class="ring" cx="370" cy="365" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="370" cy="365" r="12" fill="#1d4ed8"/><text x="370" y="365" fill="#fff">3</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="5"><circle class="ring" cx="299.3" cy="285.7" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="299.3" cy="285.7" r="12" fill="#1d4ed8"/><text x="299.3" y="285.7" fill="#fff">2</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="6"><circle class="ring" cx="220" cy="215" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="220" cy="215" r="12" fill="#1d4ed8"/><text x="220" y="215" fill="#fff">3</text></g>
+                <g class="axis-hit c-axis-hit" data-caxis="7"><circle class="ring" cx="263.9" cy="108.9" r="17" fill="#1d4ed8" fill-opacity="0.14" stroke="#1d4ed8" stroke-width="2" stroke-opacity="0"/><circle cx="263.9" cy="108.9" r="12" fill="#1d4ed8"/><text x="263.9" y="108.9" fill="#fff">3</text></g>
+              </g>
+              <g font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f2533">
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="0" x="370" y="38" text-anchor="middle" id="r9_0"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="1" x="500" y="102" text-anchor="start" id="r9_1a"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="1" x="500" y="121" text-anchor="start" id="r9_1b"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="2" x="542" y="220" text-anchor="start" id="r9_2"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="3" x="500" y="322" text-anchor="start" id="r9_3a"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="3" x="500" y="341" text-anchor="start" id="r9_3b"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="4" x="370" y="401" text-anchor="middle" id="r9_4"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="5" x="240" y="322" text-anchor="end" id="r9_5a"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="5" x="240" y="341" text-anchor="end" id="r9_5b"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="6" x="198" y="220" text-anchor="end" id="r9_6"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="7" x="240" y="102" text-anchor="end" id="r9_7a"></text>
+                <text class="c-axis-hit" style="cursor:pointer" data-caxis="7" x="240" y="121" text-anchor="end" id="r9_7b"></text>
+              </g>
+            </svg>
+          </div>
+          <div class="axis-card" style="border-top-color:#1d4ed8">
+            <div class="side-title" id="cAxisTitle"></div>
+            <div class="side-accent" id="cAxisScore" style="color:#1d4ed8"></div>
+            <p class="side-note" id="cAxisDesc"></p>
+            <div class="scale-list" style="margin:1.1cqw 0 0; font-size:1.08cqw; gap:0.25cqw; opacity:0.85;">
+              <div><span>3</span><b data-i18n="s9_sc3"></b> · <span>2</span><b data-i18n="s9_sc2"></b> · <span>1</span><b data-i18n="s9_sc1"></b></div>
+            </div>
+            <span class="hint-chip" data-i18n="s9_hint"></span>
+          </div>
+        </div>
+        <div class="source" data-i18n="s9_src"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10 ==================== -->
+    <section class="slide" aria-label="Slide 10">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="s10_h2"></h2>
+          <p class="lead" data-i18n="s10_lead"></p>
+        </div>
+        <div class="rows compact">
+          <div class="row"><div class="row-key"><span data-i18n="s10_k1"></span></div><div class="row-val" data-i18n="s10_v1"></div></div>
+          <div class="row"><div class="row-key"><span data-i18n="s10_k2"></span></div><div class="row-val" data-i18n="s10_v2"></div></div>
+          <div class="row"><div class="row-key"><span data-i18n="s10_k3"></span></div><div class="row-val" data-i18n="s10_v3"></div></div>
+          <div class="row"><div class="row-key"><span data-i18n="s10_k4"></span></div><div class="row-val" data-i18n="s10_v4"></div></div>
+          <div class="row"><div class="row-key"><span data-i18n="s10_k5"></span></div><div class="row-val" data-i18n="s10_v5"></div></div>
+        </div>
+        <div class="src-row s10-footer">
+          <span data-i18n="s10_foot"></span>
+          <div class="ext-links">
+            <a class="ext-link" href="https://alti529175.substack.com/p/the-five-scarce-resources-of-the" target="_blank" rel="noopener" data-i18n="lnk_five"></a>
+            <a class="ext-link" href="https://lnkd.in/p/gSge4WjG" target="_blank" rel="noopener" data-i18n="lnk_li"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="controls" aria-label="Controls">
+    <button class="btn" id="prevBtn" title="←">←</button>
+    <span class="counter" id="counter">1 / 10</span>
+    <button class="btn" id="nextBtn" title="→">→</button>
+    <span class="sep"></span>
+    <div class="lang-pill" role="group" aria-label="Language">
+      <button class="lang-btn active" id="langRu">RU</button>
+      <button class="lang-btn" id="langEn">EN</button>
+    </div>
+    <span class="sep"></span>
+    <button class="btn" id="fullBtn">Fullscreen</button>
+    <button class="btn primary" id="printBtn">PDF</button>
+  </nav>
+
+  <script>
+    const I18N = {
+      ru: {
+        s1_eyebrow: 'Исследования искусственного интеллекта',
+        s1_sub: 'Когнитивный анализ и<br>проверка рассуждений ИИ',
+        s1_author: 'Алексей Тихомиров',
+        s2_h2: 'Как ИИ приходит к ошибочному выводу?',
+        s2_l1: 'Поддакивание',
+        s2_n1: 'на 49% чаще',
+        s2_p1: 'В исследовании личных советов 11 моделей в среднем на 49% чаще, чем люди, одобряли поступки пользователя, даже если они причиняли вред.',
+        s2_l2: 'Ложные утверждения',
+        s2_n2: '26% вопросов',
+        s2_p2: 'В тесте SimpleQA модель GPT-5 Thinking Mini дала неверный ответ на 26% вопросов о фактах. На 22% она ответила верно, а в 52% случаев воздержалась от ответа.',
+        s2_quote: '«В документах нет сведений об ограничениях. Значит, их нет?»',
+        s2_take: 'Гладкий текст перестал быть доказательством: ИИ удешевил генерацию выводов, но не их проверку. TerraLogicX проверяет, достаточно ли самих документов.',
+        s2_src: 'Источники: Chen и др., Science (2026), doi.org/10.1126/science.aec8352. OpenAI, Why language models hallucinate (2025), SimpleQA.',
+        s3_h2: 'В чём возможная научная новизна TerraLogicX?',
+        s3_lead: 'Ориентиры исследования: теория быстрого и медленного мышления Канемана и архитектура SOFAI.',
+        s3_leg1: 'Глубина проработки',
+        s3_leg2: 'Значимость проблемы',
+        s3_leg3: 'Научная конкуренция',
+        s3_hint: 'Нажмите на любую вершину радара',
+        s3_src: 'Предварительная оценка команды TerraLogicX по шкале от 1 до 5. Конкуренция отражает близость исследований к нашей задаче.',
+        r3: {
+          a0: 'Метакогнитивное управление', a1: 'Целеполагание', a2a: 'Взаимодействие', a2b: 'агентов',
+          a3: 'Эпистемология и пересмотр знаний', a4a: 'Онтология и структура', a4b: 'знаний',
+          a5a: 'Пересмотр постановки', a5b: 'задачи'
+        },
+        axes: [
+          { t: 'Метакогнитивное управление', s: 'Глубина: 4/5 · Значимость: 5/5 · Конкуренция: 4/5', d: 'Когда системе стоит остановиться, замедлиться и перепроверить себя? Ключевой сигнал из SOFAI: умение распознать собственное удивление и неразрешимость задачи.' },
+          { t: 'Целеполагание', s: 'Глубина: 3/5 · Значимость: 5/5 · Конкуренция: 3/5', d: 'Проверка того, чьи именно цели оптимизирует аналитик и не подменяется ли реальный интерес клиента формальной метрикой.' },
+          { t: 'Взаимодействие агентов', s: 'Глубина: 4/5 · Значимость: 4/5 · Конкуренция: 5/5', d: 'Две копии одной модели разделяют одни и те же слепые зоны. Независимая проверка требует внешнего источника истины и фиксированного среза (cutoff).' },
+          { t: 'Эпистемология и пересмотр знаний', s: 'Глубина: 4/5 · Значимость: 5/5 · Конкуренция: 4/5', d: 'Система 2 как эпистемиологическая проверка: обновление выводов при появлении новых первичных доказательств без эффекта подтверждения старой гипотезы.' },
+          { t: 'Онтология и структура знаний', s: 'Глубина: 2/5 · Значимость: 4/5 · Конкуренция: 4/5', d: 'Система 1 опирается на усвоенную онтологию. Без привязки к реальному денотату (семиотика) модель воспроизводит форму текста, а не предметный смысл.' },
+          { t: 'Пересмотр постановки задачи', s: 'Значимость: 5 из 5 · Конкуренция: 2 из 5', d: 'Мы изучаем переключение между усвоенной онтологией (Система 1) и эпистемиологической проверкой (Система 2): момент, когда новый факт рвёт текущую рамку задачи (проблема Пойа).' }
+        ],
+        s4_h2: 'Как TerraLogicX анализирует рассуждения ИИ',
+        s4_lead: 'Мы проверяем, в какой момент стоит уточнить отдельный факт, а когда нужно пересмотреть исходные допущения и заново сформулировать задачу.',
+        s4_k1: 'Постановка задачи', s4_v1: 'Система определяет, чьи цели учитывает аналитик и какие предположения он принимает за факты.',
+        s4_k2: 'Проверка оснований', s4_v2: 'Система отделяет строгие факты от интерпретаций, сопоставляет выводы с первоисточниками и отмечает, где доказательств недостаточно.',
+        s4_k3: 'Сравнение сценариев', s4_v3: 'Если возможны разные объяснения, система оценивает последствия каждого варианта для участников.',
+        s4_k4: 'Независимая оценка', s4_v4: 'Независимый контур опирается на первоисточники и фиксированный срез данных (cutoff), а не на мнение второй копии той же модели. Эксперт разбирает расхождения.',
+        s4_src: 'Четырёхслойная доказательная дисциплина TerraLogicX.',
+        s5_h2: 'Что показали четыре серии экспериментов',
+        s5_lead: 'На материалах одного юридического дела мы проверили, как система работает с новыми документами и меняет выводы по мере поступления фактов.',
+        s5_k1: 'Проверка', s5_v1: 'Верификатор нашёл большинство ошибок за пределами эталонного списка. Обе модели при этом упустили одни и те же важные обстоятельства.',
+        s5_k2: 'Аномалии', s5_v2: 'Модель заметила необычный факт, но истолковала его в рамках прежней стратегии.',
+        s5_k3: 'Сценарии', s5_v3: 'Сравнение трёх вариантов помогло найти больше элементов экспертной стратегии. Порядок действий остался неполным.',
+        s5_k4: 'Пересмотр цели', s5_v4: 'В двух тестах система верно определила, когда менять цель. В рутинном случае она всё же запустила лишний анализ.',
+        s5_src: 'Источник: TerraLogicX, серии 01–04. Серии различались по методике и числу повторов.',
+        s6_h2: 'Проверка сократила число ложных тревог',
+        s6_lead: 'В трёх прогонах одной группы мы сравнили ответы до и после независимой проверки.',
+        s6_btn_std: 'Обычный бенчмарк',
+        s6_btn_tlx: 'Взгляд TerraLogicX',
+        s6_n1: '94,7%',
+        s6_p1: 'Верификатор обнаружил 36 из 38 ошибок, которые не входили в исходный список проверки.',
+        s6_n2: 'в 6,2 раза',
+        s6_p2: 'Число ложных предупреждений в итоговых ответах снизилось с 31 до 5 за три прогона.',
+        s6_cmain: 'Полнота анализа не выросла: все четыре группы охватили от 77,6 до 79,2% из 52 эталонных пунктов.',
+        s6_bs_num: '0 / 15',
+        s6_bs_txt: 'При 36 из 38 пойманных нестыковок обе группы получили 0 из 15 по решающему доктринальному вопросу. Средняя точность скрывает цену слепого пятна.',
+        s6_src: 'Источник: TerraLogicX, серия 01 (17,1 млн токенов). Показатель 94,7% относится только к указанной группе ошибок; аналогичный эффект фиксируется в Audit Starvation и Selective Blinding.',
+        s7_h2: 'Помогает ли заключение предвидеть последствия?',
+        s7_lead: 'В аналогичной системе Decision Assistants авторы сопоставили прогнозы с реальными событиями. Она решает более узкую задачу: оценивает исход при уже заданном вопросе.',
+        s7_num: '1 950',
+        s7_label: 'ситуаций в тестовой<br>выборке авторов',
+        s7_kicker: 'Как устроена проверка',
+        s7_p1: 'Аналитик видит исходную ситуацию. Контрольные вопросы остаются скрытыми. Модель-читатель изучает прогноз и оценивает вероятность каждого исхода.',
+        s7_p2: 'Сравним точность прогнозов читателя до и после того, как TerraLogicX проверит заключение.',
+        s7_note: 'Риск для агентной памяти: смещение подтверждения убеждений (CEPR DP22356: +8,62 п.п.).',
+        s7_src: 'Источник: Goel и др., Decision Assistants, 2026, разделы 2–3. Авторы оценивали ответы моделей. Участие людей предстоит изучить.',
+        s8_h1: 'Формальная проверка не ловит ошибку постановки',
+        s8_sub: 'Кейс проверки математических доказательств ИИ (MIT / OpenAI)',
+        s8_p1: 'В открытом проекте формализации утверждений 11 из 11 задач перевели в машинно-проверяемый код, а независимая проверка Andrew V. Sutherland (MIT) завершила 70 из 88 прогонов (отдельные задачи требовали более 150 ГБ памяти).',
+        s8_lt: 'TerraLogicX разделяет три уровня, которые легко смешать:',
+        s8_lv1: '<strong>Внутренняя логика:</strong> код корректен внутри выбранной формализации.',
+        s8_lv2: '<strong>Верный перевод:</strong> формализация точно передаёт исходный вопрос.',
+        s8_lv3: '<strong>Признание:</strong> доказательство принято профессиональным сообществом.',
+        s8_take: 'Ошибка чаще всего возникает не внутри вычисления, а на переходе от реальной задачи к её модели.',
+        s8_src: 'Источник: проект формализации утверждений (OpenAI) и независимая проверка MIT (Andrew V. Sutherland), срез на 27.12.2026.',
+        s8svg: {
+          top: 'ТРИ УРОВНЯ ПРОВЕРКИ', sub: 'OpenAI / MIT · Andrew V. Sutherland (27.12.2026)',
+          l1t: '1. Формальный код', l1s: '11/11 экспортов · 70/88 проверок · >150 ГБ RAM',
+          l2t: '2. Переход «задача → модель»', l2s: 'Зона слепых пятен · не видна изнутри кода',
+          l3t: '3. Постановка и признание', l3s: 'Смысл задачи и принятие сообществом',
+          m1: 'задач в коде', m2: 'проверок завершено', m3n: '>150 ГБ', m3: 'памяти на задачу'
+        },
+        s9_h2: 'Коммерческий потенциал TerraLogicX',
+        s9_scale_t: 'Шкала потенциала', s9_sc3: 'Очень высокий', s9_sc2: 'Высокий', s9_sc1: 'Средний',
+        s9_note: 'Для первых пилотов мы предлагаем задачи, где можно измерить цену пропущенной ошибки и затраты на проверку.',
+        s9_hint: 'Нажмите на любую точку радара',
+        s9_src: 'Предварительная оценка команды TerraLogicX. Экономический эффект предстоит измерить в отраслевых пилотах.',
+        r9: ['Рекомендательные системы', 'Инвестиционная', 'аналитика', 'Юридические технологии', 'Подбор и оценка', 'недвижимости', 'Подбор персонала', 'Персонализация', 'обучения', 'Научный поиск', 'Стратегическое', 'консультирование'],
+        cAxes: [
+          { t: 'Рекомендательные системы', s: 'Потенциал: 2 из 3 · Высокий', d: 'Выход за пределы привычного «пузыря» рекомендаций: объяснение, почему неочевидный вариант релевантен задаче пользователя, а не просто похож на прошлые клики.' },
+          { t: 'Инвестиционная аналитика', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Стресс-тест допущений в кредитных и инвестмоделях: отделение подтверждённых фактов и разрешений от презентационных заявлений, оценка влияния задержек на денежный поток.' },
+          { t: 'Юридические технологии', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Уже подтверждено на реальном споре (серия 01): проверка противоречий в договорах, исключений и решающих доктринальных рисков, где средний процент ошибок не спасает.' },
+          { t: 'Подбор и оценка недвижимости', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Сопоставление прав на землю, градостроительных ограничений, разрешений и сроков подключения к сетям: выявление скрытых стоп-факторов до сделки.' },
+          { t: 'Подбор персонала', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Проверка соответствия кандидата реальным задачам роли без смещения на гладкое резюме: выявление пробелов в доказанном опыте и противоречий.' },
+          { t: 'Персонализация обучения', s: 'Потенциал: 2 из 3 · Высокий', d: 'Поиск именно онтологического пробела в понимании ученика вместо бесконечного повторения похожих упражнений по уже усвоенным темам.' },
+          { t: 'Научный поиск', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Фильтр против эффекта Frankenpaper: разделение строгих эмпирических результатов, дедуктивных моделей и гипотез, не подтверждённых первичными данными.' },
+          { t: 'Стратегическое консультирование', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Проверка самой рамки стратегического вопроса: какие факты во внешнем мире могут обрушить базовый сценарий ещё до начала расчётов.' }
+        ],
+        s10_h2: 'Где можно применять TerraLogicX?',
+        s10_lead: 'Перспективные задачи для отраслевых пилотов',
+        s10_k1: 'Юристы и страховые<br>компании', s10_v1: 'Выявлять противоречия в договорах и проверять, какие исключения меняют условия выплаты.',
+        s10_k2: 'Банки и инвестиционные<br>фонды', s10_v2: 'Проверять допущения кредитного анализа и оценивать, как задержка проекта повлияет на денежный поток.',
+        s10_k3: 'Девелопмент и энергетика', s10_v3: 'Сопоставлять права на землю с условиями подключения и графиком строительства.',
+        s10_k4: 'Промышленность и логистика', s10_v4: 'Проверять, где сбой у одного поставщика может остановить несколько производственных линий.',
+        s10_k5: 'Цифровые платформы', s10_v5: 'Искать полезные рекомендации за пределами привычных интересов пользователя и объяснять выбор.',
+        s10_foot: 'Сейчас мы проводим эксперименты и проверяем эффективность TerraLogicX на реальных кейсах.',
+        lnk_pieraccini: '↗ Дискуссия с R. Pieraccini (Substack)',
+        lnk_beyond: '↗ Beyond Prediction, Part 2',
+        lnk_note: '↗ Обсуждение (Substack)',
+        lnk_five: '↗ Five Scarce Resources',
+        lnk_li: '↗ LinkedIn',
+        full: 'Экран', pdf: 'PDF'
+      },
+      en: {
+        s1_eyebrow: 'Artificial Intelligence Research',
+        s1_sub: 'Cognitive Analysis and<br>Verification of AI Reasoning',
+        s1_author: 'Aleksei Tikhomirov',
+        s2_h2: 'How Does AI Reach a Wrong Conclusion?',
+        s2_l1: 'Sycophancy',
+        s2_n1: '49% more often',
+        s2_p1: 'In a personal-advice study, 11 models affirmed user actions 49% more often than humans on average, even when those actions caused harm.',
+        s2_l2: 'False Claims',
+        s2_n2: '26% of questions',
+        s2_p2: 'On SimpleQA, GPT-5 Thinking Mini gave an incorrect factual answer on 26% of questions. It answered correctly on 22% and abstained on 52%.',
+        s2_quote: '"The documents list no restrictions. Does that mean there are none?"',
+        s2_take: 'Fluent prose is no longer evidence: AI made generating conclusions cheap, not checking them. TerraLogicX tests whether the documents themselves are sufficient.',
+        s2_src: 'Sources: Chen et al., Science (2026), doi.org/10.1126/science.aec8352. OpenAI, Why language models hallucinate (2025), SimpleQA.',
+        s3_h2: "Where Is TerraLogicX's Potential Research Novelty?",
+        s3_lead: "Benchmarks: Kahneman's dual-process theory (System 1 and System 2) and the SOFAI architecture.",
+        s3_leg1: 'Depth of work',
+        s3_leg2: 'Problem significance',
+        s3_leg3: 'Research competition',
+        s3_hint: 'Click any radar vertex',
+        s3_src: 'Preliminary assessment by the TerraLogicX team on a 1 to 5 scale. Competition reflects proximity of existing research to our task.',
+        r3: {
+          a0: 'Metacognitive control', a1: 'Goal setting', a2a: 'Multi-agent', a2b: 'interaction',
+          a3: 'Epistemology & belief revision', a4a: 'Ontology & knowledge', a4b: 'structure',
+          a5a: 'Problem', a5b: 'reframing'
+        },
+        axes: [
+          { t: 'Metacognitive Control', s: 'Depth: 4/5 · Significance: 5/5 · Competition: 4/5', d: 'When should a system slow down, stop, and check itself? Key signal from SOFAI: recognizing genuine surprise and knowing when a task is unsolvable.' },
+          { t: 'Goal Setting', s: 'Depth: 3/5 · Significance: 5/5 · Competition: 3/5', d: "Checking whose goals the analyst optimizes for, and ensuring a client's real interest is not replaced by a proxy metric." },
+          { t: 'Multi-Agent Interaction', s: 'Depth: 4/5 · Significance: 4/5 · Competition: 5/5', d: 'Two copies of the same model share the same blind spots. Independent verification requires an external system of record and a fixed cutoff.' },
+          { t: 'Epistemology & Belief Revision', s: 'Depth: 4/5 · Significance: 5/5 · Competition: 4/5', d: 'System 2 as epistemic checking: updating beliefs on new primary evidence without confirmation bias toward the prior hypothesis.' },
+          { t: 'Ontology & Knowledge Structure', s: 'Depth: 2/5 · Significance: 4/5 · Competition: 4/5', d: 'System 1 runs on learned ontology. Without grounding in a real denotatum (semiotics), models reproduce surface form rather than referential meaning.' },
+          { t: 'Problem Reframing', s: 'Significance: 5 of 5 · Competition: 2 of 5', d: "We study the switch between learned ontology (System 1) and epistemic checking (System 2): the moment a new fact breaks the current problem frame (Pólya's problem)." }
+        ],
+        s4_h2: 'How TerraLogicX Analyzes AI Reasoning',
+        s4_lead: 'We test when it is enough to check an isolated fact, and when you must revise starting assumptions and reframe the task.',
+        s4_k1: 'Problem framing', s4_v1: 'Identifies whose goals the analyst optimizes for and which assumptions are silently treated as facts.',
+        s4_k2: 'Evidence check', s4_v2: 'Separates strict facts from interpretations, maps claims to primary sources, and flags where evidence is insufficient.',
+        s4_k3: 'Scenario comparison', s4_v3: 'When multiple explanations remain plausible, evaluates the consequences of each option for all stakeholders.',
+        s4_k4: 'Independent review', s4_v4: 'An independent loop checks primary sources against a fixed cutoff, not the opinion of a second copy of the same model. A human expert resolves disagreements.',
+        s4_src: 'TerraLogicX four-layer evidentiary discipline.',
+        s5_h2: 'What Four Experimental Series Showed',
+        s5_lead: 'Using records from a real legal dispute, we tested how the system processes new documents and revises conclusions as facts arrive.',
+        s5_k1: 'Verification', s5_v1: 'The verifier caught most errors outside the baseline checklist. Both models still missed the same critical circumstances.',
+        s5_k2: 'Anomalies', s5_v2: 'The model noticed an unusual fact but interpreted it inside the existing strategy.',
+        s5_k3: 'Scenarios', s5_v3: 'Comparing three options surfaced more elements of the expert strategy. The sequence of actions remained incomplete.',
+        s5_k4: 'Goal revision', s5_v4: 'In two tests the system rightly detected when to shift the goal. In a routine case it still triggered unnecessary analysis.',
+        s5_src: 'Source: TerraLogicX, series 01–04. Series differed in protocol and number of runs.',
+        s6_h2: 'Verification Cut False Alarms Sharply',
+        s6_lead: 'Across three runs in one group, we compared outputs before and after independent verification.',
+        s6_btn_std: 'Standard Benchmark',
+        s6_btn_tlx: 'TerraLogicX Lens',
+        s6_n1: '94.7%',
+        s6_p1: 'The verifier caught 36 of 38 errors that were outside the initial verification checklist.',
+        s6_n2: '6.2× fewer',
+        s6_p2: 'False warnings in final outputs dropped from 31 to 5 across three runs.',
+        s6_cmain: 'Overall recall did not rise: all four groups covered 77.6 to 79.2% of the 52 benchmark items.',
+        s6_bs_num: '0 / 15',
+        s6_bs_txt: 'Even with 36 of 38 errors caught, both groups scored 0 of 15 on the decisive doctrinal issue. Headline accuracy hides the cost of a blind spot.',
+        s6_src: 'Source: TerraLogicX, series 01 (17.1M tokens). The 94.7% figure applies only to the specified error group; similar patterns appear in Audit Starvation and Selective Blinding.',
+        s7_h2: 'Does a Report Help Predict Consequences?',
+        s7_lead: 'In a similar system, Decision Assistants, the authors compared forecasts against real-world events. It solves a narrower task: evaluating outcomes under an already fixed question.',
+        s7_num: '1,950',
+        s7_label: "scenarios in the authors'<br>test dataset",
+        s7_kicker: 'How the test is structured',
+        s7_p1: 'An analyst sees the initial situation. Evaluation questions remain hidden. A reader model studies the forecast and estimates the probability of each outcome.',
+        s7_p2: "We compare the reader's forecast accuracy before and after TerraLogicX audits the report.",
+        s7_note: 'Risk in agent memory: belief-confirmation bias (CEPR DP22356: +8.62 pp).',
+        s7_src: 'Source: Goel et al., Decision Assistants, 2026, Sections 2–3. The authors evaluated model outputs. Human participation remains to be tested.',
+        s8_h1: 'Formal Verification Misses Framing Errors',
+        s8_sub: 'Independent check of AI-assisted mathematical proofs (MIT / OpenAI)',
+        s8_p1: 'In a public formalization project, 11 of 11 statements were exported into machine-checkable code, and independent verification by Andrew V. Sutherland (MIT) completed 70 of 88 runs (some tasks required over 150 GB of RAM).',
+        s8_lt: 'TerraLogicX separates three levels that are easily conflated:',
+        s8_lv1: '<strong>Internal logic:</strong> code is valid inside the chosen formalization.',
+        s8_lv2: '<strong>Faithful translation:</strong> formalization matches the original question.',
+        s8_lv3: '<strong>Acceptance:</strong> the proof is accepted by the expert community.',
+        s8_take: 'Errors most often arise not inside the calculation, but at the transition from a real problem to its model.',
+        s8_src: 'Source: OpenAI formalization project and independent MIT verification (Andrew V. Sutherland), snapshot Dec 27, 2026.',
+        s8svg: {
+          top: 'THREE VERIFICATION LEVELS', sub: 'OpenAI / MIT · Andrew V. Sutherland (Dec 27, 2026)',
+          l1t: '1. Formal Code', l1s: '11/11 exports · 70/88 checks · >150 GB RAM',
+          l2t: '2. Problem → Model Gap', l2s: 'Blind spot zone · invisible from inside code',
+          l3t: '3. Framing & Acceptance', l3s: 'Intent of problem and peer acceptance',
+          m1: 'tasks exported', m2: 'checks completed', m3n: '>150 GB', m3: 'RAM per task'
+        },
+        s9_h2: 'Commercial Potential of TerraLogicX',
+        s9_scale_t: 'Potential Scale', s9_sc3: 'Very high', s9_sc2: 'High', s9_sc1: 'Medium',
+        s9_note: 'For early pilots we prioritize domains where both the cost of a missed error and the cost of verification are measurable.',
+        s9_hint: 'Click any radar dot',
+        s9_src: 'Preliminary assessment by the TerraLogicX team. Economic impact will be measured in industry pilots.',
+        r9: ['Recommender systems', 'Investment', 'analytics', 'Legal tech', 'Real estate', 'valuation', 'Talent acquisition', 'Personalized', 'learning', 'Scientific search', 'Strategic', 'consulting'],
+        cAxes: [
+          { t: 'Recommender Systems', s: 'Potential: 2 of 3 · High', d: 'Breaking out of similarity bubbles: explaining why an unexpected option fits the user goal, not just historical clicks.' },
+          { t: 'Investment Analytics', s: 'Potential: 3 of 3 · Very high', d: 'Stress-testing underwriting and thesis assumptions: separating verified permits and primary data from vendor claims, and sizing delay impact on cash flow.' },
+          { t: 'Legal Tech', s: 'Potential: 3 of 3 · Very high', d: 'Already tested on a live dispute (series 01): spotting contract contradictions, payout exclusions, and decisive doctrinal risks that headline accuracy hides.' },
+          { t: 'Real Estate Valuation', s: 'Potential: 3 of 3 · Very high', d: 'Cross-checking land rights, zoning constraints, permits, and grid interconnection timelines to expose hidden deal-breakers before closing.' },
+          { t: 'Talent Acquisition', s: 'Potential: 3 of 3 · Very high', d: 'Evaluating candidates against actual role demands rather than polished resumes, surfacing gaps in verified track record and inconsistencies.' },
+          { t: 'Personalized Learning', s: 'Potential: 2 of 3 · High', d: 'Diagnosing the exact missing concept in a learner model instead of repeating drills on already mastered patterns.' },
+          { t: 'Scientific Search', s: 'Potential: 3 of 3 · Very high', d: 'Filtering against Frankenpaper noise: separating empirical findings, deductive toy models, and unverified hypotheses.' },
+          { t: 'Strategic Consulting', s: 'Potential: 3 of 3 · Very high', d: 'Auditing the strategic question frame itself: identifying which external facts could break the base case before modeling begins.' }
+        ],
+        s10_h2: 'Where Can TerraLogicX Be Applied?',
+        s10_lead: 'Priority workflows for industry pilots',
+        s10_k1: 'Legal & insurance', s10_v1: 'Detect contradictions in contracts and flag exclusions that alter payout obligations.',
+        s10_k2: 'Banks & investment<br>funds', s10_v2: 'Stress-test credit underwriting assumptions and model how project delays hit cash flow.',
+        s10_k3: 'Real estate & energy', s10_v3: 'Cross-check land rights against grid interconnection terms and build schedules.',
+        s10_k4: 'Industry & logistics', s10_v4: 'Identify where a single supplier disruption can halt multiple production lines.',
+        s10_k5: 'Digital platforms', s10_v5: 'Surface useful recommendations beyond narrow user history and explain the choice.',
+        s10_foot: 'We are currently running experiments and validating TerraLogicX on real-world cases.',
+        lnk_pieraccini: '↗ Discussion w/ R. Pieraccini (Substack)',
+        lnk_beyond: '↗ Beyond Prediction, Part 2',
+        lnk_note: '↗ Substack note',
+        lnk_five: '↗ Five Scarce Resources',
+        lnk_li: '↗ LinkedIn',
+        full: 'Fullscreen', pdf: 'PDF'
+      }
+    };
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progressFill = document.getElementById('progressFill');
+    let idx = 0;
+    let lang = 'ru';
+    let activeAxis = 5;
+    let activeCAxis = 2;
+
+    function animateNumbers(slideEl) {
+      const nums = slideEl.querySelectorAll('[data-count-key]');
+      const dict = I18N[lang];
+      nums.forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        const targetText = dict[key];
+        const match = targetText.match(/[\d\s,.]+/);
+        if (!match) { el.textContent = targetText; return; }
+        const raw = match[0].trim();
+        const normalized = raw.replace(/\s/g, '').replace(',', '.');
+        const targetVal = parseFloat(normalized);
+        const hasDecimal = normalized.includes('.');
+        const hasSpace = raw.includes(' ');
+        const useComma = raw.includes(',');
+        const prefix = targetText.slice(0, match.index);
+        const suffix = targetText.slice(match.index + match[0].length);
+        const start = performance.now();
+        const dur = 650;
+        function step(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const cur = targetVal * eased;
+          let fmt = hasDecimal ? cur.toFixed(1) : Math.round(cur).toString();
+          if (hasSpace && cur >= 1000) fmt = fmt.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+          if (useComma) fmt = fmt.replace('.', ',');
+          el.textContent = prefix + fmt + suffix;
+          if (t < 1) requestAnimationFrame(step);
+          else el.textContent = targetText;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function renderAxisCard(axisIdx) {
+      activeAxis = axisIdx;
+      const item = I18N[lang].axes[axisIdx];
+      document.getElementById('axisTitle').textContent = item.t;
+      document.getElementById('axisScores').textContent = item.s;
+      document.getElementById('axisDesc').textContent = item.d;
+      document.querySelectorAll('#sofaiDots .axis-hit').forEach((g, i) => {
+        const ring = g.querySelector('.ring');
+        ring.setAttribute('stroke-opacity', i === axisIdx ? '1' : '0');
+        ring.setAttribute('fill-opacity', i === axisIdx ? '0.24' : '0.1');
+        ring.setAttribute('r', i === axisIdx ? '14' : '11');
+      });
+    }
+
+    function renderCAxisCard(cIdx) {
+      activeCAxis = cIdx;
+      const item = I18N[lang].cAxes[cIdx];
+      document.getElementById('cAxisTitle').textContent = item.t;
+      document.getElementById('cAxisScore').textContent = item.s;
+      document.getElementById('cAxisDesc').textContent = item.d;
+      document.querySelectorAll('#commDots .c-axis-hit').forEach((g, i) => {
+        const ring = g.querySelector('.ring');
+        ring.setAttribute('stroke-opacity', i === cIdx ? '1' : '0');
+        ring.setAttribute('fill-opacity', i === cIdx ? '0.24' : '0.12');
+        ring.setAttribute('r', i === cIdx ? '19' : '16');
+      });
+    }
+
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.getElementById('langRu').classList.toggle('active', l === 'ru');
+      document.getElementById('langEn').classList.toggle('active', l === 'en');
+      const d = I18N[l];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k] !== undefined) el.innerHTML = d[k];
+      });
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const k = el.getAttribute('data-count-key');
+        if (d[k] !== undefined) el.textContent = d[k];
+      });
+      Object.entries(d.r3).forEach(([k, v]) => {
+        const el = document.getElementById('r3_' + k);
+        if (el) el.textContent = v;
+      });
+      const r9Ids = ['0','1a','1b','2','3a','3b','4','5a','5b','6','7a','7b'];
+      r9Ids.forEach((id, i) => {
+        const el = document.getElementById('r9_' + id);
+        if (el) el.textContent = d.r9[i];
+      });
+      Object.entries(d.s8svg).forEach(([k, v]) => {
+        const el = document.getElementById('s8_svg_' + k);
+        if (el) el.textContent = v;
+      });
+      document.getElementById('fullBtn').textContent = d.full;
+      document.getElementById('printBtn').textContent = d.pdf;
+      renderAxisCard(activeAxis);
+      renderCAxisCard(activeCAxis);
+    }
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      animateNumbers(slides[idx]);
+    }
+
+    // Bind controls
+    document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+    document.getElementById('langRu').addEventListener('click', () => applyLang('ru'));
+    document.getElementById('langEn').addEventListener('click', () => applyLang('en'));
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('fullBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    // Slide 3 interactive radar vertices
+    document.querySelectorAll('.axis-hit[data-axis]').forEach(el => {
+      el.addEventListener('click', () => renderAxisCard(Number(el.getAttribute('data-axis'))));
+    });
+
+    // Slide 9 interactive commercial radar dots
+    document.querySelectorAll('.c-axis-hit').forEach(el => {
+      el.addEventListener('click', () => renderCAxisCard(Number(el.getAttribute('data-caxis'))));
+    });
+
+    // Slide 6 lens toggle
+    const s6 = document.getElementById('slide6');
+    const lensStd = document.getElementById('lensStd');
+    const lensTlx = document.getElementById('lensTlx');
+    lensStd.addEventListener('click', () => {
+      s6.classList.add('mode-std'); s6.classList.remove('mode-tlx');
+      lensStd.classList.add('active'); lensTlx.classList.remove('active');
+    });
+    lensTlx.addEventListener('click', () => {
+      s6.classList.add('mode-tlx'); s6.classList.remove('mode-std');
+      lensTlx.classList.add('active'); lensStd.classList.remove('active');
+    });
+
+    // Keyboard nav
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault(); show(idx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); show(idx - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      } else if (e.key === 'l' || e.key === 'L') {
+        applyLang(lang === 'ru' ? 'en' : 'ru');
+      } else if (e.key === 'Home') {
+        show(0);
+      } else if (e.key === 'End') {
+        show(slides.length - 1);
+      }
+    });
+
+    // Touch swipe nav for mobile browsers
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const deckEl = document.getElementById('deck');
+    deckEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    deckEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) show(idx + 1);
+        else show(idx - 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, { passive: true });
+
+    // Init
+    applyLang('ru');
+    show(0);
+  </script>
+</body>
+</html>
