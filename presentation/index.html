@@ -314,6 +314,79 @@
     .scale-list { display: flex; flex-direction: column; gap: 0.7cqw; margin-bottom: 2cqw; font-size: 1.55cqw; font-weight: 700; color: #1d4ed8; }
     .scale-list span { display: inline-block; width: 1.8cqw; font-variant-numeric: tabular-nums; }
 
+    /* Pre-title cover letter slide */
+    .letter-slide {
+      background: #fdfefe;
+    }
+    .letter-pad {
+      padding: 4.5% 7.2% 3.8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+    }
+    .letter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid #d5dfdd;
+      padding-bottom: 1.05cqw;
+      margin-bottom: 1.2cqw;
+    }
+    .letter-brand { font-size: 1.85cqw; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .letter-tag { font-size: 1.05cqw; font-weight: 700; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.08em; }
+    .letter-title { font-size: 2.35cqw; font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 1cqw; }
+    .letter-body {
+      font-size: 1.26cqw;
+      line-height: 1.44;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85cqw;
+    }
+    .letter-examples {
+      background: #f1f6f5;
+      border-left: 0.34cqw solid var(--emerald);
+      border-radius: 0 0.6cqw 0.6cqw 0;
+      padding: 0.95cqw 1.35cqw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65cqw 1.8cqw;
+      font-size: 1.15cqw;
+      line-height: 1.38;
+      color: #0f2533;
+    }
+    .letter-highlight {
+      background: #e6f4f1;
+      border: 1px solid rgba(11, 124, 110, 0.25);
+      border-radius: 0.6cqw;
+      padding: 0.85cqw 1.3cqw;
+      font-size: 1.18cqw;
+      line-height: 1.4;
+      color: #0c2030;
+    }
+    .letter-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.9cqw;
+      font-size: 1.1cqw;
+      color: #475569;
+    }
+    .letter-sign { font-weight: 700; color: var(--navy); font-size: 1.2cqw; }
+    .axis-example {
+      margin-top: 0.9cqw;
+      padding: 0.75cqw 0.95cqw;
+      border-radius: 0.55cqw;
+      background: #eff6ff;
+      border-left: 0.26cqw solid #1d4ed8;
+      font-size: 1.12cqw;
+      line-height: 1.38;
+      color: #1e3a8a;
+    }
+
     /* Slide 10 */
     .s10-footer { font-size: 1.42cqw; font-weight: 700; color: var(--emerald); padding-top: 1.2cqw; border-top: 1px solid #d5dfdd; }
 
@@ -476,6 +549,17 @@
       .badge { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
       .s8-takeaway { border-left-width: 3px; padding-left: 11px; margin-bottom: 10px; }
       .s10-footer { font-size: 13.5px; padding-top: 12px; }
+      .letter-pad { padding: 20px 18px 18px; gap: 12px; }
+      .letter-head { flex-direction: column; gap: 4px; padding-bottom: 8px; margin-bottom: 8px; }
+      .letter-brand { font-size: 20px; }
+      .letter-tag { font-size: 11px; }
+      .letter-title { font-size: 20px; margin-bottom: 6px; }
+      .letter-body, .letter-examples, .letter-highlight { font-size: 13.5px; line-height: 1.45; }
+      .letter-examples { grid-template-columns: 1fr; padding: 10px 12px; gap: 8px; border-left-width: 3px; }
+      .letter-highlight { padding: 10px 12px; }
+      .letter-foot { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12.5px; }
+      .letter-sign { font-size: 13.5px; }
+      .axis-example { font-size: 12.5px; padding: 8px 10px; border-left-width: 3px; margin-top: 10px; }
       .src-row { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; }
       .ext-links { flex-wrap: wrap; gap: 6px; }
       .ext-link { font-size: 11.5px; padding: 5px 10px; }
@@ -521,8 +605,37 @@
 
   <main class="deck" id="deck">
 
-    <!-- ==================== SLIDE 1 ==================== -->
-    <section class="slide dark active" aria-label="Slide 1">
+    <!-- ==================== PRE-TITLE: COVER LETTER ==================== -->
+    <section class="slide letter-slide active" aria-label="Cover Letter">
+      <div class="letter-pad">
+        <div>
+          <div class="letter-head">
+            <span class="letter-brand">TerraLogicX</span>
+            <span class="letter-tag" data-i18n="lt_tag"></span>
+          </div>
+          <h2 class="letter-title" data-i18n="lt_title"></h2>
+          <div class="letter-body">
+            <p data-i18n="lt_p1"></p>
+            <div class="letter-examples">
+              <div data-i18n="lt_ex1"></div>
+              <div data-i18n="lt_ex2"></div>
+              <div data-i18n="lt_ex3"></div>
+              <div data-i18n="lt_ex4"></div>
+            </div>
+            <p data-i18n="lt_p2"></p>
+            <div class="letter-highlight" data-i18n="lt_hl"></div>
+            <p data-i18n="lt_p3"></p>
+          </div>
+        </div>
+        <div class="letter-foot">
+          <div><div class="letter-sign" data-i18n="lt_sign"></div><div data-i18n="lt_role"></div></div>
+          <div data-i18n="lt_nav_hint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 1 (NOW 2) ==================== -->
+    <section class="slide dark" aria-label="Slide 2">
       <div class="split-50">
         <div class="s1-left">
           <div class="eyebrow" data-i18n="s1_eyebrow"></div>
@@ -910,7 +1023,8 @@
             <div class="side-title" id="cAxisTitle"></div>
             <div class="side-accent" id="cAxisScore" style="color:#1d4ed8"></div>
             <p class="side-note" id="cAxisDesc"></p>
-            <div class="scale-list" style="margin:1.1cqw 0 0; font-size:1.08cqw; gap:0.25cqw; opacity:0.85;">
+            <div class="axis-example" id="cAxisExample"></div>
+            <div class="scale-list" style="margin:0.95cqw 0 0; font-size:1.05cqw; gap:0.25cqw; opacity:0.85;">
               <div><span>3</span><b data-i18n="s9_sc3"></b> · <span>2</span><b data-i18n="s9_sc2"></b> · <span>1</span><b data-i18n="s9_sc1"></b></div>
             </div>
             <span class="hint-chip" data-i18n="s9_hint"></span>
@@ -948,7 +1062,7 @@
 
   <nav class="controls" aria-label="Controls">
     <button class="btn" id="prevBtn" title="←">←</button>
-    <span class="counter" id="counter">1 / 10</span>
+    <span class="counter" id="counter">1 / 11</span>
     <button class="btn" id="nextBtn" title="→">→</button>
     <span class="sep"></span>
     <div class="lang-pill" role="group" aria-label="Language">
@@ -963,6 +1077,19 @@
   <script>
     const I18N = {
       ru: {
+        lt_tag: 'Сопроводительное письмо',
+        lt_title: 'Зачем нужно исследование TerraLogicX',
+        lt_p1: 'Несмотря на громкий термин «искусственный интеллект», сегодняшние модели не рассуждают, а предсказывают наиболее вероятное продолжение текста. Главный вызов, над которым сейчас работают ведущие лаборатории мира, заключается в том, чтобы научить модели действительно рассуждать.',
+        lt_ex1: '<strong>Юриспруденция:</strong> вместо ответа на одиночные вопросы сразу ставить цель: как выиграть процесс и что для этого потребуется.',
+        lt_ex2: '<strong>Неполные данные:</strong> банк видит аренду и гарантию, но не замечает, что гарантия включается только после ввода здания.',
+        lt_ex3: '<strong>Поддакивание:</strong> сейчас модель охотно соглашается с пользователем и уверенно даёт неверный ответ вместо того, чтобы указать на ошибку.',
+        lt_ex4: '<strong>Скрытое допущение:</strong> «В выписке нет ограничений, значит, строить можно» (хотя охранную зону даже не проверяли).',
+        lt_p2: 'В этой презентации мы показываем, где именно модель спотыкается на переходе от живой задачи к своим вычислениям, и как отдельный контур проверки меняет качество выводов.',
+        lt_hl: '<strong>Что это даёт на практике:</strong> такой подход позволяет использовать <strong>менее мощные и более дешёвые модели</strong> и получать более точные результаты там, где требуются рассуждения. Подробные примеры и результаты собраны на <strong>слайдах 7 и 9</strong>; применение в отраслях — на интерактивном радаре (<strong>слайд 10</strong>) и в сводке пилотов (<strong>слайд 11</strong>).',
+        lt_p3: 'В предлагаемой презентации мы продемонстрируем, в каких направлениях мы работаем и каких результатов планируем достичь.',
+        lt_sign: 'Алексей Тихомиров',
+        lt_role: 'TerraLogicX · Когнитивный анализ и проверка рассуждений ИИ',
+        lt_nav_hint: 'Далее: презентация (стрелка → или свайп)',
         s1_eyebrow: 'Исследования искусственного интеллекта',
         s1_sub: 'Когнитивный анализ и<br>проверка рассуждений ИИ',
         s1_author: 'Алексей Тихомиров',
@@ -1054,14 +1181,14 @@
         s9_src: 'Предварительная оценка команды TerraLogicX. Экономический эффект предстоит измерить в отраслевых пилотах.',
         r9: ['Рекомендательные системы', 'Инвестиционная', 'аналитика', 'Юридические технологии', 'Подбор и оценка', 'недвижимости', 'Подбор персонала', 'Персонализация', 'обучения', 'Научный поиск', 'Стратегическое', 'консультирование'],
         cAxes: [
-          { t: 'Рекомендательные системы', s: 'Потенциал: 2 из 3 · Высокий', d: 'Выход за пределы привычного «пузыря» рекомендаций: объяснение, почему неочевидный вариант релевантен задаче пользователя, а не просто похож на прошлые клики.' },
-          { t: 'Инвестиционная аналитика', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Стресс-тест допущений в кредитных и инвестмоделях: отделение подтверждённых фактов и разрешений от презентационных заявлений, оценка влияния задержек на денежный поток.' },
-          { t: 'Юридические технологии', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Уже подтверждено на реальном споре (серия 01): проверка противоречий в договорах, исключений и решающих доктринальных рисков, где средний процент ошибок не спасает.' },
-          { t: 'Подбор и оценка недвижимости', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Сопоставление прав на землю, градостроительных ограничений, разрешений и сроков подключения к сетям: выявление скрытых стоп-факторов до сделки.' },
-          { t: 'Подбор персонала', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Проверка соответствия кандидата реальным задачам роли без смещения на гладкое резюме: выявление пробелов в доказанном опыте и противоречий.' },
-          { t: 'Персонализация обучения', s: 'Потенциал: 2 из 3 · Высокий', d: 'Поиск именно онтологического пробела в понимании ученика вместо бесконечного повторения похожих упражнений по уже усвоенным темам.' },
-          { t: 'Научный поиск', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Фильтр против эффекта Frankenpaper: разделение строгих эмпирических результатов, дедуктивных моделей и гипотез, не подтверждённых первичными данными.' },
-          { t: 'Стратегическое консультирование', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Проверка самой рамки стратегического вопроса: какие факты во внешнем мире могут обрушить базовый сценарий ещё до начала расчётов.' }
+          { t: 'Рекомендательные системы', s: 'Потенциал: 2 из 3 · Высокий', d: 'Материалы и решения за пределами привычного круга интересов (соцсети, контент, подбор товаров под задачу покупателя иным способом).', e: '<strong>Пример:</strong> предложить инженеру курс по проектному финансированию, а не десятый похожий учебник по Python.' },
+          { t: 'Инвестиционная аналитика', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Поиск связей между событиями в разных отраслях и стресс-тест допущений в кредитных и инвестмоделях.', e: '<strong>Пример:</strong> отличить уже полученные деньги на стройку от гарантии, которая включится только после сдачи здания.' },
+          { t: 'Юридические технологии', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Переход от ответа на одиночные вопросы к постановке цели: как выиграть процесс и какие факты или нормы для этого критичны.', e: '<strong>Пример:</strong> найти один пропущенный пункт актуального Пленума ВС РФ, который меняет исход всего спора.' },
+          { t: 'Подбор и оценка недвижимости', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Другие объекты и неочевидные варианты их использования плюс проверка прав, ограничений и мощности до сделки.', e: '<strong>Пример:</strong> увидеть, что рядом с участком есть подстанция, но свободной мощности на ближайшие 4 года нет.' },
+          { t: 'Подбор персонала', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Поиск кандидатов с подходящим опытом из смежных отраслей и карьерных переходов, где пригодятся текущие навыки.', e: '<strong>Пример:</strong> отделить красивое описание участия в проекте от личной зоны ответственности и измеримого результата.' },
+          { t: 'Персонализация обучения', s: 'Потенциал: 2 из 3 · Высокий', d: 'План обучения с учётом целей и конкретных пробелов в знаниях вместо повторения уже усвоенных тем.', e: '<strong>Пример:</strong> понять, что ошибка вызвана путаницей в одном базовом определении, и закрыть именно его.' },
+          { t: 'Научный поиск', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Поиск методов из других дисциплин для решения научной задачи и отделение доказанных фактов от красивых симуляций.', e: '<strong>Пример:</strong> перенести метод проверки из смежной науки и сразу отделить гипотезу от эмпирического факта.' },
+          { t: 'Стратегическое консультирование', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Новые сценарии развития компании и поиск клиентов в B2B, у которых может возникнуть скрытый спрос на продукт.', e: '<strong>Пример:</strong> перед прогнозом роста спроса проверить, выдержит ли его пропускная способность энергосети и логистики.' }
         ],
         s10_h2: 'Где можно применять TerraLogicX?',
         s10_lead: 'Перспективные задачи для отраслевых пилотов',
@@ -1070,7 +1197,7 @@
         s10_k3: 'Девелопмент и энергетика', s10_v3: 'Сопоставлять права на землю с условиями подключения и графиком строительства.',
         s10_k4: 'Промышленность и логистика', s10_v4: 'Проверять, где сбой у одного поставщика может остановить несколько производственных линий.',
         s10_k5: 'Цифровые платформы', s10_v5: 'Искать полезные рекомендации за пределами привычных интересов пользователя и объяснять выбор.',
-        s10_foot: 'Сейчас мы проводим эксперименты и проверяем эффективность TerraLogicX на реальных кейсах.',
+        s10_foot: 'Где проверять в первую очередь: там, где решения принимаются редко, цена ошибки высока, а прошлых данных мало, чтобы понять реальную цель.',
         lnk_pieraccini: '↗ Дискуссия с R. Pieraccini (Substack)',
         lnk_beyond: '↗ Beyond Prediction, Part 2',
         lnk_note: '↗ Обсуждение (Substack)',
@@ -1079,6 +1206,19 @@
         full: 'Экран', pdf: 'PDF'
       },
       en: {
+        lt_tag: 'Cover Letter',
+        lt_title: 'What TerraLogicX Researches',
+        lt_p1: 'Despite the term "artificial intelligence," today\'s models do not reason; they predict the most likely next word. The core challenge leading labs are working on right now is teaching models to genuinely reason.',
+        lt_ex1: '<strong>Law:</strong> shifting from answering isolated questions to framing the real goal: how to win the dispute and what it takes to get there.',
+        lt_ex2: '<strong>Incomplete inputs:</strong> a lender sees a lease and a guarantee, yet misses that the guarantee activates only after completion.',
+        lt_ex3: '<strong>Sycophancy:</strong> today a model happily agrees with the user and still delivers the wrong answer instead of flagging the flaw.',
+        lt_ex4: '<strong>Hidden assumption:</strong> "The abstract lists no restrictions, so we can build" (even though the buffer zone was never checked).',
+        lt_p2: 'In this deck we show where models stumble on the transition from a real-world problem to calculation, and how an independent verification loop changes the reliability of conclusions.',
+        lt_hl: '<strong>Practical upside:</strong> this lets teams use <strong>smaller, less expensive models</strong> and still get more accurate results where reasoning is required. Concrete cases appear on <strong>slides 7 and 9</strong>; industry examples are on the interactive radar (<strong>slide 10</strong>) and pilot overview (<strong>slide 11</strong>).',
+        lt_p3: 'In this presentation, we show the directions we are working on and the results we aim to achieve.',
+        lt_sign: 'Aleksei Tikhomirov',
+        lt_role: 'TerraLogicX · Cognitive Analysis and Verification of AI Reasoning',
+        lt_nav_hint: 'Next: presentation (arrow → or swipe)',
         s1_eyebrow: 'Artificial Intelligence Research',
         s1_sub: 'Cognitive Analysis and<br>Verification of AI Reasoning',
         s1_author: 'Aleksei Tikhomirov',
@@ -1170,14 +1310,14 @@
         s9_src: 'Preliminary assessment by the TerraLogicX team. Economic impact will be measured in industry pilots.',
         r9: ['Recommender systems', 'Investment', 'analytics', 'Legal tech', 'Real estate', 'valuation', 'Talent acquisition', 'Personalized', 'learning', 'Scientific search', 'Strategic', 'consulting'],
         cAxes: [
-          { t: 'Recommender Systems', s: 'Potential: 2 of 3 · High', d: 'Breaking out of similarity bubbles: explaining why an unexpected option fits the user goal, not just historical clicks.' },
-          { t: 'Investment Analytics', s: 'Potential: 3 of 3 · Very high', d: 'Stress-testing underwriting and thesis assumptions: separating verified permits and primary data from vendor claims, and sizing delay impact on cash flow.' },
-          { t: 'Legal Tech', s: 'Potential: 3 of 3 · Very high', d: 'Already tested on a live dispute (series 01): spotting contract contradictions, payout exclusions, and decisive doctrinal risks that headline accuracy hides.' },
-          { t: 'Real Estate Valuation', s: 'Potential: 3 of 3 · Very high', d: 'Cross-checking land rights, zoning constraints, permits, and grid interconnection timelines to expose hidden deal-breakers before closing.' },
-          { t: 'Talent Acquisition', s: 'Potential: 3 of 3 · Very high', d: 'Evaluating candidates against actual role demands rather than polished resumes, surfacing gaps in verified track record and inconsistencies.' },
-          { t: 'Personalized Learning', s: 'Potential: 2 of 3 · High', d: 'Diagnosing the exact missing concept in a learner model instead of repeating drills on already mastered patterns.' },
-          { t: 'Scientific Search', s: 'Potential: 3 of 3 · Very high', d: 'Filtering against Frankenpaper noise: separating empirical findings, deductive toy models, and unverified hypotheses.' },
-          { t: 'Strategic Consulting', s: 'Potential: 3 of 3 · Very high', d: 'Auditing the strategic question frame itself: identifying which external facts could break the base case before modeling begins.' }
+          { t: 'Recommender Systems', s: 'Potential: 2 of 3 · High', d: 'Options beyond familiar interest bubbles: content, social feeds, and products that solve the user goal in a different way.', e: '<strong>Example:</strong> suggest a project-finance course to an engineer instead of a tenth similar Python tutorial.' },
+          { t: 'Investment Analytics', s: 'Potential: 3 of 3 · Very high', d: 'Links across events in different industries and stress-testing underwriting assumptions against primary records.', e: '<strong>Example:</strong> separate live construction cash from a guarantee that activates only after building delivery.' },
+          { t: 'Legal Tech', s: 'Potential: 3 of 3 · Very high', d: 'Moving from isolated questions to framing the goal: how to win the dispute and which facts or rulings actually decide it.', e: '<strong>Example:</strong> catch one missed binding court ruling that flips the entire outcome of a dispute.' },
+          { t: 'Real Estate Valuation', s: 'Potential: 3 of 3 · Very high', d: 'Alternative properties and new uses, plus verifying land rights, zoning, and grid power timelines before closing.', e: '<strong>Example:</strong> spot that a substation sits next to the plot, yet zero firm power is available for four years.' },
+          { t: 'Talent Acquisition', s: 'Potential: 3 of 3 · Very high', d: 'Candidates with matching experience from adjacent industries, plus career paths where existing skills transfer cleanly.', e: '<strong>Example:</strong> separate polished project participation from personal ownership and measurable outcomes.' },
+          { t: 'Personalized Learning', s: 'Potential: 2 of 3 · High', d: 'A study plan built around concrete goals and real knowledge gaps rather than repeating already mastered drills.', e: '<strong>Example:</strong> detect that repeated errors stem from one misunderstood definition and fix that exact gap.' },
+          { t: 'Scientific Search', s: 'Potential: 3 of 3 · Very high', d: 'Methods from other disciplines applied to a research problem, separating empirical evidence from simulation studies.', e: '<strong>Example:</strong> borrow a validation method from an adjacent field and tag hypotheses clearly.' },
+          { t: 'Strategic Consulting', s: 'Potential: 3 of 3 · Very high', d: 'New development scenarios for a company and B2B prospects where latent demand for a product may emerge.', e: '<strong>Example:</strong> before forecasting demand growth, check whether grid and logistics capacity can carry it.' }
         ],
         s10_h2: 'Where Can TerraLogicX Be Applied?',
         s10_lead: 'Priority workflows for industry pilots',
@@ -1186,7 +1326,7 @@
         s10_k3: 'Real estate & energy', s10_v3: 'Cross-check land rights against grid interconnection terms and build schedules.',
         s10_k4: 'Industry & logistics', s10_v4: 'Identify where a single supplier disruption can halt multiple production lines.',
         s10_k5: 'Digital platforms', s10_v5: 'Surface useful recommendations beyond narrow user history and explain the choice.',
-        s10_foot: 'We are currently running experiments and validating TerraLogicX on real-world cases.',
+        s10_foot: 'Where to test first: high-stakes decisions taken rarely, where past user history is too thin to reveal the real current goal.',
         lnk_pieraccini: '↗ Discussion w/ R. Pieraccini (Substack)',
         lnk_beyond: '↗ Beyond Prediction, Part 2',
         lnk_note: '↗ Substack note',
@@ -1257,6 +1397,7 @@
       document.getElementById('cAxisTitle').textContent = item.t;
       document.getElementById('cAxisScore').textContent = item.s;
       document.getElementById('cAxisDesc').textContent = item.d;
+      document.getElementById('cAxisExample').innerHTML = item.e;
       document.querySelectorAll('#commDots .c-axis-hit').forEach((g, i) => {
         const ring = g.querySelector('.ring');
         ring.setAttribute('stroke-opacity', i === cIdx ? '1' : '0');
