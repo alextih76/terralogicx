@@ -387,8 +387,434 @@
       color: #1e3a8a;
     }
 
-    /* Slide 10 */
-    .s10-footer { font-size: 1.42cqw; font-weight: 700; color: var(--emerald); padding-top: 1.2cqw; border-top: 1px solid #d5dfdd; }
+    /* Chat dialog slide (Slide 3) */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 60% 40%;
+      gap: 2.2cqw;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      margin: 0.7cqw 0;
+    }
+    .chat-window {
+      background: #ffffff;
+      border: 1px solid #dbe4e2;
+      border-radius: 0.9cqw;
+      padding: 1.2cqw 1.4cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72cqw;
+      box-shadow: 0 8px 24px rgba(12, 32, 48, 0.05);
+    }
+    .msg {
+      max-width: 90%;
+      padding: 0.65cqw 0.95cqw;
+      border-radius: 0.7cqw;
+      font-size: 1.12cqw;
+      line-height: 1.36;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: #0c2030;
+      color: #f8fafc;
+      border-bottom-right-radius: 0.2cqw;
+    }
+    .msg.ai {
+      align-self: flex-start;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 0.2cqw;
+    }
+    .msg.ai.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .msg-tag {
+      display: block;
+      font-size: 0.8cqw;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.75;
+      margin-bottom: 0.18cqw;
+    }
+    .fail-panel {
+      background: #f2f3f0;
+      border: 1px solid #e2e5de;
+      border-left: 0.36cqw solid #d97706;
+      border-radius: 0 0.85cqw 0.85cqw 0;
+      padding: 1.4cqw 1.6cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1cqw;
+    }
+    .fail-item strong { color: #b45309; display: block; font-size: 1.25cqw; margin-bottom: 0.2cqw; }
+    .fail-item p { font-size: 1.14cqw; line-height: 1.4; color: #334155; }
+    .fail-foot {
+      padding: 0.7cqw 0.95cqw;
+      border-radius: 0.5cqw;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 1.1cqw;
+      font-weight: 700;
+    }
+    .zone-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45cqw 1.1cqw;
+      font-size: 0.92cqw;
+      font-weight: 700;
+      color: #1e293b;
+      align-items: center;
+    }
+    .z-item { display: inline-flex; align-items: center; gap: 0.35cqw; }
+    .z-sw { width: 0.85cqw; height: 0.85cqw; border-radius: 0.2cqw; display: inline-block; }
+
+    /* Real case slide (50:11:0020310:49) */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 48% 52%;
+      gap: 2.2cqw;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      margin: 0.9cqw 0;
+    }
+    .case-card {
+      border-radius: 0.8cqw;
+      padding: 1.5cqw 1.7cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #dbe4e2;
+      transition: all 0.3s ease;
+    }
+    .case-card.std { background: #f2f3f0; color: #1e293b; }
+    .case-card.tlx { background: #0a241d; color: #f8fafc; border-color: #164e3e; }
+    .case-eyebrow {
+      font-size: 0.95cqw;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.6cqw;
+    }
+    .case-card.std .case-eyebrow { color: #b45309; }
+    .case-card.tlx .case-eyebrow { color: #34d399; }
+    .case-title { font-size: 1.75cqw; font-weight: 800; line-height: 1.22; margin-bottom: 0.9cqw; }
+    .case-list { display: flex; flex-direction: column; gap: 0.7cqw; font-size: 1.22cqw; line-height: 1.4; }
+    .case-list strong { font-weight: 700; }
+    .case-card.tlx .case-list { color: #d1fae5; }
+    .case-card.tlx .case-list strong { color: #6ee7b7; }
+    .case-rule {
+      margin-top: 0.9cqw;
+      padding: 0.65cqw 0.95cqw;
+      border-radius: 0.5cqw;
+      font-size: 1.08cqw;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .case-card.std .case-rule { background: #fef3c7; color: #92400e; }
+    .case-card.tlx .case-rule { background: rgba(52, 211, 153, 0.14); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .case-viz {
+      background: #fff;
+      border: 1px solid #dbe4e2;
+      border-radius: 0.8cqw;
+      padding: 1.2cqw 1.4cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9cqw;
+    }
+    .case-viz svg { width: 100%; height: auto; display: block; border-radius: 0.45cqw; }
+    .bar-list { display: flex; flex-direction: column; gap: 0.55cqw; }
+    .bar-row { display: flex; flex-direction: column; gap: 0.25cqw; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 1cqw; font-weight: 700; color: #1e293b; }
+    .bar-track { height: 0.65cqw; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .pipe-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.7cqw;
+    }
+    .pipe-step {
+      background: #edf2f1;
+      border-radius: 0.45cqw;
+      padding: 0.55cqw 0.7cqw;
+      font-size: 0.96cqw;
+      line-height: 1.28;
+      color: #0f2533;
+    }
+    .pipe-step b { color: var(--emerald); display: block; font-size: 0.9cqw; }
+    .pipe-step.last { background: #0a241d; color: #f8fafc; }
+    .pipe-step.last b { color: #34d399; }
+
+    /* Macro pipeline slide (Slide 12) */
+    .dark .pipe-step {
+      background: rgba(15, 37, 51, 0.85);
+      border: 1px solid rgba(76, 224, 195, 0.2);
+      color: #e2e8f0;
+    }
+    .dark .pipe-step b { color: var(--mint); }
+    .dark .pipe-step.last {
+      background: rgba(11, 124, 110, 0.34);
+      border-color: rgba(76, 224, 195, 0.55);
+      color: #f8fafc;
+    }
+    .dark .pipe-step.last b { color: #6ee7b7; }
+    .macro-grid {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 2.3cqw;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      margin: 0.95cqw 0 0.85cqw;
+    }
+    .macro-rules {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85cqw;
+    }
+    .macro-rule {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 0.3cqw solid var(--mint);
+      border-radius: 0 0.65cqw 0.65cqw 0;
+      padding: 0.9cqw 1.2cqw;
+      display: grid;
+      grid-template-columns: 2.3cqw 1fr;
+      gap: 0.8cqw;
+      align-items: start;
+    }
+    .macro-rule-num {
+      font-size: 1.2cqw;
+      font-weight: 800;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+    .macro-rule-h {
+      font-size: 1.22cqw;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+      margin-bottom: 0.25cqw;
+    }
+    .macro-rule-p {
+      font-size: 1.02cqw;
+      line-height: 1.35;
+      color: #cbd5e1;
+    }
+    .macro-panel {
+      background: rgba(6, 19, 30, 0.82);
+      border: 1px solid rgba(76, 224, 195, 0.26);
+      border-radius: 0.85cqw;
+      padding: 1.25cqw 1.45cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95cqw;
+    }
+    .macro-panel-eye {
+      font-size: 0.96cqw;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+    .macro-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75cqw;
+    }
+    .macro-kpi {
+      background: rgba(15, 37, 51, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 0.6cqw;
+      padding: 0.8cqw 1cqw;
+    }
+    .macro-kpi-num {
+      font-size: 2.35cqw;
+      font-weight: 800;
+      color: var(--mint);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.28cqw;
+    }
+    .macro-kpi-lbl {
+      font-size: 0.94cqw;
+      line-height: 1.3;
+      color: #cbd5e1;
+    }
+    .macro-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55cqw;
+    }
+    .macro-chk {
+      display: grid;
+      grid-template-columns: 4.9cqw 1fr;
+      gap: 0.75cqw;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 0.5cqw;
+      padding: 0.55cqw 0.75cqw;
+      font-size: 0.96cqw;
+      line-height: 1.3;
+      color: #e2e8f0;
+    }
+    .m-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0.22cqw 0.5cqw;
+      font-size: 0.76cqw;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .m-pill.ok { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .m-pill.gate { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.48); }
+    .m-pill.learn { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+
+    /* Mobile rules for case slide */
+    @media (max-width: 820px) {
+      .chat-layout { grid-template-columns: 1fr; gap: 12px; }
+      .chat-window { padding: 12px; gap: 8px; }
+      .msg { font-size: 13px; max-width: 96%; padding: 8px 11px; }
+      .msg-tag { font-size: 9.5px; }
+      .fail-panel { padding: 13px 14px; border-left-width: 4px; }
+      .fail-item strong { font-size: 14px; }
+      .fail-item p, .fail-foot { font-size: 13px; }
+      .zone-legend { font-size: 11px; gap: 6px 10px; }
+      .z-sw { width: 10px; height: 10px; border-radius: 2px; }
+      .case-grid { grid-template-columns: 1fr; gap: 12px; }
+      .case-card { padding: 14px 15px; border-radius: 10px; }
+      .case-eyebrow { font-size: 11px; }
+      .case-title { font-size: 18px; }
+      .case-list, .case-rule { font-size: 13.5px; }
+      .case-viz { padding: 12px; border-radius: 10px; }
+      .bar-meta { font-size: 11.5px; }
+      .bar-track { height: 8px; }
+      .pipe-strip { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .pipe-step { font-size: 11.5px; padding: 7px 9px; }
+      .pipe-step b { font-size: 11px; }
+      .macro-grid { grid-template-columns: 1fr; gap: 12px; margin: 4px 0; }
+      .macro-rules { gap: 8px; }
+      .macro-rule { grid-template-columns: 24px 1fr; gap: 8px; padding: 10px 12px; border-left-width: 3px; border-radius: 0 8px 8px 0; }
+      .macro-rule-num { font-size: 12.5px; }
+      .macro-rule-h { font-size: 13.5px; margin-bottom: 3px; }
+      .macro-rule-p { font-size: 12.5px; line-height: 1.4; }
+      .macro-panel { padding: 12px; border-radius: 10px; gap: 10px; }
+      .macro-panel-eye { font-size: 10.5px; }
+      .macro-kpi-grid { gap: 8px; }
+      .macro-kpi { padding: 10px; border-radius: 8px; }
+      .macro-kpi-num { font-size: 24px; margin-bottom: 4px; }
+      .macro-kpi-lbl { font-size: 11.5px; }
+      .macro-checks { gap: 6px; }
+      .macro-chk { grid-template-columns: 54px 1fr; gap: 8px; padding: 7px 9px; font-size: 12px; }
+      .m-pill { font-size: 9.5px; padding: 3px 6px; }
+    }
+
+    /* Slide 12 dual diagram (Traditional vs Reasoning check) */
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2cqw;
+      flex: 1;
+      min-height: 0;
+      margin: 0.7cqw 0 0.8cqw;
+    }
+    .cmp-card {
+      background: #f8faf9;
+      color: #0f2533;
+      border-radius: 0.9cqw;
+      padding: 1.2cqw 1.6cqw 1cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .cmp-card.rx {
+      border: 2px solid #2dd4bf;
+      box-shadow: 0 10px 30px rgba(45, 212, 191, 0.16);
+    }
+    .cmp-head {
+      font-size: 1.3cqw;
+      font-weight: 700;
+      color: #0f2533;
+    }
+    .cmp-card.rx .cmp-head { color: #0b7c6e; }
+    .cmp-svg { width: 100%; max-height: 22.5cqw; display: block; }
+    .cmp-res {
+      font-size: 1.65cqw;
+      font-weight: 800;
+      color: #0f2533;
+      line-height: 1.15;
+    }
+    .cmp-card.rx .cmp-res { color: #0b7c6e; }
+    .cmp-cap {
+      font-size: 1.05cqw;
+      color: #475569;
+      text-align: center;
+      margin-top: 0.25cqw;
+    }
+    .cmp-foot {
+      background: rgba(76, 224, 195, 0.1);
+      border: 1px solid rgba(76, 224, 195, 0.3);
+      border-left: 0.35cqw solid var(--mint);
+      border-radius: 0 0.6cqw 0.6cqw 0;
+      padding: 0.85cqw 1.3cqw;
+      font-size: 1.18cqw;
+      line-height: 1.38;
+      color: #e2e8f0;
+    }
+    .cmp-foot strong { color: var(--mint); }
+    @media (max-width: 820px) {
+      .cmp-grid { grid-template-columns: 1fr; gap: 12px; }
+      .cmp-card { padding: 14px 12px; border-radius: 10px; }
+      .cmp-head { font-size: 15px; }
+      .cmp-svg { max-height: 220px; }
+      .cmp-res { font-size: 18px; }
+      .cmp-cap { font-size: 12.5px; }
+      .cmp-foot { font-size: 13px; padding: 10px 12px; border-left-width: 3px; }
+    }
+
+    /* Slide 12 priority footer band */
+    .s12-foot {
+      background: linear-gradient(135deg, #071521 0%, #0c2030 100%);
+      color: #f8fafc;
+      border-radius: 0.7cqw;
+      padding: 0.85cqw 1.35cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5cqw;
+      border-left: 0.34cqw solid var(--mint);
+    }
+    .s12-prio { font-size: 1.14cqw; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+    .s12-prio strong { color: var(--mint); }
+    .s12-sub { font-size: 0.86cqw; color: #94a3b8; margin-top: 0.22cqw; line-height: 1.3; }
+    .s12-foot .ext-link {
+      color: var(--mint);
+      background: rgba(76, 224, 195, 0.12);
+      border-color: rgba(76, 224, 195, 0.34);
+    }
+    .s12-foot .ext-link:hover {
+      background: rgba(76, 224, 195, 0.22);
+      border-color: var(--mint);
+    }
 
     /* Embedded reference link pills */
     .src-row {
@@ -548,7 +974,9 @@
       .s8-levels li { font-size: 13.5px; gap: 9px; }
       .badge { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
       .s8-takeaway { border-left-width: 3px; padding-left: 11px; margin-bottom: 10px; }
-      .s10-footer { font-size: 13.5px; padding-top: 12px; }
+      .s12-foot { flex-direction: column; align-items: flex-start; padding: 12px 14px; border-radius: 10px; border-left-width: 4px; gap: 10px; }
+      .s12-prio { font-size: 13px; line-height: 1.42; }
+      .s12-sub { font-size: 11px; margin-top: 4px; }
       .letter-pad { padding: 20px 18px 18px; gap: 12px; }
       .letter-head { flex-direction: column; gap: 4px; padding-bottom: 8px; margin-bottom: 8px; }
       .letter-brand { font-size: 20px; }
@@ -605,8 +1033,8 @@
 
   <main class="deck" id="deck">
 
-    <!-- ==================== PRE-TITLE: COVER LETTER ==================== -->
-    <section class="slide letter-slide active" aria-label="Cover Letter">
+    <!-- ==================== SLIDE 1: PRE-TITLE COVER LETTER ==================== -->
+    <section class="slide letter-slide active" aria-label="Slide 1">
       <div class="letter-pad">
         <div>
           <div class="letter-head">
@@ -696,8 +1124,8 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 2 ==================== -->
-    <section class="slide" aria-label="Slide 2">
+    <!-- ==================== SLIDE 3: HOW AI FAILS (49% / 26%) ==================== -->
+    <section class="slide" aria-label="Slide 3">
       <div class="pad">
         <h2 class="h2" data-i18n="s2_h2"></h2>
         <div class="two-col">
@@ -720,8 +1148,182 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3 (INTERACTIVE RADAR) ==================== -->
-    <section class="slide" aria-label="Slide 3">
+    <!-- ==================== SLIDE 4: MIT / OPENAI FORMAL VERIFICATION ==================== -->
+    <section class="slide" aria-label="Slide 4">
+      <div class="split-56">
+        <div class="s8-left">
+          <div>
+            <h2 class="s8-h1" data-i18n="s8_h1"></h2>
+            <div class="s8-sub" data-i18n="s8_sub"></div>
+            <p class="body-p" style="font-size: 1.28cqw; margin-bottom: 1.1cqw;" data-i18n="s8_p1"></p>
+            <div style="font-size: 1.24cqw; font-weight: 700; color: var(--navy); line-height: 1.35;" data-i18n="s8_lt"></div>
+            <ul class="s8-levels">
+              <li><span class="badge b1">1</span><span data-i18n="s8_lv1"></span></li>
+              <li><span class="badge b2">2</span><span data-i18n="s8_lv2"></span></li>
+              <li><span class="badge b3">3</span><span data-i18n="s8_lv3"></span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="s8-takeaway" data-i18n="s8_take"></div>
+            <div class="source" data-i18n="s8_src"></div>
+          </div>
+        </div>
+        <div class="s8-right">
+          <svg class="interactive-layers" viewBox="0 0 900 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-layer verification diagram">
+            <defs>
+              <linearGradient id="s8bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071521"/><stop offset="55%" stop-color="#0c2030"/><stop offset="100%" stop-color="#081826"/></linearGradient>
+              <radialGradient id="s8g1" cx="50%" cy="22%" r="48%"><stop offset="0%" stop-color="#4ce0c3" stop-opacity="0.22"/><stop offset="100%" stop-color="#4ce0c3" stop-opacity="0"/></radialGradient>
+              <radialGradient id="s8g2" cx="50%" cy="50%" r="46%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+              <radialGradient id="s8g3" cx="50%" cy="78%" r="48%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="900" height="1080" fill="url(#s8bg)"/>
+            <rect width="900" height="1080" fill="url(#s8g1)"/>
+            <rect class="pulse-gap" width="900" height="1080" fill="url(#s8g2)"/>
+            <rect width="900" height="1080" fill="url(#s8g3)"/>
+            <text x="450" y="64" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2.2" id="s8_svg_top"></text>
+            <text x="450" y="96" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="18" id="s8_svg_sub"></text>
+            <g stroke="#4ce0c3" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="4 6">
+              <line x1="170" y1="295" x2="170" y2="795"/><line x1="730" y1="295" x2="730" y2="795"/><line x1="450" y1="425" x2="450" y2="925"/>
+            </g>
+            <g class="layer-plate lp-bot" transform="translate(0,500)">
+              <polygon points="450,155 730,275 450,395 170,275" fill="#102c44" fill-opacity="0.86" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="2"/>
+              <polygon points="170,275 450,395 450,414 170,294" fill="#0d2336"/><polygon points="450,395 730,275 730,294 450,414" fill="#071522"/>
+              <rect x="252" y="250" width="396" height="62" rx="12" fill="#081724" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3"/>
+              <text x="450" y="276" text-anchor="middle" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" id="s8_svg_l3t"></text>
+              <text x="450" y="299" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l3s"></text>
+            </g>
+            <g class="layer-plate lp-mid" transform="translate(0,250)">
+              <polygon points="450,155 730,275 450,395 170,275" fill="#3b2d17" fill-opacity="0.88" stroke="#f59e0b" stroke-width="2.5"/>
+              <polygon points="170,275 450,395 450,414 170,294" fill="#2c2112"/><polygon points="450,395 730,275 730,294 450,414" fill="#1a140d"/>
+              <path d="M245 268 L315 248 L360 282 L420 245 L485 288 L545 252 L605 280 L655 262" fill="none" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="228" y="242" width="444" height="74" rx="12" fill="#1c150c" stroke="#f59e0b" stroke-width="1.6"/>
+              <text x="450" y="272" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" id="s8_svg_l2t"></text>
+              <text x="450" y="298" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l2s"></text>
+            </g>
+            <g class="layer-plate lp-top" transform="translate(0,0)">
+              <polygon points="450,155 730,275 450,395 170,275" fill="#13424c" fill-opacity="0.88" stroke="#4ce0c3" stroke-width="2.2"/>
+              <polygon points="170,275 450,395 450,414 170,294" fill="#0d3138"/><polygon points="450,395 730,275 730,294 450,414" fill="#081e24"/>
+              <rect x="236" y="242" width="428" height="72" rx="12" fill="#071b24" stroke="#4ce0c3" stroke-width="1.5"/>
+              <text x="450" y="272" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" id="s8_svg_l1t"></text>
+              <text x="450" y="297" text-anchor="middle" fill="#d1fae5" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l1s"></text>
+            </g>
+            <g transform="translate(80,956)">
+              <rect width="740" height="74" rx="14" fill="#0a1d2c" stroke="#4ce0c3" stroke-opacity="0.28" stroke-width="1"/>
+              <g transform="translate(123,0)"><text y="34" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">11 / 11</text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m1"></text></g>
+              <line x1="247" y1="16" x2="247" y2="58" stroke="#334155"/>
+              <g transform="translate(370,0)"><text y="34" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">70 / 88</text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m2"></text></g>
+              <line x1="493" y1="16" x2="493" y2="58" stroke="#334155"/>
+              <g transform="translate(617,0)"><text y="34" text-anchor="middle" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" id="s8_svg_m3n"></text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m3"></text></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: DIALOG WITH STANDARD AI ==================== -->
+    <section class="slide" aria-label="Slide 5">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="sd_h2"></h2>
+          <p class="lead" style="margin-top:0.55cqw; font-size:1.32cqw;" data-i18n="sd_lead"></p>
+        </div>
+
+        <div class="chat-layout">
+          <div class="chat-window">
+            <div class="msg user"><span class="msg-tag" data-i18n="sd_u"></span><span data-i18n="sd_q1"></span></div>
+            <div class="msg ai"><span class="msg-tag" data-i18n="sd_a"></span><span data-i18n="sd_r1"></span></div>
+            <div class="msg user"><span class="msg-tag" data-i18n="sd_u"></span><span data-i18n="sd_q2"></span></div>
+            <div class="msg ai warn"><span class="msg-tag" data-i18n="sd_a"></span><span data-i18n="sd_r2"></span></div>
+            <div class="msg user"><span class="msg-tag" data-i18n="sd_u"></span><span data-i18n="sd_q3"></span></div>
+            <div class="msg ai warn"><span class="msg-tag" data-i18n="sd_a"></span><span data-i18n="sd_r3"></span></div>
+          </div>
+
+          <div class="fail-panel">
+            <div class="fail-item"><strong data-i18n="sd_f1t"></strong><p data-i18n="sd_f1p"></p></div>
+            <div class="fail-item"><strong data-i18n="sd_f2t"></strong><p data-i18n="sd_f2p"></p></div>
+            <div class="fail-item"><strong data-i18n="sd_f3t"></strong><p data-i18n="sd_f3p"></p></div>
+            <div class="fail-foot" data-i18n="sd_foot"></div>
+          </div>
+        </div>
+
+        <div class="source" data-i18n="sd_src"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: TERRALOGICX 6.1 EXACT RESULT ==================== -->
+    <section class="slide" id="slideCase" aria-label="Slide 6">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="sc_h2"></h2>
+          <p class="lead" style="margin-top:0.55cqw; font-size:1.3cqw;" data-i18n="sc_lead"></p>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-card tlx" id="caseCard">
+            <div>
+              <div class="case-eyebrow" id="caseEyebrow"></div>
+              <div class="case-title" id="caseTitle"></div>
+              <div class="case-list" id="caseList"></div>
+            </div>
+            <div class="case-rule" id="caseRule"></div>
+          </div>
+
+          <div class="case-viz">
+            <svg viewBox="0 0 560 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polygon overlay schematic 50:11:0020310:49">
+              <!-- Base map -->
+              <rect width="560" height="212" rx="8" fill="#e2e8f0"/>
+              <!-- Aerodrome zone (AMBER #f59e0b: 100% covers parcel) -->
+              <rect x="6" y="6" width="548" height="200" rx="6" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
+              <!-- Water protection zone (BLUE #3b82f6: 100% covers parcel) -->
+              <polygon points="95,6 398,6 452,206 138,206" fill="#3b82f6" fill-opacity="0.42" stroke="#2563eb" stroke-width="1.6"/>
+              <!-- Coastal buffer strip (RED #ef4444: partial overlap on west edge of parcel) -->
+              <polygon points="150,6 268,6 312,206 196,206" fill="#ef4444" fill-opacity="0.58" stroke="#dc2626" stroke-width="1.6"/>
+              <!-- Neighboring plots -->
+              <polygon points="418,28 456,28 468,90 430,90" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <polygon points="438,112 478,112 492,174 452,174" fill="#f1f5f9" stroke="#cbd5e1"/>
+              <!-- Target parcel 50:11:0020310:49 (DARK NAVY #0f2533 with crisp white halo) -->
+              <polygon points="270,84 358,64 382,134 294,156" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+              <polygon points="270,84 358,64 382,134 294,156" fill="#0f2533" fill-opacity="0.12" stroke="#0f2533" stroke-width="3.2"/>
+              <text x="326" y="114" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#0f2533" data-i18n="sc_area">1 640 м²</text>
+              <text x="542" y="196" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1e293b">50:11:0020310:49</text>
+            </svg>
+
+            <div class="zone-legend">
+              <span class="z-item"><span class="z-sw" style="background:#0f2533"></span><span data-i18n="sc_lg0"></span></span>
+              <span class="z-item"><span class="z-sw" style="background:#3b82f6"></span><span data-i18n="sc_b1_l"></span></span>
+              <span class="z-item"><span class="z-sw" style="background:#f59e0b"></span><span data-i18n="sc_b2_l"></span></span>
+              <span class="z-item"><span class="z-sw" style="background:#ef4444"></span><span data-i18n="sc_b3_l"></span></span>
+            </div>
+
+            <div class="bar-list">
+              <div class="bar-row">
+                <div class="bar-meta"><span data-i18n="sc_b1_l"></span><span style="color:#2563eb" data-i18n="sc_b1_v"></span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%; background:#3b82f6"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span data-i18n="sc_b2_l"></span><span style="color:#d97706" data-i18n="sc_b2_v"></span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%; background:#f59e0b"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta"><span data-i18n="sc_b3_l"></span><span style="color:#dc2626" data-i18n="sc_b3_v"></span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:24%; background:#ef4444"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-strip">
+          <div class="pipe-step"><b>01</b><span data-i18n="sc_p1"></span></div>
+          <div class="pipe-step"><b>02</b><span data-i18n="sc_p2"></span></div>
+          <div class="pipe-step"><b>03</b><span data-i18n="sc_p3"></span></div>
+          <div class="pipe-step"><b>04</b><span data-i18n="sc_p4"></span></div>
+          <div class="pipe-step last"><b>05</b><span data-i18n="sc_p5"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: SOFAI RADAR ==================== -->
+    <section class="slide" aria-label="Slide 7">
       <div class="pad">
         <div>
           <h2 class="h2" data-i18n="s3_h2"></h2>
@@ -802,30 +1404,8 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4 ==================== -->
-    <section class="slide dark" aria-label="Slide 4">
-      <div class="pad">
-        <div>
-          <h2 class="h2" data-i18n="s4_h2"></h2>
-          <p class="lead" data-i18n="s4_lead"></p>
-        </div>
-        <div class="rows">
-          <div class="row"><div class="row-key"><span class="row-num">01</span><span data-i18n="s4_k1"></span></div><div class="row-val" data-i18n="s4_v1"></div></div>
-          <div class="row"><div class="row-key"><span class="row-num">02</span><span data-i18n="s4_k2"></span></div><div class="row-val" data-i18n="s4_v2"></div></div>
-          <div class="row"><div class="row-key"><span class="row-num">03</span><span data-i18n="s4_k3"></span></div><div class="row-val" data-i18n="s4_v3"></div></div>
-          <div class="row"><div class="row-key"><span class="row-num">04</span><span data-i18n="s4_k4"></span></div><div class="row-val" data-i18n="s4_v4"></div></div>
-        </div>
-        <div class="src-row">
-          <div class="source" data-i18n="s4_src"></div>
-          <div class="ext-links">
-            <a class="ext-link" href="https://alti529175.substack.com/p/beyond-prediction-part-2-the-paradox" target="_blank" rel="noopener" data-i18n="lnk_beyond"></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 5 ==================== -->
-    <section class="slide" aria-label="Slide 5">
+    <!-- ==================== SLIDE 8: FOUR EXPERIMENTAL SERIES ==================== -->
+    <section class="slide dark" aria-label="Slide 8">
       <div class="pad">
         <div>
           <h2 class="h2" data-i18n="s5_h2"></h2>
@@ -837,12 +1417,17 @@
           <div class="row"><div class="row-key"><span class="row-num">03</span><span data-i18n="s5_k3"></span></div><div class="row-val" data-i18n="s5_v3"></div></div>
           <div class="row"><div class="row-key"><span class="row-num">04</span><span data-i18n="s5_k4"></span></div><div class="row-val" data-i18n="s5_v4"></div></div>
         </div>
-        <div class="source" data-i18n="s5_src"></div>
+        <div class="src-row">
+          <div class="source" data-i18n="s5_src"></div>
+          <div class="ext-links">
+            <a class="ext-link" href="https://alti529175.substack.com/p/beyond-prediction-part-2-the-paradox" target="_blank" rel="noopener" data-i18n="lnk_beyond"></a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6 (INTERACTIVE TOGGLE) ==================== -->
-    <section class="slide slide6 mode-std" id="slide6" aria-label="Slide 6">
+    <!-- ==================== SLIDE 9: BENCHMARK VS TERRALOGICX LENS ==================== -->
+    <section class="slide slide6 mode-tlx" id="slide6" aria-label="Slide 9">
       <div class="pad">
         <div class="s6-header">
           <div>
@@ -850,8 +1435,8 @@
             <p class="lead" data-i18n="s6_lead"></p>
           </div>
           <div class="lens-toggle" role="tablist">
-            <button class="lens-btn active" id="lensStd" data-i18n="s6_btn_std"></button>
-            <button class="lens-btn tlx" id="lensTlx" data-i18n="s6_btn_tlx"></button>
+            <button class="lens-btn" id="lensStd" data-i18n="s6_btn_std"></button>
+            <button class="lens-btn tlx active" id="lensTlx" data-i18n="s6_btn_tlx"></button>
           </div>
         </div>
         <div class="two-col">
@@ -880,8 +1465,8 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 7 ==================== -->
-    <section class="slide dark" aria-label="Slide 7">
+    <!-- ==================== SLIDE 10: DECISION ASSISTANTS ==================== -->
+    <section class="slide dark" aria-label="Slide 10">
       <div class="pad">
         <div>
           <h2 class="h2" data-i18n="s7_h2"></h2>
@@ -903,85 +1488,88 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 8 (INTERACTIVE 3-LAYER DIAGRAM) ==================== -->
-    <section class="slide" aria-label="Slide 8">
-      <div class="split-56">
-        <div class="s8-left">
-          <div>
-            <h2 class="s8-h1" data-i18n="s8_h1"></h2>
-            <div class="s8-sub" data-i18n="s8_sub"></div>
-            <p class="body-p" style="font-size: 1.3cqw; margin-bottom: 1.2cqw;" data-i18n="s8_p1"></p>
-            <div style="font-size: 1.28cqw; font-weight: 700; color: var(--navy);" data-i18n="s8_lt"></div>
-            <ul class="s8-levels">
-              <li><span class="badge b1">1</span><span data-i18n="s8_lv1"></span></li>
-              <li><span class="badge b2">2</span><span data-i18n="s8_lv2"></span></li>
-              <li><span class="badge b3">3</span><span data-i18n="s8_lv3"></span></li>
-            </ul>
+    <!-- ==================== SLIDE 11: DUAL DIAGRAM (FACT CHECK VS REASONING) ==================== -->
+    <section class="slide dark" id="slideMacro" aria-label="Slide 11">
+      <div class="pad">
+        <div>
+          <h2 class="h2" data-i18n="sm_h2"></h2>
+          <p class="lead" style="margin-top:0.45cqw; font-size:1.28cqw;" data-i18n="sm_lead"></p>
+        </div>
+
+        <div class="cmp-grid">
+          <!-- Left: Traditional check -->
+          <div class="cmp-card">
+            <div class="cmp-head" data-i18n="sm_lt"></div>
+            <svg class="cmp-svg" viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traditional fact checking diagram">
+              <g font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#1e293b" text-anchor="middle" dominant-baseline="central">
+                <rect x="44" y="18" width="168" height="58" rx="14" fill="#eaedf1" stroke="#94a3b8" stroke-width="2.2"/>
+                <text x="128" y="47" id="sm_f1">Факт 1 ✓</text>
+                <rect x="248" y="18" width="168" height="58" rx="14" fill="#eaedf1" stroke="#94a3b8" stroke-width="2.2"/>
+                <text x="332" y="47" id="sm_f2">Факт 2 ✓</text>
+
+                <rect x="44" y="96" width="168" height="58" rx="14" fill="#eaedf1" stroke="#94a3b8" stroke-width="2.2"/>
+                <text x="128" y="125" id="sm_f3">Факт 3 ✓</text>
+                <rect x="248" y="96" width="168" height="58" rx="14" fill="#eaedf1" stroke="#94a3b8" stroke-width="2.2"/>
+                <text x="332" y="125" id="sm_f4">Факт 4 ✓</text>
+
+                <rect x="44" y="174" width="168" height="58" rx="14" fill="#eaedf1" stroke="#94a3b8" stroke-width="2.2"/>
+                <text x="128" y="203" id="sm_f5">Факт 5 ✓</text>
+                <rect x="248" y="174" width="168" height="58" rx="14" fill="#eaedf1" stroke="#94a3b8" stroke-width="2.2"/>
+                <text x="332" y="203" id="sm_f6">Факт 6 ✓</text>
+              </g>
+              <path d="M128 232 V252 H332 V232 M230 252 V268" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div style="text-align:center;">
+              <div class="cmp-res" data-i18n="sm_lr"></div>
+              <div class="cmp-cap" data-i18n="sm_lc"></div>
+            </div>
           </div>
-          <div>
-            <div class="s8-takeaway" data-i18n="s8_take"></div>
-            <div class="source" data-i18n="s8_src"></div>
+
+          <!-- Right: Reasoning check -->
+          <div class="cmp-card rx">
+            <div class="cmp-head" data-i18n="sm_rt"></div>
+            <svg class="cmp-svg" viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reasoning verification graph">
+              <!-- Dashed links to minor facts -->
+              <line x1="78" y1="68" x2="152" y2="128" stroke="#94a3b8" stroke-width="4.5" stroke-dasharray="8 8"/>
+              <line x1="308" y1="128" x2="380" y2="196" stroke="#94a3b8" stroke-width="4.5" stroke-dasharray="8 8"/>
+              <!-- Solid links between critical nodes -->
+              <line x1="230" y1="40" x2="152" y2="128" stroke="#0d9488" stroke-width="4.5"/>
+              <line x1="230" y1="40" x2="308" y2="128" stroke="#0d9488" stroke-width="4.5"/>
+              <line x1="230" y1="40" x2="230" y2="226" stroke="#2dd4bf" stroke-width="4"/>
+              <line x1="152" y1="128" x2="308" y2="128" stroke="#2dd4bf" stroke-width="4"/>
+              <line x1="152" y1="128" x2="230" y2="226" stroke="#0d9488" stroke-width="4.5"/>
+              <line x1="308" y1="128" x2="230" y2="226" stroke="#0d9488" stroke-width="4.5"/>
+              <line x1="230" y1="226" x2="230" y2="268" stroke="#0d9488" stroke-width="5"/>
+              <!-- Minor satellite nodes -->
+              <circle cx="78" cy="68" r="17" fill="#cbd5e1"/>
+              <circle cx="380" cy="196" r="17" fill="#cbd5e1"/>
+              <!-- Critical nodes 1..4 -->
+              <g font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">
+                <circle cx="230" cy="40" r="29" fill="#0d9488"/><text x="230" y="41">1</text>
+                <circle cx="152" cy="128" r="29" fill="#0d9488"/><text x="152" y="129">2</text>
+                <circle cx="308" cy="128" r="29" fill="#0d9488"/><text x="308" y="129">3</text>
+                <circle cx="230" cy="226" r="29" fill="#0d9488"/><text x="230" y="227">4</text>
+              </g>
+            </svg>
+            <div style="text-align:center;">
+              <div class="cmp-res" data-i18n="sm_rr"></div>
+              <div class="cmp-cap" data-i18n="sm_rc"></div>
+            </div>
           </div>
         </div>
-        <div class="s8-right">
-          <svg class="interactive-layers" viewBox="0 0 900 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-layer verification diagram">
-            <defs>
-              <linearGradient id="s8bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#071521"/><stop offset="55%" stop-color="#0c2030"/><stop offset="100%" stop-color="#081826"/></linearGradient>
-              <radialGradient id="s8g1" cx="50%" cy="22%" r="48%"><stop offset="0%" stop-color="#4ce0c3" stop-opacity="0.22"/><stop offset="100%" stop-color="#4ce0c3" stop-opacity="0"/></radialGradient>
-              <radialGradient id="s8g2" cx="50%" cy="50%" r="46%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
-              <radialGradient id="s8g3" cx="50%" cy="78%" r="48%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="900" height="1080" fill="url(#s8bg)"/>
-            <rect width="900" height="1080" fill="url(#s8g1)"/>
-            <rect class="pulse-gap" width="900" height="1080" fill="url(#s8g2)"/>
-            <rect width="900" height="1080" fill="url(#s8g3)"/>
-            <text x="450" y="64" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2.2" id="s8_svg_top"></text>
-            <text x="450" y="96" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="18" id="s8_svg_sub"></text>
-            <g stroke="#4ce0c3" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="4 6">
-              <line x1="170" y1="295" x2="170" y2="795"/><line x1="730" y1="295" x2="730" y2="795"/><line x1="450" y1="425" x2="450" y2="925"/>
-            </g>
-            <g class="layer-plate lp-bot" transform="translate(0,500)">
-              <polygon points="450,155 730,275 450,395 170,275" fill="#102c44" fill-opacity="0.86" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="2"/>
-              <polygon points="170,275 450,395 450,414 170,294" fill="#0d2336"/><polygon points="450,395 730,275 730,294 450,414" fill="#071522"/>
-              <rect x="252" y="250" width="396" height="62" rx="12" fill="#081724" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3"/>
-              <text x="450" y="276" text-anchor="middle" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" id="s8_svg_l3t"></text>
-              <text x="450" y="299" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l3s"></text>
-            </g>
-            <g class="layer-plate lp-mid" transform="translate(0,250)">
-              <polygon points="450,155 730,275 450,395 170,275" fill="#3b2d17" fill-opacity="0.88" stroke="#f59e0b" stroke-width="2.5"/>
-              <polygon points="170,275 450,395 450,414 170,294" fill="#2c2112"/><polygon points="450,395 730,275 730,294 450,414" fill="#1a140d"/>
-              <path d="M245 268 L315 248 L360 282 L420 245 L485 288 L545 252 L605 280 L655 262" fill="none" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5"/>
-              <rect x="228" y="242" width="444" height="74" rx="12" fill="#1c150c" stroke="#f59e0b" stroke-width="1.6"/>
-              <text x="450" y="272" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" id="s8_svg_l2t"></text>
-              <text x="450" y="298" text-anchor="middle" fill="#fde68a" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l2s"></text>
-            </g>
-            <g class="layer-plate lp-top" transform="translate(0,0)">
-              <polygon points="450,155 730,275 450,395 170,275" fill="#13424c" fill-opacity="0.88" stroke="#4ce0c3" stroke-width="2.2"/>
-              <polygon points="170,275 450,395 450,414 170,294" fill="#0d3138"/><polygon points="450,395 730,275 730,294 450,414" fill="#081e24"/>
-              <rect x="236" y="242" width="428" height="72" rx="12" fill="#071b24" stroke="#4ce0c3" stroke-width="1.5"/>
-              <text x="450" y="272" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" id="s8_svg_l1t"></text>
-              <text x="450" y="297" text-anchor="middle" fill="#d1fae5" font-family="Inter, Arial, sans-serif" font-size="14" id="s8_svg_l1s"></text>
-            </g>
-            <g transform="translate(80,956)">
-              <rect width="740" height="74" rx="14" fill="#0a1d2c" stroke="#4ce0c3" stroke-opacity="0.28" stroke-width="1"/>
-              <g transform="translate(123,0)"><text y="34" text-anchor="middle" fill="#4ce0c3" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">11 / 11</text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m1"></text></g>
-              <line x1="247" y1="16" x2="247" y2="58" stroke="#334155"/>
-              <g transform="translate(370,0)"><text y="34" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">70 / 88</text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m2"></text></g>
-              <line x1="493" y1="16" x2="493" y2="58" stroke="#334155"/>
-              <g transform="translate(617,0)"><text y="34" text-anchor="middle" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" id="s8_svg_m3n"></text><text y="57" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="13" id="s8_svg_m3"></text></g>
-            </g>
-          </svg>
-        </div>
+
+        <div class="cmp-foot" data-i18n="sm_ex"></div>
+        <div class="source" data-i18n="sm_src"></div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 9 ==================== -->
-    <section class="slide" aria-label="Slide 9">
-      <div class="pad">
+    <!-- ==================== SLIDE 12: COMMERCIAL POTENTIAL & PILOTS (FINAL SLIDE) ==================== -->
+    <section class="slide" aria-label="Slide 12">
+      <div class="pad" style="padding: 4.1% 5.8% 3.3%;">
         <h2 class="h2" data-i18n="s9_h2"></h2>
         <div class="radar-layout-9">
           <div class="radar-wrap">
-            <svg viewBox="0 0 740 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commercial potential radar">
+            <svg style="max-height: 34.5cqw;" viewBox="0 0 740 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commercial potential radar">
               <g fill="none" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.2">
                 <polygon points="370,65 476.1,108.9 520,215 476.1,321.1 370,365 263.9,321.1 220,215 263.9,108.9"/>
                 <polygon points="370,115 440.7,144.3 470,215 440.7,285.7 370,315 299.3,285.7 270,215 299.3,144.3"/>
@@ -1019,37 +1607,22 @@
               </g>
             </svg>
           </div>
-          <div class="axis-card" style="border-top-color:#1d4ed8">
+          <div class="axis-card" style="border-top-color:#1d4ed8; padding: 1.45cqw 1.75cqw;">
             <div class="side-title" id="cAxisTitle"></div>
             <div class="side-accent" id="cAxisScore" style="color:#1d4ed8"></div>
             <p class="side-note" id="cAxisDesc"></p>
             <div class="axis-example" id="cAxisExample"></div>
-            <div class="scale-list" style="margin:0.95cqw 0 0; font-size:1.05cqw; gap:0.25cqw; opacity:0.85;">
+            <div class="scale-list" style="margin:0.8cqw 0 0; font-size:1.02cqw; gap:0.25cqw; opacity:0.85;">
               <div><span>3</span><b data-i18n="s9_sc3"></b> · <span>2</span><b data-i18n="s9_sc2"></b> · <span>1</span><b data-i18n="s9_sc1"></b></div>
             </div>
             <span class="hint-chip" data-i18n="s9_hint"></span>
           </div>
         </div>
-        <div class="source" data-i18n="s9_src"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 10 ==================== -->
-    <section class="slide" aria-label="Slide 10">
-      <div class="pad">
-        <div>
-          <h2 class="h2" data-i18n="s10_h2"></h2>
-          <p class="lead" data-i18n="s10_lead"></p>
-        </div>
-        <div class="rows compact">
-          <div class="row"><div class="row-key"><span data-i18n="s10_k1"></span></div><div class="row-val" data-i18n="s10_v1"></div></div>
-          <div class="row"><div class="row-key"><span data-i18n="s10_k2"></span></div><div class="row-val" data-i18n="s10_v2"></div></div>
-          <div class="row"><div class="row-key"><span data-i18n="s10_k3"></span></div><div class="row-val" data-i18n="s10_v3"></div></div>
-          <div class="row"><div class="row-key"><span data-i18n="s10_k4"></span></div><div class="row-val" data-i18n="s10_v4"></div></div>
-          <div class="row"><div class="row-key"><span data-i18n="s10_k5"></span></div><div class="row-val" data-i18n="s10_v5"></div></div>
-        </div>
-        <div class="src-row s10-footer">
-          <span data-i18n="s10_foot"></span>
+        <div class="s12-foot">
+          <div>
+            <div class="s12-prio" data-i18n="s10_foot"></div>
+            <div class="s12-sub" data-i18n="s9_src"></div>
+          </div>
           <div class="ext-links">
             <a class="ext-link" href="https://alti529175.substack.com/p/the-five-scarce-resources-of-the" target="_blank" rel="noopener" data-i18n="lnk_five"></a>
             <a class="ext-link" href="https://lnkd.in/p/gSge4WjG" target="_blank" rel="noopener" data-i18n="lnk_li"></a>
@@ -1062,7 +1635,7 @@
 
   <nav class="controls" aria-label="Controls">
     <button class="btn" id="prevBtn" title="←">←</button>
-    <span class="counter" id="counter">1 / 11</span>
+    <span class="counter" id="counter">1 / 12</span>
     <button class="btn" id="nextBtn" title="→">→</button>
     <span class="sep"></span>
     <div class="lang-pill" role="group" aria-label="Language">
@@ -1085,7 +1658,7 @@
         lt_ex3: '<strong>Поддакивание:</strong> сейчас модель охотно соглашается с пользователем и уверенно даёт неверный ответ вместо того, чтобы указать на ошибку.',
         lt_ex4: '<strong>Скрытое допущение:</strong> «В выписке нет ограничений, значит, строить можно» (хотя охранную зону даже не проверяли).',
         lt_p2: 'В этой презентации мы показываем, где именно модель спотыкается на переходе от живой задачи к своим вычислениям, и как отдельный контур проверки меняет качество выводов.',
-        lt_hl: '<strong>Что это даёт на практике:</strong> такой подход позволяет использовать <strong>менее мощные и более дешёвые модели</strong> и получать более точные результаты там, где требуются рассуждения. Подробные примеры и результаты собраны на <strong>слайдах 7 и 9</strong>; применение в отраслях — на интерактивном радаре (<strong>слайд 10</strong>) и в сводке пилотов (<strong>слайд 11</strong>).',
+        lt_hl: '<strong>Что это даёт на практике:</strong> такой подход позволяет использовать <strong>менее мощные и более дешёвые модели</strong> и получать более точные результаты там, где требуются рассуждения. Причины сбоев показаны на <strong>слайдах 3–4</strong>, живой пример на одном объекте на <strong>слайдах 5–6</strong>, бенчмарки и схема проверки на <strong>слайдах 9 и 11</strong>, а отрасли и приоритеты для пилотов на радаре (<strong>слайд 12</strong>).',
         lt_p3: 'В предлагаемой презентации мы продемонстрируем, в каких направлениях мы работаем и каких результатов планируем достичь.',
         lt_sign: 'Алексей Тихомиров',
         lt_role: 'TerraLogicX · Когнитивный анализ и проверка рассуждений ИИ',
@@ -1121,17 +1694,10 @@
           { t: 'Взаимодействие агентов', s: 'Глубина: 4/5 · Значимость: 4/5 · Конкуренция: 5/5', d: 'Две копии одной модели разделяют одни и те же слепые зоны. Независимая проверка требует внешнего источника истины и фиксированного среза (cutoff).' },
           { t: 'Эпистемология и пересмотр знаний', s: 'Глубина: 4/5 · Значимость: 5/5 · Конкуренция: 4/5', d: 'Система 2 как эпистемиологическая проверка: обновление выводов при появлении новых первичных доказательств без эффекта подтверждения старой гипотезы.' },
           { t: 'Онтология и структура знаний', s: 'Глубина: 2/5 · Значимость: 4/5 · Конкуренция: 4/5', d: 'Система 1 опирается на усвоенную онтологию. Без привязки к реальному денотату (семиотика) модель воспроизводит форму текста, а не предметный смысл.' },
-          { t: 'Пересмотр постановки задачи', s: 'Значимость: 5 из 5 · Конкуренция: 2 из 5', d: 'Мы изучаем переключение между усвоенной онтологией (Система 1) и эпистемиологической проверкой (Система 2): момент, когда новый факт рвёт текущую рамку задачи (проблема Пойа).' }
+          { t: 'Пересмотр постановки задачи', s: 'Глубина: 3/5 · Значимость: 5/5 · Конкуренция: 2/5', d: 'Мы изучаем переключение между усвоенной онтологией (Система 1) и эпистемиологической проверкой (Система 2): момент, когда новый факт рвёт текущую рамку задачи (проблема Пойа).' }
         ],
-        s4_h2: 'Как TerraLogicX анализирует рассуждения ИИ',
-        s4_lead: 'Мы проверяем, в какой момент стоит уточнить отдельный факт, а когда нужно пересмотреть исходные допущения и заново сформулировать задачу.',
-        s4_k1: 'Постановка задачи', s4_v1: 'Система определяет, чьи цели учитывает аналитик и какие предположения он принимает за факты.',
-        s4_k2: 'Проверка оснований', s4_v2: 'Система отделяет строгие факты от интерпретаций, сопоставляет выводы с первоисточниками и отмечает, где доказательств недостаточно.',
-        s4_k3: 'Сравнение сценариев', s4_v3: 'Если возможны разные объяснения, система оценивает последствия каждого варианта для участников.',
-        s4_k4: 'Независимая оценка', s4_v4: 'Независимый контур опирается на первоисточники и фиксированный срез данных (cutoff), а не на мнение второй копии той же модели. Эксперт разбирает расхождения.',
-        s4_src: 'Четырёхслойная доказательная дисциплина TerraLogicX.',
         s5_h2: 'Что показали четыре серии экспериментов',
-        s5_lead: 'На материалах одного юридического дела мы проверили, как система работает с новыми документами и меняет выводы по мере поступления фактов.',
+        s5_lead: 'На материалах реального судебного спора мы сравнили ответы базовых моделей, связки из двух моделей и независимого верификатора TerraLogicX по мере поступления новых документов.',
         s5_k1: 'Проверка', s5_v1: 'Верификатор нашёл большинство ошибок за пределами эталонного списка. Обе модели при этом упустили одни и те же важные обстоятельства.',
         s5_k2: 'Аномалии', s5_v2: 'Модель заметила необычный факт, но истолковала его в рамках прежней стратегии.',
         s5_k3: 'Сценарии', s5_v3: 'Сравнение трёх вариантов помогло найти больше элементов экспертной стратегии. Порядок действий остался неполным.',
@@ -1159,14 +1725,14 @@
         s7_note: 'Риск для агентной памяти: смещение подтверждения убеждений (CEPR DP22356: +8,62 п.п.).',
         s7_src: 'Источник: Goel и др., Decision Assistants, 2026, разделы 2–3. Авторы оценивали ответы моделей. Участие людей предстоит изучить.',
         s8_h1: 'Формальная проверка не ловит ошибку постановки',
-        s8_sub: 'Кейс проверки математических доказательств ИИ (MIT / OpenAI)',
-        s8_p1: 'В открытом проекте формализации утверждений 11 из 11 задач перевели в машинно-проверяемый код, а независимая проверка Andrew V. Sutherland (MIT) завершила 70 из 88 прогонов (отдельные задачи требовали более 150 ГБ памяти).',
-        s8_lt: 'TerraLogicX разделяет три уровня, которые легко смешать:',
-        s8_lv1: '<strong>Внутренняя логика:</strong> код корректен внутри выбранной формализации.',
-        s8_lv2: '<strong>Верный перевод:</strong> формализация точно передаёт исходный вопрос.',
-        s8_lv3: '<strong>Признание:</strong> доказательство принято профессиональным сообществом.',
-        s8_take: 'Ошибка чаще всего возникает не внутри вычисления, а на переходе от реальной задачи к её модели.',
-        s8_src: 'Источник: проект формализации утверждений (OpenAI) и независимая проверка MIT (Andrew V. Sutherland), срез на 27.12.2026.',
+        s8_sub: 'Гипотеза Берча и Свиннертона-Дайера (BSD) · OpenAI / MIT',
+        s8_p1: 'При независимой проверке формализованных выводов OpenAI (полная гипотеза BSD) математик Andrew V. Sutherland (MIT) с 20 по 27 декабря 2026 года завершил 70 из 88 проверок (2 из 11 задач прошли все 8 тестов). Полностью закрыть проверку не удалось: отдельные задачи требовали свыше 150 ГБ памяти.',
+        s8_lt: 'Даже затратив свыше 150 ГБ памяти на задачу, машина проверяет только внутреннюю сходимость кода, но не верность постановки. Проверка логических переходов работает иначе:',
+        s8_lv1: '<strong>Внутренняя логика:</strong> код корректен внутри выбранной формализации (проверяет машина).',
+        s8_lv2: '<strong>Переход «задача → модель»:</strong> именно здесь проверяются смысл, условия и полнота постановки (TerraLogicX).',
+        s8_lv3: '<strong>Признание:</strong> итоговое доказательство принято профессиональным сообществом.',
+        s8_take: 'Пример: формула безупречно посчитала площадь комнаты без учёта колонн и ниш. Переход от сплошного перебора к проверке логических переходов и условий ловит такие пропуски до тяжёлых вычислений.',
+        s8_src: 'Источник: независимая проверка MIT (Andrew V. Sutherland, math.mit.edu/~drew/full-bsd/), срез на 27.12.2026.',
         s8svg: {
           top: 'ТРИ УРОВНЯ ПРОВЕРКИ', sub: 'OpenAI / MIT · Andrew V. Sutherland (27.12.2026)',
           l1t: '1. Формальный код', l1s: '11/11 экспортов · 70/88 проверок · >150 ГБ RAM',
@@ -1175,6 +1741,54 @@
           m1: 'задач в коде', m2: 'проверок завершено', m3n: '>150 ГБ', m3: 'памяти на задачу'
         },
         s9_h2: 'Коммерческий потенциал TerraLogicX',
+        sm_h2: 'От проверки фактов к пониманию их значимости',
+        sm_lead: 'Потенциал технологии: отделять критические факты и связи между ними от второстепенного шума.',
+        sm_lt: 'Традиционная проверка',
+        sm_lr: 'Результат',
+        sm_lc: 'Проверка всех фактов без приоритизации',
+        sm_rt: 'Проверка через рассуждение',
+        sm_rr: 'Обоснованный вывод',
+        sm_rc: 'Ключевые факты, зависимости и приоритеты',
+        sm_f: ['Факт 1 ✓','Факт 2 ✓','Факт 3 ✓','Факт 4 ✓','Факт 5 ✓','Факт 6 ✓'],
+        sm_ex: '<strong>Пример (SoftBank / SB Energy):</strong> перенос IPO SB Energy меняет оценку доступности капитала для проекта ЦОД. <strong>Пропуск одного такого факта искажает оценку состояния всего проекта.</strong>',
+        sm_src: 'Иллюстрация на открытых материалах: SoftBank / SB Energy (Bloomberg, 25.12.2026) и проект PORTS Technology Campus.',
+        sd_h2: 'Один участок. Диалог с обычной нейросетью',
+        sd_lead: 'Реальный запрос 50:11:0020310:49: как серия уточнений уводит языковую модель от фактов к догадкам.',
+        sd_u: 'Вы', sd_a: 'Обычный ИИ с веб-поиском',
+        sd_q1: 'Проверь участок 50:11:0020310:49: можно ли там строить дом?',
+        sd_r1: '«Не нашёл надёжной карточки об объекте. В открытых текстах упоминаний об ограничениях не обнаружено.»',
+        sd_q2: 'Значит, охранных зон там нет и покупать безопасно?',
+        sd_r2: '«Если в найденных сведениях ограничений нет, вероятнее всего участок чистый. Но лучше уточнить в документах.»',
+        sd_q3: 'Проверь водоохранную зону, прибрежную полосу и аэродром.',
+        sd_r3: '«Я не вижу точных координат полигонов. Рекомендую самостоятельно сверить ЗОУИТ, особо ценные земли и ППТ.»',
+        sd_f1t: '1. Галлюцинации и поддакивание',
+        sd_f1p: 'После наводящих вопросов модель охотно соглашается с гипотезой пользователя, даже если у неё нет данных.',
+        sd_f2t: '2. Путаница в режимах',
+        sd_f2p: 'Смешивает текстовые упоминания, разные типы ЗОУИТ, особо ценные земли и проекты планировки.',
+        sd_f3t: '3. Нет геометрии и реестров',
+        sd_f3p: 'Предсказывает текст вместо математического наложения координат участка и охранных контуров.',
+        sd_foot: 'Итог: 6 реплик диалога и общие советы вместо проверки границ.',
+        sd_src: 'Контрольный пример TerraLogicX на реальном объекте 50:11:0020310:49 (Красногорский р-н, у с. Ангелово).',
+        sc_h2: 'Один запрос. Результат рассуждающей системы',
+        sc_lead: 'Вместо десятка уточнений один кадастровый номер 50:11:0020310:49 запускает проверку реестров и координат.',
+        sc_lg0: 'Участок 1 640 м²',
+        sc_area: '1 640 м²',
+        sc_b1_l: 'Водоохранная зона', sc_b1_v: '100% (1 640 м²)',
+        sc_b2_l: 'Приаэродромная территория', sc_b2_v: '100% (1 640 м²)',
+        sc_b3_l: 'Прибрежная защитная полоса', sc_b3_v: 'Частично (западный контур)',
+        sc_p1: 'Собираем реестры', sc_p2: 'Сопоставляем координаты', sc_p3: 'Проверяем ограничения', sc_p4: 'Считаем по методике', sc_p5: 'Объясняем и пробелы',
+        caseData: {
+          tlx: {
+            eye: 'Отчёт TerraLogicX 6.1',
+            title: 'Точный расчёт пересечений и рисков',
+            list: [
+              '<strong>Локация:</strong> Красногорский р-н, у с. Ангелово (1 640 м²).',
+              '<strong>Зоны:</strong> водоохранная, приаэродромная и прибрежная полоса наложены по координатам.',
+              '<strong>Сети:</strong> выявлен существенный пробел по воде и стокам.'
+            ],
+            rule: 'Правило «Нет оснований, нет балла»: если данных не хватает, оценка не выдумывается, а пробел фиксируется.'
+          }
+        },
         s9_scale_t: 'Шкала потенциала', s9_sc3: 'Очень высокий', s9_sc2: 'Высокий', s9_sc1: 'Средний',
         s9_note: 'Для первых пилотов мы предлагаем задачи, где можно измерить цену пропущенной ошибки и затраты на проверку.',
         s9_hint: 'Нажмите на любую точку радара',
@@ -1190,14 +1804,7 @@
           { t: 'Научный поиск', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Поиск методов из других дисциплин для решения научной задачи и отделение доказанных фактов от красивых симуляций.', e: '<strong>Пример:</strong> перенести метод проверки из смежной науки и сразу отделить гипотезу от эмпирического факта.' },
           { t: 'Стратегическое консультирование', s: 'Потенциал: 3 из 3 · Очень высокий', d: 'Новые сценарии развития компании и поиск клиентов в B2B, у которых может возникнуть скрытый спрос на продукт.', e: '<strong>Пример:</strong> перед прогнозом роста спроса проверить, выдержит ли его пропускная способность энергосети и логистики.' }
         ],
-        s10_h2: 'Где можно применять TerraLogicX?',
-        s10_lead: 'Перспективные задачи для отраслевых пилотов',
-        s10_k1: 'Юристы и страховые<br>компании', s10_v1: 'Выявлять противоречия в договорах и проверять, какие исключения меняют условия выплаты.',
-        s10_k2: 'Банки и инвестиционные<br>фонды', s10_v2: 'Проверять допущения кредитного анализа и оценивать, как задержка проекта повлияет на денежный поток.',
-        s10_k3: 'Девелопмент и энергетика', s10_v3: 'Сопоставлять права на землю с условиями подключения и графиком строительства.',
-        s10_k4: 'Промышленность и логистика', s10_v4: 'Проверять, где сбой у одного поставщика может остановить несколько производственных линий.',
-        s10_k5: 'Цифровые платформы', s10_v5: 'Искать полезные рекомендации за пределами привычных интересов пользователя и объяснять выбор.',
-        s10_foot: 'Где проверять в первую очередь: там, где решения принимаются редко, цена ошибки высока, а прошлых данных мало, чтобы понять реальную цель.',
+        s10_foot: '<strong>Где проверять в первую очередь:</strong> там, где решения принимаются редко, цена ошибки высока, а прошлых данных мало, чтобы понять реальную цель.',
         lnk_pieraccini: '↗ Дискуссия с R. Pieraccini (Substack)',
         lnk_beyond: '↗ Beyond Prediction, Part 2',
         lnk_note: '↗ Обсуждение (Substack)',
@@ -1214,7 +1821,7 @@
         lt_ex3: '<strong>Sycophancy:</strong> today a model happily agrees with the user and still delivers the wrong answer instead of flagging the flaw.',
         lt_ex4: '<strong>Hidden assumption:</strong> "The abstract lists no restrictions, so we can build" (even though the buffer zone was never checked).',
         lt_p2: 'In this deck we show where models stumble on the transition from a real-world problem to calculation, and how an independent verification loop changes the reliability of conclusions.',
-        lt_hl: '<strong>Practical upside:</strong> this lets teams use <strong>smaller, less expensive models</strong> and still get more accurate results where reasoning is required. Concrete cases appear on <strong>slides 7 and 9</strong>; industry examples are on the interactive radar (<strong>slide 10</strong>) and pilot overview (<strong>slide 11</strong>).',
+        lt_hl: '<strong>Practical upside:</strong> this lets teams use <strong>smaller, less expensive models</strong> and still get more accurate results where reasoning is required. Root causes of failures are on <strong>slides 3–4</strong>, a live single-parcel comparison on <strong>slides 5–6</strong>, benchmarks and the reasoning diagram on <strong>slides 9 and 11</strong>, and industry pilots on the radar (<strong>slide 12</strong>).',
         lt_p3: 'In this presentation, we show the directions we are working on and the results we aim to achieve.',
         lt_sign: 'Aleksei Tikhomirov',
         lt_role: 'TerraLogicX · Cognitive Analysis and Verification of AI Reasoning',
@@ -1250,17 +1857,10 @@
           { t: 'Multi-Agent Interaction', s: 'Depth: 4/5 · Significance: 4/5 · Competition: 5/5', d: 'Two copies of the same model share the same blind spots. Independent verification requires an external system of record and a fixed cutoff.' },
           { t: 'Epistemology & Belief Revision', s: 'Depth: 4/5 · Significance: 5/5 · Competition: 4/5', d: 'System 2 as epistemic checking: updating beliefs on new primary evidence without confirmation bias toward the prior hypothesis.' },
           { t: 'Ontology & Knowledge Structure', s: 'Depth: 2/5 · Significance: 4/5 · Competition: 4/5', d: 'System 1 runs on learned ontology. Without grounding in a real denotatum (semiotics), models reproduce surface form rather than referential meaning.' },
-          { t: 'Problem Reframing', s: 'Significance: 5 of 5 · Competition: 2 of 5', d: "We study the switch between learned ontology (System 1) and epistemic checking (System 2): the moment a new fact breaks the current problem frame (Pólya's problem)." }
+          { t: 'Problem Reframing', s: 'Depth: 3/5 · Significance: 5/5 · Competition: 2/5', d: "We study the switch between learned ontology (System 1) and epistemic checking (System 2): the moment a new fact breaks the current problem frame (Pólya's problem)." }
         ],
-        s4_h2: 'How TerraLogicX Analyzes AI Reasoning',
-        s4_lead: 'We test when it is enough to check an isolated fact, and when you must revise starting assumptions and reframe the task.',
-        s4_k1: 'Problem framing', s4_v1: 'Identifies whose goals the analyst optimizes for and which assumptions are silently treated as facts.',
-        s4_k2: 'Evidence check', s4_v2: 'Separates strict facts from interpretations, maps claims to primary sources, and flags where evidence is insufficient.',
-        s4_k3: 'Scenario comparison', s4_v3: 'When multiple explanations remain plausible, evaluates the consequences of each option for all stakeholders.',
-        s4_k4: 'Independent review', s4_v4: 'An independent loop checks primary sources against a fixed cutoff, not the opinion of a second copy of the same model. A human expert resolves disagreements.',
-        s4_src: 'TerraLogicX four-layer evidentiary discipline.',
         s5_h2: 'What Four Experimental Series Showed',
-        s5_lead: 'Using records from a real legal dispute, we tested how the system processes new documents and revises conclusions as facts arrive.',
+        s5_lead: 'Using records from a real legal dispute, we compared baseline models, a two-model setup, and the independent TerraLogicX verifier as new documents arrived.',
         s5_k1: 'Verification', s5_v1: 'The verifier caught most errors outside the baseline checklist. Both models still missed the same critical circumstances.',
         s5_k2: 'Anomalies', s5_v2: 'The model noticed an unusual fact but interpreted it inside the existing strategy.',
         s5_k3: 'Scenarios', s5_v3: 'Comparing three options surfaced more elements of the expert strategy. The sequence of actions remained incomplete.',
@@ -1288,14 +1888,14 @@
         s7_note: 'Risk in agent memory: belief-confirmation bias (CEPR DP22356: +8.62 pp).',
         s7_src: 'Source: Goel et al., Decision Assistants, 2026, Sections 2–3. The authors evaluated model outputs. Human participation remains to be tested.',
         s8_h1: 'Formal Verification Misses Framing Errors',
-        s8_sub: 'Independent check of AI-assisted mathematical proofs (MIT / OpenAI)',
-        s8_p1: 'In a public formalization project, 11 of 11 statements were exported into machine-checkable code, and independent verification by Andrew V. Sutherland (MIT) completed 70 of 88 runs (some tasks required over 150 GB of RAM).',
-        s8_lt: 'TerraLogicX separates three levels that are easily conflated:',
-        s8_lv1: '<strong>Internal logic:</strong> code is valid inside the chosen formalization.',
-        s8_lv2: '<strong>Faithful translation:</strong> formalization matches the original question.',
-        s8_lv3: '<strong>Acceptance:</strong> the proof is accepted by the expert community.',
-        s8_take: 'Errors most often arise not inside the calculation, but at the transition from a real problem to its model.',
-        s8_src: 'Source: OpenAI formalization project and independent MIT verification (Andrew V. Sutherland), snapshot Dec 27, 2026.',
+        s8_sub: 'Full Birch and Swinnerton-Dyer (BSD) conjecture · OpenAI / MIT',
+        s8_p1: 'During independent verification of OpenAI-linked formalized proofs (full BSD), MIT mathematician Andrew V. Sutherland completed 70 of 88 checks between December 20 and December 27, 2026 (2 of 11 tasks passed all 8 checks). Verification could not finish yet because certain tasks required over 150 GB of RAM.',
+        s8_lt: 'Even after spending over 150 GB of RAM per task, a machine only verifies internal code consistency, not whether the problem was framed right. Checking logical transitions works differently:',
+        s8_lv1: '<strong>Internal logic:</strong> code is valid inside the chosen formalization (checked by machine).',
+        s8_lv2: '<strong>Problem → model transition:</strong> verifies intent, conditions, and framing completeness (TerraLogicX).',
+        s8_lv3: '<strong>Acceptance:</strong> the final proof is accepted by the expert community.',
+        s8_take: 'Example: a formula computes room area flawlessly while ignoring columns and alcoves. Shifting from brute-force checking to verifying logical transitions and conditions catches such gaps before heavy compute.',
+        s8_src: 'Source: independent MIT verification (Andrew V. Sutherland, math.mit.edu/~drew/full-bsd/), snapshot Dec 27, 2026.',
         s8svg: {
           top: 'THREE VERIFICATION LEVELS', sub: 'OpenAI / MIT · Andrew V. Sutherland (Dec 27, 2026)',
           l1t: '1. Formal Code', l1s: '11/11 exports · 70/88 checks · >150 GB RAM',
@@ -1304,6 +1904,54 @@
           m1: 'tasks exported', m2: 'checks completed', m3n: '>150 GB', m3: 'RAM per task'
         },
         s9_h2: 'Commercial Potential of TerraLogicX',
+        sm_h2: 'From Checking Facts to Understanding Their Significance',
+        sm_lead: 'Potential of the technology: separating critical facts and dependencies from background noise.',
+        sm_lt: 'Traditional checking',
+        sm_lr: 'Result',
+        sm_lc: 'Checking every fact without prioritization',
+        sm_rt: 'Reasoning-based checking',
+        sm_rr: 'Grounded conclusion',
+        sm_rc: 'Key facts, dependencies, and priorities',
+        sm_f: ['Fact 1 ✓','Fact 2 ✓','Fact 3 ✓','Fact 4 ✓','Fact 5 ✓','Fact 6 ✓'],
+        sm_ex: '<strong>Example (SoftBank / SB Energy):</strong> pausing SB Energy\'s IPO shifts the assessment of capital availability for the data center project. <strong>Missing a single fact like this distorts the assessment of the entire project.</strong>',
+        sm_src: 'Illustration from public sources: SoftBank / SB Energy (Bloomberg, Dec 25, 2026) and PORTS Technology Campus.',
+        sd_h2: 'One Parcel. Dialog with a Standard AI',
+        sd_lead: 'Real prompt 50:11:0020310:49: how follow-up questions pull a language model from facts into guesses.',
+        sd_u: 'You', sd_a: 'Standard AI with web search',
+        sd_q1: 'Check parcel 50:11:0020310:49: can I build a house there?',
+        sd_r1: '"Could not find a reliable card for this parcel. No restrictions were spotted in public text snippets."',
+        sd_q2: 'So there are no buffer zones and it is safe to buy?',
+        sd_r2: '"If no restrictions appeared in the search, the plot is likely clear. Still, double-check the documents."',
+        sd_q3: 'Check water-protection, coastal buffer, and aerodrome zones.',
+        sd_r3: '"I cannot inspect exact polygon coordinates. Please verify zoning overlays and protected land manually."',
+        sd_f1t: '1. Hallucinations & sycophancy',
+        sd_f1p: 'After leading prompts, the model readily agrees with the user guess even when it lacks evidence.',
+        sd_f2t: '2. Mixed legal regimes',
+        sd_f2p: 'Blurs text mentions, buffer zones, protected farmland, and local planning overlays.',
+        sd_f3t: '3. No geometry or registries',
+        sd_f3p: 'Predicts text instead of mathematically overlaying parcel coordinates and restricted zones.',
+        sd_foot: 'Result: 6 chat turns and generic advice instead of checking boundaries.',
+        sd_src: 'TerraLogicX live test on parcel 50:11:0020310:49 (Krasnogorsk district, near Angelovo).',
+        sc_h2: 'One Input. Result from a Reasoning System',
+        sc_lead: 'Instead of ten follow-ups, one cadastral number 50:11:0020310:49 triggers registry and coordinate checks.',
+        sc_lg0: 'Parcel 1,640 m²',
+        sc_area: '1,640 m²',
+        sc_b1_l: 'Water-protection zone', sc_b1_v: '100% (1,640 m²)',
+        sc_b2_l: 'Aerodrome zone', sc_b2_v: '100% (1,640 m²)',
+        sc_b3_l: 'Coastal buffer strip', sc_b3_v: 'Partial (west edge)',
+        sc_p1: 'Collect registries', sc_p2: 'Overlay coordinates', sc_p3: 'Check restrictions', sc_p4: 'Score by rules', sc_p5: 'Explain & gaps',
+        caseData: {
+          tlx: {
+            eye: 'TerraLogicX 6.1 Report',
+            title: 'Exact Polygon Overlap and Risk Check',
+            list: [
+              '<strong>Location:</strong> Krasnogorsk district, near Angelovo (1,640 m²).',
+              '<strong>Zones:</strong> water, aerodrome, and coastal buffer overlaid by exact coordinates.',
+              '<strong>Utilities:</strong> flagged a material data gap on water and sewage.'
+            ],
+            rule: 'Rule "No basis, no score": when evidence is missing, no score is invented and the exact gap is logged.'
+          }
+        },
         s9_scale_t: 'Potential Scale', s9_sc3: 'Very high', s9_sc2: 'High', s9_sc1: 'Medium',
         s9_note: 'For early pilots we prioritize domains where both the cost of a missed error and the cost of verification are measurable.',
         s9_hint: 'Click any radar dot',
@@ -1319,14 +1967,7 @@
           { t: 'Scientific Search', s: 'Potential: 3 of 3 · Very high', d: 'Methods from other disciplines applied to a research problem, separating empirical evidence from simulation studies.', e: '<strong>Example:</strong> borrow a validation method from an adjacent field and tag hypotheses clearly.' },
           { t: 'Strategic Consulting', s: 'Potential: 3 of 3 · Very high', d: 'New development scenarios for a company and B2B prospects where latent demand for a product may emerge.', e: '<strong>Example:</strong> before forecasting demand growth, check whether grid and logistics capacity can carry it.' }
         ],
-        s10_h2: 'Where Can TerraLogicX Be Applied?',
-        s10_lead: 'Priority workflows for industry pilots',
-        s10_k1: 'Legal & insurance', s10_v1: 'Detect contradictions in contracts and flag exclusions that alter payout obligations.',
-        s10_k2: 'Banks & investment<br>funds', s10_v2: 'Stress-test credit underwriting assumptions and model how project delays hit cash flow.',
-        s10_k3: 'Real estate & energy', s10_v3: 'Cross-check land rights against grid interconnection terms and build schedules.',
-        s10_k4: 'Industry & logistics', s10_v4: 'Identify where a single supplier disruption can halt multiple production lines.',
-        s10_k5: 'Digital platforms', s10_v5: 'Surface useful recommendations beyond narrow user history and explain the choice.',
-        s10_foot: 'Where to test first: high-stakes decisions taken rarely, where past user history is too thin to reveal the real current goal.',
+        s10_foot: '<strong>Where to test first:</strong> high-stakes decisions taken rarely, where past user history is too thin to reveal the real current goal.',
         lnk_pieraccini: '↗ Discussion w/ R. Pieraccini (Substack)',
         lnk_beyond: '↗ Beyond Prediction, Part 2',
         lnk_note: '↗ Substack note',
@@ -1343,6 +1984,15 @@
     let lang = 'ru';
     let activeAxis = 5;
     let activeCAxis = 2;
+    let caseMode = 'tlx';
+
+    function renderCaseCard() {
+      const data = I18N[lang].caseData.tlx;
+      document.getElementById('caseEyebrow').textContent = data.eye;
+      document.getElementById('caseTitle').textContent = data.title;
+      document.getElementById('caseList').innerHTML = data.list.map(x => `<div>${x}</div>`).join('');
+      document.getElementById('caseRule').textContent = data.rule;
+    }
 
     function animateNumbers(slideEl) {
       const nums = slideEl.querySelectorAll('[data-count-key]');
@@ -1415,7 +2065,10 @@
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
-        if (d[k] !== undefined) el.innerHTML = d[k];
+        if (d[k] !== undefined) {
+          if (el.namespaceURI === 'http://www.w3.org/2000/svg') el.textContent = d[k];
+          else el.innerHTML = d[k];
+        }
       });
       document.querySelectorAll('[data-count-key]').forEach(el => {
         const k = el.getAttribute('data-count-key');
@@ -1434,10 +2087,17 @@
         const el = document.getElementById('s8_svg_' + k);
         if (el) el.textContent = v;
       });
+      if (d.sm_f) {
+        d.sm_f.forEach((v, i) => {
+          const el = document.getElementById('sm_f' + (i + 1));
+          if (el) el.textContent = v;
+        });
+      }
       document.getElementById('fullBtn').textContent = d.full;
       document.getElementById('printBtn').textContent = d.pdf;
       renderAxisCard(activeAxis);
       renderCAxisCard(activeCAxis);
+      renderCaseCard();
     }
 
     function show(n) {
