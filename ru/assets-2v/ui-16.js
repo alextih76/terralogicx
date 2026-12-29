@@ -46,7 +46,7 @@ const by=id=>document.getElementById(id),d=by('seller'),q=by('questions');
 if(!d||!d.showModal)return;
 let field;
 document.querySelectorAll('.sellopen').forEach(a=>a.addEventListener('click',e=>{
- e.preventDefault();field=a.closest('section').querySelector('[name=query]');d.showModal();d.scrollTop=0;by('copymsg').textContent='';
+ e.preventDefault();field=a.closest('section')?.querySelector('[name=query]')||document.querySelector('#hero-query');document.getElementById('nav')?.classList.remove('open');var menu=document.getElementById('menu');if(menu){menu.setAttribute('aria-expanded','false');menu.textContent='Меню ☰';}d.showModal();d.scrollTop=0;by('copymsg').textContent='';
 }));
 by('sellclose').onclick=()=>d.close();
 by('sellorder').onclick=by('returnorder').onclick=()=>{d.close();field.focus();field.scrollIntoView({block:'center'})};
