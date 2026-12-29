@@ -145,3 +145,6 @@ body:has(#seller[open]){overflow:hidden}#seller h2{font-size:34px;margin:20px 0 
 
 /* Keep multiline outline links inside a single button box on mobile. */
 a.outline{display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;line-height:1.45;text-align:center;text-decoration:none;vertical-align:middle;overflow-wrap:anywhere}
+
+/* Prominent seller checklist entry under both forms. */
+a.sellopen{font-size:18px;font-weight:700;line-height:1.4;padding-top:10px;padding-bottom:10px}a.sellopen em{font-size:13px;font-weight:700}@media(max-width:760px){a.sellopen{font-size:19px;gap:8px}}
