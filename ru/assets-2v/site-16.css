@@ -155,3 +155,6 @@ a.sellopen{font-size:18px;font-weight:700;line-height:1.4;padding-top:10px;paddi
 
 /* RU-17.1: cookie choice stays in document flow, never covers ordering controls. */
 .cookie-banner.is-visible{position:relative;inset:auto;width:100%;max-height:none;overflow:visible;z-index:4}
+
+/* RU-17.2: collapse header before navigation can overlap the order CTA. */
+@media(max-width:1180px){header #menu{display:block;font-size:15px;padding:10px 0}header .bar{min-height:63px}header .bar .quick{margin-left:auto}header #nav{display:none;position:absolute;top:100%;left:0;right:0;background:#faf7ef;padding:15px 6%;border-bottom:1px solid #a5b3a3}header #nav.open{display:grid;gap:0;max-height:75vh;overflow:auto}header #nav>a{padding:12px 0}}

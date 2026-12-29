@@ -59,7 +59,7 @@
     if(a.matches('.sellopen')){checklistPlace=a.closest('#order')?'closing':'hero';sendGoal('checklist_open',{place:checklistPlace});}
     if(a.matches('#seller a[download]'))sendGoal('checklist_download',{place:checklistPlace});
     if(a.matches('#sellorder,#returnorder'))sendGoal('checklist_to_order',{place:checklistPlace});
-    if(a.matches('[data-sheet],#prev,#next'))sendGoal('report_preview_interaction',{page:Number(document.querySelector('[data-sheet][aria-pressed="true"]')?.dataset.sheet)||1});
+
     if(a.matches('#zoom'))sendGoal('report_preview_zoom',{page:Number(document.querySelector('[data-sheet][aria-pressed="true"]')?.dataset.sheet)||1});
     if(a.matches('a[href]')){
       var u=new URL(a.href,location.href);
@@ -71,6 +71,7 @@
     }
   });
   document.addEventListener('change',function(e){if(!checklistUsed && e.target.matches('#questions input[type=checkbox]') && e.target.checked){checklistUsed=true;sendGoal('checklist_interaction',{place:checklistPlace});}});
+  document.addEventListener('tlx:report-page-changed',function(e){sendGoal('report_preview_interaction',{page:e.detail.page});});
   document.addEventListener('tlx:checklist-copied',function(){sendGoal('checklist_copy',{place:checklistPlace});});
 
   function setVisitParams(params){

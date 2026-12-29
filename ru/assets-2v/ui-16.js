@@ -25,11 +25,13 @@ const sheets=[1,2,3].map(i=>'../assets-2v/preview-'+i+'.webp');
 const rows=[...document.querySelectorAll('[data-sheet]')],viewer=get('viewer');
 let page=2;
 function show(n){
+ const previous=page;
  page=(n+3)%3;
  rows.forEach((el,i)=>el.setAttribute('aria-pressed',i===page));
  get('sheet').src=sheets[page];
  get('sheet').alt=rows[page].querySelector('b').textContent;
  get('page').textContent='Страница '+(page+1)+' из 3';
+ if(page!==previous)document.dispatchEvent(new CustomEvent('tlx:report-page-changed',{detail:{page:page+1}}));
 }
 rows.forEach((el,i)=>el.onclick=()=>{show(i);if(innerWidth<=760)get('zoom').scrollIntoView({block:'center'})});
 get('prev').onclick=()=>show(page-1);get('next').onclick=()=>show(page+1);
