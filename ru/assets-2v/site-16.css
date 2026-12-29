@@ -152,3 +152,6 @@ a.sellopen{font-size:18px;font-weight:700;line-height:1.4;padding-top:10px;paddi
 /* Keep header navigation readable; checklist emphasis applies below forms only. */
 #nav>a{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex-shrink:0;font-size:14px;font-weight:400;padding:0}header .bar>a:first-child{flex-shrink:0}
 @media(min-width:921px){header .bar{gap:16px}#nav{gap:clamp(12px,1.5vw,24px);min-width:0}}
+
+/* RU-17.1: cookie choice stays in document flow, never covers ordering controls. */
+.cookie-banner.is-visible{position:relative;inset:auto;width:100%;max-height:none;overflow:visible;z-index:4}

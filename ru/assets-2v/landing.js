@@ -52,6 +52,27 @@
     }
   }
 
+  // RU-17.1: consent-gated events; no parcel or personal data.
+  var checklistPlace = 'hero', checklistUsed = false;
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('a,button'); if(!a)return;
+    if(a.matches('.sellopen')){checklistPlace=a.closest('#order')?'closing':'hero';sendGoal('checklist_open',{place:checklistPlace});}
+    if(a.matches('#seller a[download]'))sendGoal('checklist_download',{place:checklistPlace});
+    if(a.matches('#sellorder,#returnorder'))sendGoal('checklist_to_order',{place:checklistPlace});
+    if(a.matches('[data-sheet],#prev,#next'))sendGoal('report_preview_interaction',{page:Number(document.querySelector('[data-sheet][aria-pressed="true"]')?.dataset.sheet)||1});
+    if(a.matches('#zoom'))sendGoal('report_preview_zoom',{page:Number(document.querySelector('[data-sheet][aria-pressed="true"]')?.dataset.sheet)||1});
+    if(a.matches('a[href]')){
+      var u=new URL(a.href,location.href);
+      if(u.hostname==='t.me' && u.pathname.replace(/\/$/,'')==='/terra_logic_x')sendGoal('consultation_click');
+      if(a.matches('#prices a.btn'))sendGoal('price_cta_click');
+      if(a.matches('header a.quick'))sendGoal('header_cta_click');
+      if(a.matches('#example a.lightbtn'))sendGoal('example_cta_click');
+      if(u.origin===location.origin && u.pathname==='/ru/developers/')sendGoal('business_click');
+    }
+  });
+  document.addEventListener('change',function(e){if(!checklistUsed && e.target.matches('#questions input[type=checkbox]') && e.target.checked){checklistUsed=true;sendGoal('checklist_interaction',{place:checklistPlace});}});
+  document.addEventListener('tlx:checklist-copied',function(){sendGoal('checklist_copy',{place:checklistPlace});});
+
   function setVisitParams(params){
     if(getConsent() !== 'accepted'){ return; }
     if(YM_COUNTER_ID && typeof window.ym === 'function'){

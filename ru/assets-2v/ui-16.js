@@ -53,7 +53,7 @@ by('sellorder').onclick=by('returnorder').onclick=()=>{d.close();field.focus();f
 q.onchange=()=>by('answered').textContent='Обсудили '+q.querySelectorAll(':checked').length+' из 25';
 by('copylist').onclick=async()=>{
  const txt=Array.from(q.querySelectorAll('label'),(x,i)=>(i+1)+'. '+x.textContent).join('\n');
- try{await navigator.clipboard.writeText(txt);by('copymsg').textContent='Все 25 вопросов скопированы.'}
+ try{await navigator.clipboard.writeText(txt);document.dispatchEvent(new Event('tlx:checklist-copied'));by('copymsg').textContent='Все 25 вопросов скопированы.'}
  catch{const area=document.createElement('textarea');area.value=txt;area.style.width='100%';area.setAttribute('aria-label','Список вопросов для копирования');by('copymsg').replaceChildren('Скопируйте выделенный текст.',area);area.select()}
 };
 })();
