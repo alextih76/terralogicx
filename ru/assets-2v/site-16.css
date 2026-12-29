@@ -148,3 +148,7 @@ a.outline{display:inline-flex;align-items:center;justify-content:center;max-widt
 
 /* Prominent seller checklist entry under both forms. */
 a.sellopen{font-size:18px;font-weight:700;line-height:1.4;padding-top:10px;padding-bottom:10px}a.sellopen em{font-size:13px;font-weight:700}@media(max-width:760px){a.sellopen{font-size:19px;gap:8px}}
+
+/* Keep header navigation readable; checklist emphasis applies below forms only. */
+#nav>a{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex-shrink:0;font-size:14px;font-weight:400;padding:0}header .bar>a:first-child{flex-shrink:0}
+@media(min-width:921px){header .bar{gap:16px}#nav{gap:clamp(12px,1.5vw,24px);min-width:0}}
