@@ -142,3 +142,6 @@ body:has(#seller[open]){overflow:hidden}#seller h2{font-size:34px;margin:20px 0 
 @media(max-width:760px){.sellopen{font-size:13px;gap:6px;margin-bottom:7px}.sellopen em{font-size:10px;padding:3px 4px}#seller{padding:0 15px}#seller h2{font-size:28px}.selltop small{font-size:10px}.sellbottom,.selltools{font-size:13px}.selltop,.sellbottom{padding:4px 0}.hero .terms{font-size:13px}}
 @media(max-width:370px){.sellopen svg{display:none}.sellopen{font-size:12px}.sellbottom{font-size:12px}}
 @media(min-width:1101px){.hero{padding:34px 0}.hero h1{margin:14px 0}.hero .lead{margin-bottom:16px}}
+
+/* Keep multiline outline links inside a single button box on mobile. */
+a.outline{display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;line-height:1.45;text-align:center;text-decoration:none;vertical-align:middle;overflow-wrap:anywhere}
