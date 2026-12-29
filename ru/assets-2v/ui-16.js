@@ -21,15 +21,15 @@ if(location.protocol==='file:')$$('a[href]').forEach(a=>{if(a.protocol==='file:'
 
 (()=>{
 const get=id=>document.getElementById(id);
-const sheets=[1,2,3,4].map(i=>'../assets-2v/preview-'+i+'.webp');
+const sheets=[1,2,3].map(i=>'../assets-2v/preview-'+i+'.webp');
 const rows=[...document.querySelectorAll('[data-sheet]')],viewer=get('viewer');
 let page=2;
 function show(n){
- page=(n+4)%4;
+ page=(n+3)%3;
  rows.forEach((el,i)=>el.setAttribute('aria-pressed',i===page));
  get('sheet').src=sheets[page];
  get('sheet').alt=rows[page].querySelector('b').textContent;
- get('page').textContent='Страница '+(page+1)+' из 4';
+ get('page').textContent='Страница '+(page+1)+' из 3';
 }
 rows.forEach((el,i)=>el.onclick=()=>{show(i);if(innerWidth<=760)get('zoom').scrollIntoView({block:'center'})});
 get('prev').onclick=()=>show(page-1);get('next').onclick=()=>show(page+1);
